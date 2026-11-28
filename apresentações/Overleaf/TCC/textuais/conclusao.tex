@@ -8,6 +8,8 @@ O ARIA não tenta eliminar a arbitrariedade dessa fronteira, que depende de conv
 
 A hipótese é testada por uma auditoria cega, em que uma avaliadora externa julga cada marcação sem saber de que configuração ela vem, e a regra que decide a hipótese foi registrada antes do primeiro julgamento: dominância nas duas medidas e, havendo troca, a precisão como desempate.
 
+A pergunta de pesquisa tem duas partes (Seção \ref{sec:problema}). A primeira, se é possível materializar o critério de marcação como um conjunto de parâmetros explícito, versionável e específico por litotipo, já tem resposta: os onze registros de calibração da faixa A são esse conjunto, cada um com as sondas admitidas, os dois limiares de cada sonda e o critério escrito pelo autor. A segunda, se esse critério produz marcações mais alinhadas ao julgamento humano do que um critério único, é a H1, e depende da auditoria.
+
 % TODO: acrescentar aqui, quando a auditoria for julgada, dois a três parágrafos
 % sintetizando o resultado de H1 -- inclusive se o resultado for negativo.
 % Resultado negativo em H1 (critério calibrado equivalente ao critério único) é
@@ -15,15 +17,13 @@ A hipótese é testada por uma auditoria cega, em que uma avaliadora externa jul
 % na seção do experimento (sec:exp1) foi construído justamente para admitir essa
 % possibilidade, e a regra de decisão (sec:decisao_h1) já diz o que fazer em cada caso.
 
-A pergunta de pesquisa tem duas partes (Seção \ref{sec:problema}). A primeira, se é possível materializar o critério de marcação como um conjunto de parâmetros explícito, versionável e específico por litotipo, já tem resposta: os onze registros de calibração da faixa A são esse conjunto, cada um com as sondas admitidas, os dois limiares de cada sonda e o critério escrito pelo autor. A segunda, se esse critério produz marcações mais alinhadas ao julgamento humano do que um critério único, é a H1, e depende da auditoria.
-
 Os objetivos específicos (Seção \ref{sec:objetivos}) foram atendidos da seguinte forma:
 
 \begin{enumerate}
   \item o conjunto de dados foi caracterizado, com as faixas de volume e os litotipos de padrão movimentado, e as partições originais foram adotadas (Seção \ref{sec:dados});
   \item o classificador foi reproduzido, com a normalização corrigida, e avaliado nas partições originais, com 96,72\% de acurácia (Seções \ref{sec:classificador} e \ref{sec:res_classificador});
   \item o protocolo de calibração, com a mesma regra para todos os litotipos, foi definido e aplicado aos onze litotipos da faixa A (Seções \ref{sec:protocolo}, \ref{sec:regra} e \ref{sec:res_calibracao});
-  \item o Professor foi implementado e as propriedades de que o protocolo depende foram verificadas (Seções \ref{sec:professor}, \ref{sec:res_d18} e \ref{sec:res_contornos});
+  \item o Professor foi implementado e as propriedades de que o protocolo depende foram verificadas (Seções \ref{sec:professor} e \ref{sec:res_verificacoes});
   \item o protocolo de avaliação cega foi construído, e a amostra de 420 marcações foi sorteada e entregue para julgamento (Seção \ref{sec:referencia});
   \item a avaliação da H1 aguarda os julgamentos, com o critério de decisão já fixado (Seção \ref{sec:decisao_h1}).
 \end{enumerate}

@@ -1,6 +1,6 @@
 \chapter[METODOLOGIA]{METODOLOGIA}
 
-Este capítulo descreve o conjunto de dados, a arquitetura do \textit{pipeline}, os dois estágios implementados (o classificador e o Professor), o protocolo de calibração, a regra que produz os limiares, a varredura de limiares fora de linha, as ferramentas de seleção e calibração, a avaliação por auditoria cega, o desenho do experimento e o ambiente de execução.
+Este capítulo descreve o conjunto de dados, a arquitetura do \textit{pipeline}, os dois estágios implementados (o classificador e o Professor, com a varredura de limiares fora de linha), o protocolo de calibração, a regra que produz os limiares, as ferramentas de seleção e calibração, a avaliação por auditoria cega, o desenho do experimento e o ambiente de execução.
 
 \section{Caracterização da Pesquisa}
 
@@ -9,7 +9,7 @@ O trabalho classifica-se como pesquisa aplicada, de natureza experimental e abor
 \section{Conjunto de Dados}
 \label{sec:dados}
 
-O conjunto de imagens é público, obtido na plataforma Kaggle \cite{dataset_araujo2023}. O autor deste trabalho não constituiu o banco: selecionou, caracterizou e pré-processou um conjunto existente. A vantagem metodológica é que todo o protocolo pode ser reproduzido por terceiros sem acordo com nenhuma empresa.
+O conjunto de imagens é público, obtido na plataforma Kaggle \cite{dataset_araujo2023}. O autor deste trabalho não constituiu o banco: selecionou e caracterizou um conjunto existente. A vantagem metodológica é que todo o protocolo pode ser reproduzido por terceiros sem acordo com nenhuma empresa.
 
 O conjunto reúne 34.630 imagens de chapas polidas, distribuídas em 45 litotipos. O conjunto é distribuído já particionado, nas proporções de 70\%, 15\% e 15\% em todas as classes, com 24.263 imagens de treinamento, 5.214 de validação e 5.153 de teste. Este trabalho adota as partições originais sem alteração. A atribuição das imagens às partições, porém, não é aleatória por imagem: a numeração dos arquivos segue a sequência de corte das chapas, de modo que imagens consecutivas são chapas vizinhas do mesmo bloco, e em ao menos um litotipo a partição de teste aparenta vir de um bloco ausente do treinamento (Seção \ref{sec:res_classificador}).
 
@@ -110,9 +110,20 @@ O classificador é avaliado uma única vez sobre a partição de teste, ao final
 \section{Estágio 2 --- Professor}
 \label{sec:professor}
 
-O Professor é o SAM 3 \cite{sam3_carion2026}, na implementação da biblioteca de modelos Ultralytics, guiado por texto: recebe uma imagem e uma sonda, e devolve as máscaras das regiões que correspondem a ela, cada uma com a sua confiança (Seção \ref{sec:fundacao}). Nenhum peso do modelo é alterado neste trabalho; o que se adapta a cada litotipo são as sondas e os limiares (Seção \ref{sec:protocolo}).
+O Professor é o SAM 3 \cite{sam3_carion2026}, na implementação da biblioteca de modelos Ultralytics, guiado por texto: recebe uma imagem e uma sonda, e devolve as máscaras das regiões que correspondem a ela, cada uma com a sua confiança (Seção \ref{sec:fundacao}). Como ele é adaptado a cada litotipo está na Seção \ref{sec:protocolo}.
 
 O Professor recebe as imagens com tamanho de entrada de 644 \textit{pixels} e roda em precisão de 32 bits, sem meia precisão. A configuração é a mesma na ferramenta de calibração, na verificação da equivalência, na preparação da auditoria e na geração das anotações. Para cada par de imagem e sonda, o Professor é executado uma única vez, com o limiar no piso de 0,001, e o material produzido (confianças e polígonos de cada detecção) é armazenado; os limiares são aplicados depois, como filtros desse material (Seção \ref{sec:varredura}).
+
+\subsection{Varredura de limiares fora de linha}
+\label{sec:varredura}
+
+Calibrar exige comparar muitos limiares. Feito de modo ingênuo (escolher um valor, executar o Professor, observar, ajustar e reexecutar), cada iteração custa minutos de processamento em GPU, o que inviabilizaria em tempo humano o protocolo de calibração (Seção \ref{sec:protocolo}).
+
+A inspeção do código do arcabouço utilizado mostra que o limiar de confiança é aplicado como \textbf{filtro posterior} à inferência. O modelo produz as máscaras e as confianças sem conhecimento do limiar; este apenas descarta as detecções cuja confiança não o ultrapassa. A supressão de não-máximos (NMS) ocorre depois do filtro, mas processa as detecções em ordem decrescente de confiança e só remove uma detecção usando outra de confiança maior, de onde se conclui que incluir detecções de confiança baixa não altera as decisões tomadas sobre as de confiança alta.
+
+Segue-se que executar o Professor uma única vez com o limiar no piso, armazenar confianças e polígonos, e filtrar esse material posteriormente é exatamente equivalente a reexecutar o modelo em cada limiar. Não se trata de aproximação: equivale a fotografar a chapa uma vez e decidir, sobre a foto, o que recortar, em vez de fotografá-la de novo a cada recorte. O ciclo de calibração passa de minutos por iteração a milissegundos, e é o que torna viável exibir simultaneamente o efeito de um mesmo limiar sobre as quatro imagens do litotipo.
+
+A equivalência não foi presumida: o procedimento que a verifica está na Seção \ref{sec:verificacao}, e o resultado, no Capítulo 4.
 
 \subsection{Do contorno ao polígono}
 \label{sec:poligonos}
@@ -254,21 +265,10 @@ Três aspectos da regra são fixados deliberadamente. A imagem de descoberta nã
 
 A regra é aplicada mecanicamente. Reconhece-se, porém, que uma curva pode enganar em casos particulares, e o autor pode divergir do valor produzido. Para que essa divergência não se torne invisível, a ferramenta de calibração registra os dois valores, o produzido pela regra e o adotado pelo autor, junto de uma justificativa textual obrigatória. No litotipo \textit{siena\_white}, por exemplo, o critério registrado foi: ``Subi até o ponto em que a vaga típica para de marcar matriz limpa, aceitando perder feições mais fracas da vaga sutil; a vaga forte continua com todas as óbvias.'' A justificativa nomeia o que foi aceito perder, e é isso que a torna auditável: outra pessoa pode discordar do limiar sabendo exatamente que troca foi feita. Os dois valores têm papéis distintos no experimento: o da regra alimenta os braços que testam a regra, e o adotado pelo autor ocupa um braço próprio, que mede o efeito do ajuste humano (Seção \ref{sec:exp1}). O valor adotado pelo autor é também o que o Professor aplica ao gerar as anotações, e deixá-lo fora do experimento significaria avaliar uma configuração que o sistema não usa. A taxa de concordância entre regra e autor é reportada como resultado à parte, e constitui evidência sobre a adequação da própria regra.
 
-\section{Varredura de Limiares Fora de Linha}
-\label{sec:varredura}
-
-Calibrar exige comparar muitos limiares. Feito de modo ingênuo (escolher um valor, executar o Professor, observar, ajustar e reexecutar), cada iteração custa minutos de processamento em GPU, o que inviabiliza o protocolo da seção anterior em tempo humano.
-
-A inspeção do código do arcabouço utilizado mostra que o limiar de confiança é aplicado como \textbf{filtro posterior} à inferência. O modelo produz as máscaras e as confianças sem conhecimento do limiar; este apenas descarta as detecções cuja confiança não o ultrapassa. A supressão de não-máximos (NMS) ocorre depois do filtro, mas processa as detecções em ordem decrescente de confiança e só remove uma detecção usando outra de confiança maior, de onde se conclui que incluir detecções de confiança baixa não altera as decisões tomadas sobre as de confiança alta.
-
-Segue-se que executar o Professor uma única vez com o limiar no piso, armazenar confianças e polígonos, e filtrar esse material posteriormente é exatamente equivalente a reexecutar o modelo em cada limiar. Não se trata de aproximação: equivale a fotografar a chapa uma vez e decidir, sobre a foto, o que recortar, em vez de fotografá-la de novo a cada recorte. O ciclo de calibração passa de minutos por iteração a milissegundos, e é o que torna viável exibir simultaneamente o efeito de um mesmo limiar sobre as quatro imagens do litotipo.
-
-A equivalência não foi presumida: o procedimento que a verifica está na Seção \ref{sec:verificacao}, e o resultado, no Capítulo 4.
-
 \section{Ferramentas de Seleção e Calibração}
 \label{sec:ferramentas}
 
-O protocolo das seções anteriores é executado com duas ferramentas desenvolvidas para este trabalho e mantidas no repositório. As responsabilidades são separadas de propósito: a ferramenta de seleção apenas escolhe as quatro imagens de cada litotipo; a de calibração apenas decide quais sondas entram e com que limiar; e somente o \textit{script} de inferência do Professor grava as anotações finais. Nenhuma das duas primeiras produz rótulo de treinamento.
+O protocolo das seções anteriores é executado com duas ferramentas desenvolvidas para este trabalho e mantidas no repositório. As responsabilidades são separadas de propósito: a ferramenta de seleção apenas escolhe as quatro imagens de cada litotipo; a de calibração apenas decide quais sondas entram e com que limiar; e somente o \textit{script} de inferência do Professor grava as anotações finais. Nenhuma das duas primeiras produz rótulo de treinamento. A terceira ferramenta, o aplicativo da auditoria cega, é descrita na Seção \ref{sec:referencia}.
 
 \subsection{Seleção das imagens}
 

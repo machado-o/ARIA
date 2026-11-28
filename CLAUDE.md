@@ -117,7 +117,8 @@ Classificador (**D19**), a partir de `AI/Xception/`:
 ..\.venv\Scripts\python.exe roteador.py chapa.jpg     # litologia + confiança + top-3
 ```
 
-Revisão do texto em PDF, a partir da raiz:
+Revisão do texto em PDF, a partir da raiz (o processo, incluindo o parecer antes de editar, está
+em [`revisao/README.md`](revisao/README.md): ler antes de qualquer sessão de revisão):
 
 ```bash
 revisao/revisao_pdf.html                                  # abrir no navegador, grifar por cor

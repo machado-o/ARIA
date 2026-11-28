@@ -13,9 +13,9 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Amanhã (29/11/2026):** continuar a **revisão do TCC em sessões** (ver *Texto do TCC →
-Revisão em sessões*). Primeiro, a sessão rápida de estrutura, discutindo as 6 marcas da segunda
-passada; depois, a de fatos (números) e a de citações. Pendentes da revisão de 28/11: a figura do
+➡️ **Próximo (desde 28/11/2026, noite):** a estrutura está encerrada e aplicada. Seguir com a
+sessão de **fatos (números)** e depois a de citações (ver *Texto do TCC → Revisão em sessões*).
+Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
 calendário até a entrega de 02/12: 29/11 estrutura + fatos; 30/11 citações + consistência; 01/12
 escrita e compilação final.
@@ -99,12 +99,9 @@ depois de *Menu → GitHub → Pull*.
 
 ### Revisão em sessões (plano de 28/11/2026)
 
-O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando uma coisa só. As
-marcas de cada sessão vão para `revisao/marcas/` (importáveis no `revisao/revisao_pdf.html`). O
-Claude gera as marcas com `revisao/marcar.py` (achados em `.json` → marcas sobre o PDF; precisa do
-PyMuPDF, que não está no venv: instalar com `pip install --target <pasta temporária> pymupdf` e
-apontar o `PYTHONPATH` para ela). As posições valem para o PDF compilado do mesmo commit; se o
-texto mudou, o `revisao/mapear.py` ainda acha cada marca no `.tex` pelo trecho.
+O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando uma coisa só.
+**Como cada sessão funciona** (ciclo, parecer antes de editar, ferramentas, compilação):
+[`revisao/README.md`](../revisao/README.md). Aqui fica só o estado.
 
 1. [x] **Estrutura** (28/11). 20 marcas, todas tratadas, com a opinião do Henrique em cada uma.
    Mudou: Introdução com lista de **Contribuições** (1.6) e objetivo 2 reescrito; Cap. 2 sem o
@@ -115,9 +112,14 @@ texto mudou, o `revisao/mapear.py` ainda acha cada marca no `.tex` pelo trecho.
    Cap. 5 retoma a pergunta, os objetivos e as contribuições, ganha **"Escopo e Limitações"** e
    os trabalhos futuros em ordem; "escore" virou "confiança" em todo o texto; resumo com o
    classificador antes da calibração. Marcas: `revisao/marcas/claude_estrutura_2026-11-28.json`.
-   - [ ] **Segunda passada de estrutura** (28/11, feita pelo Claude sobre o texto já mudado): 6
-     marcas, ainda **não discutidas**, em `revisao/marcas/claude_estrutura2_2026-11-28.json`.
-     Compilar o PDF deste commit e importar. Resumo: (a) objetivo 1 promete "pré-processar", mas
+   - [x] **Segunda passada de estrutura** (28/11, feita pelo Claude sobre o texto já mudado): 6
+     marcas em `revisao/marcas/claude_estrutura2_2026-11-28.json`, discutidas e **aplicadas em
+     28/11**: (a) "pré-processar" saiu do objetivo 1 e da 3.2 (não houve pré-processamento); (b)
+     "três ferramentas" na contribuição 5, no resumo/abstract ("feita numa terceira ferramenta")
+     e uma frase na 3.9 remetendo à 3.10; (c) a abertura da 3.5 só remete ao Protocolo; (d) a
+     Varredura virou a 3.5.1, primeira subseção do Estágio 2; (e) a 4.2 é "Verificações do
+     Professor", com varredura, confiança e contornos como 4.2.1–4.2.3; (f) TODO da H1 movido.
+     Compilado: 79 páginas, sem erro, resumo e abstract em uma página. Resumo original: (a) objetivo 1 promete "pré-processar", mas
      só houve o rename da pasta; (b) contribuição 5 e resumo dizem "duas ferramentas", e o
      aplicativo da auditoria é a terceira; (c) a abertura do Protocolo (3.6) e a da nova 3.5
      repetem a ideia de adaptação sem mexer nos pesos; (d) talvez a Varredura (3.8) vire

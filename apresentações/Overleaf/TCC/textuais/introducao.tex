@@ -39,7 +39,7 @@ Desenvolver e avaliar o ARIA (Análise e Reconhecimento Inteligente de Anomalias
 \label{sec:objetivos}
 
 \begin{enumerate}
-  \item Selecionar, caracterizar e pré-processar um conjunto de dados público de imagens de chapas polidas de rochas ornamentais, descrevendo sua composição, o desbalanceamento entre litotipos e o particionamento adotado.
+  \item Selecionar e caracterizar um conjunto de dados público de imagens de chapas polidas de rochas ornamentais, descrevendo sua composição, o desbalanceamento entre litotipos e o particionamento adotado.
   \item Reproduzir o classificador de litotipos de trabalho anterior, corrigindo a normalização da entrada e adotando as partições originais do conjunto, e avaliá-lo sobre elas.
   \item Definir um protocolo reprodutível de calibração que determine, para cada litotipo, quais sondas textuais entram no conjunto e qual limiar de confiança cada uma recebe, de modo que a regra que produz o limiar seja a mesma para todos os litotipos.
   \item Implementar o estágio Professor com um modelo de fundação guiado por texto, capaz de gerar polígonos de anomalia sem anotação humana prévia.
@@ -65,7 +65,7 @@ As contribuições deste trabalho são cinco:
   \item uma regra de limiar sem parâmetro livre, a mesma para todos os litotipos, acompanhada do registro escrito de cada divergência entre a regra e o autor;
   \item a verificação de que a varredura de limiares fora de linha é exatamente equivalente a reexecutar o Professor, o que reduz o ciclo de calibração de minutos para milissegundos;
   \item um experimento de quatro braços, em que cada comparação muda um único fator, avaliado por auditoria cega com a regra de decisão fixada antes dos julgamentos;
-  \item duas ferramentas, uma de seleção de imagens e um calibrador, que impõem o protocolo e gravam cada decisão em arquivo versionado.
+  \item três ferramentas, uma de seleção de imagens, um calibrador e o aplicativo da auditoria cega, que impõem o protocolo e gravam cada decisão e cada julgamento em arquivo versionado.
 \end{enumerate}
 
 \section{Organização do Trabalho}

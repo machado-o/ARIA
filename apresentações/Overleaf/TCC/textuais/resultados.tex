@@ -2,8 +2,8 @@
 
 Este capítulo segue a ordem do Capítulo 3. Começa pelo classificador, o primeiro estágio; passa às verificações que sustentam o Professor, sem as quais o experimento não faria sentido, e à calibração da faixa A; e termina no experimento propriamente dito.
 
-% TODO (estrutura): as seções 4.1 a 4.5 estão completas; a do experimento
-% aguarda os julgamentos da auditoria cega. A 4.4 (contornos) pode ganhar
+% TODO (estrutura): as seções 4.1 a 4.3 estão completas; a do experimento
+% aguarda os julgamentos da auditoria cega. A 4.2.3 (contornos) pode ganhar
 % análise qualitativa com figuras (ver docs/pendencias.md).
 
 \section{Classificador de Litotipos}
@@ -17,7 +17,12 @@ Para isolar o efeito do particionamento, o mesmo modelo foi treinado com a mesma
 
 Os dois números descrevem cenários de uso distintos, e nenhum é tratado como erro do outro. O de 99,92\% corresponde a classificar chapas de um bloco já visto, situação comum na indústria, em que um mesmo bloco gera dezenas de chapas. O de 96,72\% aproxima-se de classificar chapas de um bloco novo. O valor do DeepStoneAI não é diretamente comparável a nenhum dos dois, por adotar particionamento próprio. O modelo empregado no \textit{pipeline} é o treinado sobre as partições originais.
 
-\section{Verificação da Equivalência da Varredura Fora de Linha}
+\section{Verificações do Professor}
+\label{sec:res_verificacoes}
+
+Antes de calibrar, três propriedades do Professor foram verificadas: que capturar uma vez e filtrar depois equivale a reexecutá-lo em cada limiar, como a confiança se distribui, o que orienta a escala da regra, e o que a conversão das máscaras em polígonos faz com as detecções.
+
+\subsection{Equivalência da varredura fora de linha}
 \label{sec:res_d18}
 
 A Seção \ref{sec:varredura} afirma que executar o Professor uma única vez com o limiar no piso e filtrar o material armazenado é exatamente equivalente a reexecutar o modelo em cada limiar. Como todo o protocolo de calibração depende dessa afirmação, ela foi verificada por execução, e não apenas por inspeção do código.
@@ -47,7 +52,7 @@ O resultado tem duas consequências. A primeira é prática: o ciclo de calibra�
 
 A equivalência é propriedade da implementação verificada, e por isso o procedimento de verificação integra o repositório: a cada atualização de versão da biblioteca, ele é reexecutado e o resultado é registrado junto da versão. Foi o que se fez com as duas versões usadas no trabalho (Quadro \ref{quad:ambiente}), ambas com as 32 comparações idênticas.
 
-\section{Caracterização da Confiança do Professor}
+\subsection{Caracterização da confiança}
 \label{sec:res_escores}
 
 A escolha da escala logarítmica na regra de limiar (Seção \ref{sec:regra}) decorre da distribuição observada da confiança, medida sobre a imagem de descoberta da \textit{siena\_white} (a mesma da Tabela \ref{tab:d18}) e reportada na Tabela \ref{tab:escores}.
@@ -71,7 +76,7 @@ A escolha da escala logarítmica na regra de limiar (Seção \ref{sec:regra}) de
 
 Os valores de confiança percorrem quase duas ordens de grandeza, de 0,011 a 0,766, mas a mediana situa-se entre 0,045 e 0,076 em todas as sondas: a massa da distribuição concentra-se na década baixa e a cauda superior é rala. Em uma grade linear de limiares, portanto, a quase totalidade dos pontos cairia em região sem detecção alguma, e o joelho da curva recairia sistematicamente sobre seu primeiro ponto; daí a normalização logarítmica do eixo.
 
-\section{Contornos Fundidos na Conversão em Polígonos}
+\subsection{Contornos fundidos na conversão em polígonos}
 \label{sec:res_contornos}
 
 A Seção \ref{sec:poligonos} descreve a fusão dos contornos desconexos de uma detecção em uma única poligonal e a decisão de separá-los. Esta seção traz as medições que motivaram a decisão e as que verificaram o seu efeito.
