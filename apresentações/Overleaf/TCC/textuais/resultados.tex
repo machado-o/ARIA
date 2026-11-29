@@ -48,10 +48,7 @@ A verificação foi executada três vezes. A primeira, sobre a imagem de descobe
   \legend{elaborado pelo autor}
 \end{table}
 
-O resultado tem duas consequências. A primeira é prática: o ciclo de calibração deixa de custar minutos de GPU por iteração e passa a custar milissegundos, o que viabiliza submeter um mesmo limiar às quatro imagens do litotipo simultaneamente. A segunda é metodológica: a varredura fora de linha não introduz aproximação alguma, de modo que nenhum resultado obtido por ela precisa ser qualificado como estimativa.
-
-A equivalência é propriedade da implementação verificada, e por isso o procedimento de verificação integra o repositório: a cada atualização de versão da biblioteca, ele é reexecutado e o resultado é registrado junto da versão. Foi o que se fez com as duas versões usadas no trabalho (Quadro \ref{quad:ambiente}), ambas com as 32 comparações idênticas.
-
+Como a varredura fora de linha não introduz aproximação alguma, nenhum resultado obtido por ela precisa ser tratado como estimativa.
 \subsection{Caracterização da confiança}
 \label{sec:res_escores}
 
@@ -83,8 +80,7 @@ A Seção \ref{sec:poligonos} descreve a fusão dos contornos desconexos de uma 
 
 A medição sobre a imagem de descoberta da \textit{siena\_white}, com a sonda \textit{crack} no limiar de 0,08, encontrou 45 detecções com mais de um contorno em um total de 76. Como os trajetos de ligação têm área praticamente nula, o efeito agregado é pequeno: a área total dos polígonos supera a das máscaras em 2,4\%, e a sobreposição entre a união das máscaras e a união dos polígonos atinge IoU de 0,928. O caso individual, porém, não é igualmente benigno: em uma detecção composta por 18 contornos, a área do polígono alcançou 2,5 vezes a da máscara correspondente.
 
-A implicação é que o efeito é desprezível quando se avalia a cobertura agregada, mas não quando uma detecção fragmentada é tomada isoladamente como instância de treinamento. Os trajetos de ligação também se mostraram visíveis na prática: durante a calibração, cada um aparecia como uma reta atravessando a chapa.
-
+A implicação é que o efeito é desprezível quando se avalia a cobertura agregada, mas não quando uma detecção fragmentada é tomada isoladamente como instância de treinamento.
 Depois da separação, verificou-se, nos três litotipos calibrados à época, que as contagens por imagem no limiar adotado (36 pares de imagem e sonda) e o limiar produzido pela regra (nove sondas) permaneceram idênticos após a mudança, e a verificação da Seção \ref{sec:res_d18} foi repetida com o mesmo resultado.
 
 A mudança tem um efeito residual no piso de confiança. Um contorno com menos de três pontos não forma polígono e é descartado; uma detecção composta apenas de contornos assim deixa de existir, quando antes a fusão reunia seus pontos e ela sobrevivia. Em 168 pares de imagem e sonda medidos, 15 perderam uma única detecção no piso de 0,001, e nenhum perdeu detecção acima do limiar adotado pelo autor.
@@ -110,7 +106,7 @@ Em nenhum dos 45 pares o autor adotou o limiar produzido pela regra, e em todos 
 
 O autor não ignorou a regra. A correlação entre os logaritmos dos dois limiares, nos 45 pares, é de 0,71: onde a regra corta alto, o autor também tende a cortar alto, e onde ela corta baixo, ele tende a cortar baixo. O que mudou foi o nível, deslocado para cima por um fator que variou de par para par. A regra captou, em boa parte, a ordem relativa entre as sondas, e não o patamar. Em outras palavras, a forma da curva carrega informação sobre onde cortar, mas não diz quanto de marcação é aceitável numa chapa comum.
 
-A divergência foi medida sob uma condição que favorecia a concordância. A ferramenta de calibração abre o controle do limiar no valor da regra (Seção \ref{sec:ferramentas}), e um valor de partida tende a atrair o ajuste para perto de si. Mesmo assim, o autor se afastou da regra nos 45 pares, sempre no mesmo sentido.
+A divergência foi medida sob uma condição que favorecia a concordância. A ferramenta de calibração abre o controle do limiar no valor da regra (Seção \ref{sec:ferramentas}), e um valor de partida tende a atrair o ajuste para perto de si. Mesmo assim, o autor se afastou da regra nos 45 pares, sempre no mesmo sentido. Se houve ancoragem, ela aproximou os dois limiares, e a divergência real tende a ser maior que a medida.
 
 \begin{table}[ht]
   \caption{Calibração da faixa A: sondas admitidas, razão entre o limiar do autor e o da regra, e marcações no limiar do autor.}
@@ -161,11 +157,11 @@ A Figura \ref{fig:ex_siena} mostra o efeito na imagem forte da \textit{siena\_wh
 
 Os critérios escritos indicam de onde vem a divergência. Em sete dos onze litotipos, o critério gira em torno de uma mesma condição: subir o limiar até que a imagem típica (em uma delas, a sutil) deixe de marcar a matriz limpa da rocha. Na \textit{itaunas\_white}, por exemplo, o registro diz: ``Subi até não marcar a rocha limpa, tudo que devia marcar foi marcado''. A regra não tem acesso a essa condição. O joelho depende apenas da forma da curva de contagem, e não do conteúdo do que é marcado. A divergência para cima é coerente com um critério de precisão que a curva não enxerga, e com a direção que a literatura de pseudo-rotulagem recomenda (Seção \ref{sec:ruidosos}).
 
-O resultado é o caso previsto na Seção \ref{sec:regra}, em que a curva engana, agora com uma regularidade que um único litotipo não permitiria afirmar: a divergência foi sistemática e de mesmo sinal. O protocolo foi desenhado para capturar justamente esse caso. Sem o registro dos dois valores, o ajuste do autor seria invisível; com ele, a troca fica escrita: o critério da \textit{siena\_white}, por exemplo, aceita perder feições fracas da imagem sutil para manter limpa a típica. Qual dos dois limiares marca melhor é a pergunta que o experimento responde, ao comparar os braços que usam as sondas do autor com o limiar da regra e com o do autor.
+É o caso, previsto na Seção \ref{sec:regra}, em que a curva engana, mas com uma regularidade que um litotipo isolado não permitiria afirmar: a divergência foi sistemática e sempre no mesmo sentido. Qual dos dois limiares marca melhor é a pergunta que o experimento responde, ao comparar os braços que usam as sondas do autor com o limiar da regra e com o do autor.
 
 \subsection{Litotipos movimentados: o que marcar, e não quanto}
 
-Em quatro dos onze critérios, o autor registrou que as sondas disponíveis não pareciam suficientes para marcar tudo o que pretendia: \textit{golden\_storm}, \textit{san\_francisco\_green}, \textit{white\_mirage} e \textit{white\_olympus}. Na \textit{white\_mirage}, o registro diz: ``Não consegui marcar tudo que queria com essas sondas, mas os limiares foram suficientes para marcar as partes mais evidentes''. A própria sonda \textit{white stain} surgiu de uma necessidade desse tipo: foi registrada porque marcava manchas que nenhuma das sondas existentes alcançava.
+Em quatro dos onze critérios, o autor registrou que as sondas disponíveis não pareciam suficientes para marcar tudo o que pretendia: \textit{golden\_storm}, \textit{san\_francisco\_green}, \textit{white\_mirage} e \textit{white\_olympus}. Na \textit{white\_mirage}, o registro diz: ``Não consegui marcar tudo que queria com essas sondas, mas os limiares foram suficientes para marcar as partes mais evidentes''. A sonda \textit{white stain} surgiu de uma necessidade desse tipo (Seção \ref{sec:sondas}).
 
 Separar os litotipos movimentados (Seção \ref{sec:movimentadas}) dos demais mostra onde está a dificuldade. A razão entre o limiar do autor e o da regra não distingue os dois grupos: sua mediana foi de 3,15 nos 18 pares dos quatro litotipos movimentados e de 3,58 nos 27 pares dos sete demais. Os critérios escritos, sim: três dos quatro litotipos movimentados registraram sondas insuficientes, contra um dos sete demais. Nas rochas cujo desenho natural se confunde com defeito, a dificuldade não esteve em decidir \textit{quanto} marcar (o ajuste do limiar seguiu o mesmo padrão das outras), mas \textit{o que} marcar. Ajustar o corte não faz uma sonda marcar o que ela não reconhece, assim como aumentar o volume de um rádio não faz tocar uma estação que ele não sintoniza. Para esses litotipos, o passo seguinte é ampliar o vocabulário de sondas (Seção \ref{sec:futuros}).
 

@@ -1,0 +1,203 @@
+{
+ "formato": "aria-revisao/1",
+ "pdf": "main.pdf",
+ "impressao": "",
+ "exportado_em": "2026-11-28T22:32:14.358701+00:00",
+ "categorias": [
+  {
+   "id": "mover",
+   "nome": "Mover",
+   "cor": "#ec4899",
+   "descricao": "mudar de lugar; a nota diz para onde"
+  }
+ ],
+ "marcas": [
+  {
+   "id": "cl1a224499d1d00tepm",
+   "pagina": 18,
+   "categoria": "mudar",
+   "texto": "a regra que produz o limiar, a varredura de limiares fora de linha",
+   "comentario": "[Claude · estrutura 3] A lista do Cap. 3 ficou desatualizada depois da segunda passada: a varredura agora é a 3.5.1, dentro do Estágio 2, antes do protocolo. Sugestão: tirar 'a varredura...' daqui e escrever 'o Professor, com a varredura de limiares fora de linha e as sondas que o guiam'. É a mesma ordem da abertura do Cap. 3.",
+   "rects": [
+    {
+     "p": 18,
+     "x": 0.1429,
+     "y": 0.7811,
+     "w": 0.5737,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:13.853895+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499d4b01hvw7",
+   "pagina": 17,
+   "categoria": "mover",
+   "texto": "Implementar o estágio Professor com um modelo de fundação",
+   "comentario": "[Claude · estrutura 3] Os objetivos 3 (protocolo) e 4 (Professor) estão na ordem inversa da do Cap. 3, em que o Professor (3.5) vem antes do protocolo (3.6). Sugestão: trocar os dois de lugar, e a lista da conclusão (5.1) troca junto. Os outros quatro já seguem a ordem dos capítulos. Prioridade baixa.",
+   "rects": [
+    {
+     "p": 17,
+     "x": 0.192,
+     "y": 0.1042,
+     "w": 0.5601,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:13.899935+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499d8a02r2bz",
+   "pagina": 51,
+   "categoria": "mover",
+   "texto": "A equivalência da varredura fora de linha, afirmada na",
+   "comentario": "[Claude · estrutura 3] O procedimento que verifica a equivalência mora na 3.11 (Ambiente), longe da 3.5.1, que só aponta para cá; e a 4.2.1 descreve o mesmo procedimento de novo. Sugestão: este parágrafo vai para o fim da 3.5.1 (que passa a dizer a afirmação e como ela é verificada); a 3.11 fica só com as máquinas e as versões. O leitor encontra a ideia e a prova no mesmo lugar.",
+   "rects": [
+    {
+     "p": 51,
+     "x": 0.1422,
+     "y": 0.7296,
+     "w": 0.4947,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:13.962691+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499dc703t2wp",
+   "pagina": 55,
+   "categoria": "sair",
+   "texto": "A equivalência é propriedade da implementação verificada",
+   "comentario": "[Claude · estrutura 3] Repete a 3.11 quase igual ('propriedade da implementação', 'reexecutado a cada versão', 'registrado junto da versão'), e a frase sobre as duas versões já está no 3º parágrafo desta seção ('uma em cada versão da biblioteca'). Pode sair inteiro; se a marca anterior for aceita, o lugar dessa ideia é a 3.5.1.",
+   "rects": [
+    {
+     "p": 55,
+     "x": 0.1422,
+     "y": 0.5705,
+     "w": 0.5205,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.023964+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499df504si2a",
+   "pagina": 44,
+   "categoria": "acrescentar",
+   "texto": "A amostra de avaliação reúne três chapas por litotipo",
+   "comentario": "[Claude · estrutura 3] A 3.9 (auditoria) vem antes da 3.10 (experimento), mas já usa os braços: 'os quatro braços... são aplicados', estratos 'pelo pertencimento aos quatro braços', 'o braço calibrado pelo autor, que marca uma pequena fração do braço único'. O leitor ainda não sabe o que é um braço. Opções: (a) uma frase no início da 3.9 dizendo que o experimento compara quatro configurações do Professor, os braços, descritos na 3.10; (b) trocar a ordem, com o experimento antes da auditoria. Recomendo (a): a 3.10 usa a precisão, o recall relativo e o intervalo da diferença, que a 3.9 define, então a ordem atual é a certa e só falta apresentar o braço.",
+   "rects": [
+    {
+     "p": 44,
+     "x": 0.1422,
+     "y": 0.8878,
+     "w": 0.5056,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.069540+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499e2305uw4q",
+   "pagina": 63,
+   "categoria": "mover",
+   "texto": "A hipótese é testada por uma auditoria cega",
+   "comentario": "[Claude · estrutura 3] Este parágrafo descreve o método (avaliadora, regra de decisão) entre o parágrafo da proposta e o da pergunta de pesquisa, e o parágrafo seguinte termina em 'é a H1, e depende da auditoria'. Sugestão: juntar os dois, com esta frase logo depois de 'depende da auditoria'. A síntese fica: proposta, pergunta (parte 1 respondida, parte 2 e como é testada), TODO do resultado.",
+   "rects": [
+    {
+     "p": 63,
+     "x": 0.1422,
+     "y": 0.5357,
+     "w": 0.3836,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.115144+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499e78061wxk",
+   "pagina": 64,
+   "categoria": "mudar",
+   "texto": "Duas delas já se confirmaram na prática",
+   "comentario": "[Claude · estrutura 3] Os resultados não seguem nem a ordem das contribuições (1.6: protocolo, regra, varredura...) nem a do Cap. 4 (classificador, verificações, calibração): o 1º é a varredura (contribuição 3), o 2º é o protocolo (contribuição 1, que é método, não resultado) e o 3º, a divergência (contribuição 2). Sugestão: seguir o Cap. 4 e, em cada resultado, dizer qual contribuição ele sustenta: classificador → varredura (contrib. 3) → divergência regra × autor (contrib. 2) → movimentados. O protocolo entra como 'o que permitiu medir a divergência'.",
+   "rects": [
+    {
+     "p": 64,
+     "x": 0.5889,
+     "y": 0.4914,
+     "w": 0.3159,
+     "h": 0.0143
+    },
+    {
+     "p": 64,
+     "x": 0.1429,
+     "y": 0.5171,
+     "w": 0.0501,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.200458+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499eba077664",
+   "pagina": 65,
+   "categoria": "acrescentar",
+   "texto": "O quarto resultado é a localização da dificuldade",
+   "comentario": "[Claude · estrutura 3] Falta um resultado do Cap. 4: o do classificador. Na conclusão ele aparece só como '96,72%' na lista de objetivos. O achado da 4.1 (o sorteio por imagem explica os cerca de três pontos de diferença para o DeepStoneAI, porque chapas do mesmo bloco caem no treino e no teste) é útil para quem trabalha com esse conjunto de dados e é o tipo de coisa que a banca pergunta. Sugestão: um parágrafo curto, como primeiro resultado (ver a marca anterior).",
+   "rects": [
+    {
+     "p": 65,
+     "x": 0.1429,
+     "y": 0.1991,
+     "w": 0.4427,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.266687+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499ee808w8xo",
+   "pagina": 27,
+   "categoria": "acrescentar",
+   "texto": "O conjunto reúne 34.630 imagens de chapas polidas",
+   "comentario": "[Claude · estrutura 3] O tamanho das imagens (cerca de 1.300 × 800 pixels) só aparece nas Limitações (5.2). Um fato do conjunto de dados deve ser apresentado primeiro na 3.2; a limitação depois só o retoma. Sugestão: meia frase aqui. O número em si é conferido na sessão de fatos (já está em pendências: as dimensões variam).",
+   "rects": [
+    {
+     "p": 27,
+     "x": 0.1429,
+     "y": 0.6813,
+     "w": 0.4796,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.312989+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224499f1609548s",
+   "pagina": 65,
+   "categoria": "acrescentar",
+   "texto": "Além do escopo, os resultados têm limitações",
+   "comentario": "[Claude · estrutura 3] A lista cobre as imagens, o conhecimento geológico, a referência, a amostra e o Professor, mas não o desenho da avaliação: (1) uma só avaliadora como referência da H1, estudante e não inspetora do setor; (2) o autor é calibrador e também o segundo avaliador; (3) a classificação 'movimentado' foi feita pelo próprio autor (3.2.1). A banca deve perguntar sobre as três, e é melhor que o texto diga antes. O 2º parágrafo da 5.2 já fala em 'ampliar o grupo de avaliadores', mas como desdobramento, não como limite. Sugestão: um item 'Avaliadores' juntando 1 e 2, e meia frase sobre 3.",
+   "rects": [
+    {
+     "p": 65,
+     "x": 0.1422,
+     "y": 0.7624,
+     "w": 0.4077,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-28T22:32:14.358696+00:00",
+   "n_ocorrencias": 1
+  }
+ ]
+}

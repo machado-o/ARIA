@@ -1,0 +1,335 @@
+{
+ "formato": "aria-revisao/1",
+ "pdf": "main.pdf",
+ "impressao": "",
+ "exportado_em": "2026-11-28T23:59:29.240147+00:00",
+ "categorias": [
+  {
+   "id": "mover",
+   "nome": "Mover",
+   "cor": "#ec4899",
+   "descricao": "mudar de lugar; a nota diz para onde"
+  }
+ ],
+ "marcas": [
+  {
+   "id": "cl1a224997c7e00cz29",
+   "pagina": 26,
+   "categoria": "mudar",
+   "texto": "É o problema descrito no Capítulo 1, agora visível na métrica",
+   "comentario": "[Claude · estrutura 4] O achado do FracStoneAI (falsos positivos que eram defeitos reais) é contado duas vezes, com a mesma conclusão: no último parágrafo da 1.1 ('o critério de quem anota passa a definir a própria métrica') e aqui. O 'agora visível na métrica' soa estranho, porque o Cap. 1 já mostrou isso na métrica. Opções: (a) a 1.1 fica com uma frase e a citação, e o detalhe mora aqui; (b) aqui fica só 'o primeiro é o achado já citado na Seção 1.1', sem recontar. Recomendo (b): a 1.1 precisa do exemplo concreto para convencer, e aqui basta ligar.",
+   "rects": [
+    {
+     "p": 26,
+     "x": 0.7093,
+     "y": 0.6723,
+     "w": 0.1955,
+     "h": 0.0142
+    },
+    {
+     "p": 26,
+     "x": 0.1429,
+     "y": 0.6979,
+     "w": 0.3553,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.382831+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997caf01l09u",
+   "pagina": 27,
+   "categoria": "sair",
+   "texto": "A vantagem metodológica é que todo o protocolo pode ser reproduzido",
+   "comentario": "[Claude · estrutura 4] Frase quase idêntica ao último parágrafo da Justificativa (1.5): 'todo o protocolo possa ser reproduzido por terceiros sem acordo com nenhuma empresa'. Lá ela é o argumento; aqui basta o fato (o conjunto é público e não foi constituído pelo autor). Pode sair.",
+   "rects": [
+    {
+     "p": 27,
+     "x": 0.2352,
+     "y": 0.6121,
+     "w": 0.6351,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.431699+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997ce202vuz6",
+   "pagina": 40,
+   "categoria": "mudar",
+   "texto": "O eixo do limiar é tomado em escala logarítmica",
+   "comentario": "[Claude · estrutura 4] O argumento da escala logarítmica, com os mesmos números (0,011 a 0,766; medianas de 0,045 a 0,076) e a mesma conclusão ('o joelho recairia sistematicamente sobre o primeiro ponto'), aparece duas vezes: aqui e na 4.2.2. Sugestão: aqui fica só o motivo, numa frase ('porque a confiança se concentra nos valores baixos, como mostra a Seção 4.2.2'); os números ficam só na 4.2.2, onde está a tabela.",
+   "rects": [
+    {
+     "p": 40,
+     "x": 0.2017,
+     "y": 0.2508,
+     "w": 0.4199,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.482635+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997d2803hktz",
+   "pagina": 40,
+   "categoria": "mover",
+   "texto": "Os dois valores têm papéis distintos no experimento",
+   "comentario": "[Claude · estrutura 4] Este trecho justifica o braço 'calibrado pelo autor' (por que ele existe e por que deixá-lo de fora seria avaliar uma configuração que o sistema não usa). É desenho do experimento, e a 3.10, que apresenta os braços, não tem essa justificativa: o quadro só diz 'O ajuste humano do limiar'. Sugestão: levar estas três frases para a 3.10, logo depois do quadro dos braços. Aqui fica só que a ferramenta registra os dois valores.",
+   "rects": [
+    {
+     "p": 40,
+     "x": 0.5831,
+     "y": 0.6545,
+     "w": 0.3216,
+     "h": 0.0142
+    },
+    {
+     "p": 40,
+     "x": 0.1429,
+     "y": 0.6802,
+     "w": 0.1405,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.552609+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997d5e04adl4",
+   "pagina": 42,
+   "categoria": "mudar",
+   "texto": "Se houve ancoragem na calibração, ela puxou",
+   "comentario": "[Claude · estrutura 4] O argumento da ancoragem (o controle parte da regra, então a divergência medida tende a ser subestimada) está completo aqui e de novo na 4.3.1 ('A divergência foi medida sob uma condição que favorecia a concordância... Mesmo assim...'), e uma terceira vez, mais curto, na 5.1. Opções: (a) aqui fica só o fato (o controle abre no valor da regra) e a citação de Tversky, e a interpretação (subestima, não exagera) fica na 4.3.1, onde está o número; (b) o contrário: aqui fica o argumento e a 4.3.1 só remete. Recomendo (a): 'tende a subestimar a divergência medida' é leitura de um resultado, e no Cap. 3 ela antecipa o Cap. 4.",
+   "rects": [
+    {
+     "p": 42,
+     "x": 0.3346,
+     "y": 0.8722,
+     "w": 0.4188,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.606395+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997da105ixut",
+   "pagina": 50,
+   "categoria": "mudar",
+   "texto": "o autor observou que a maior parte das chapas tem poucas anomalias",
+   "comentario": "[Claude · estrutura 4] A mesma observação está na 3.6 ('Na varredura das imagens de treinamento da faixa A, o autor observou que a maior parte das chapas tem a matriz limpa'), com a mesma abertura. E as duas não dizem exatamente a mesma coisa: 'matriz limpa' × 'poucas anomalias'. Sugestão: aqui, 'como observado na Seção 3.6, a maior parte das chapas tem a matriz limpa'. Uma observação, um lugar, uma formulação.",
+   "rects": [
+    {
+     "p": 50,
+     "x": 0.8438,
+     "y": 0.7187,
+     "w": 0.0613,
+     "h": 0.0141
+    },
+    {
+     "p": 50,
+     "x": 0.1429,
+     "y": 0.7442,
+     "w": 0.5787,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.673058+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997de706u43t",
+   "pagina": 49,
+   "categoria": "sair",
+   "texto": "Os quatro braços não exigem execução adicional do modelo",
+   "comentario": "[Claude · estrutura 4] A 3.9.1 já diz isso ('O Professor é executado uma única vez sobre cada uma, com todas as sondas e o limiar no piso, e os quatro braços... são aplicados como filtros desse material'). Pode sair daqui.",
+   "rects": [
+    {
+     "p": 49,
+     "x": 0.713,
+     "y": 0.1815,
+     "w": 0.1918,
+     "h": 0.0142
+    },
+    {
+     "p": 49,
+     "x": 0.1429,
+     "y": 0.2073,
+     "w": 0.3342,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.743907+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997e1b07a2fv",
+   "pagina": 55,
+   "categoria": "mudar",
+   "texto": "O resultado tem duas consequências. A primeira é prática",
+   "comentario": "[Claude · estrutura 4] A consequência prática (de minutos para milissegundos, as quatro imagens ao mesmo tempo) já está na 3.5.1 quase com as mesmas palavras, na contribuição 3 (1.6) e na 5.1. A segunda consequência (nada precisa ser tratado como estimativa) é a que só existe aqui. Sugestão: o parágrafo fica só com ela: 'Como a varredura não introduz aproximação, nenhum resultado obtido por ela precisa ser qualificado como estimativa.'",
+   "rects": [
+    {
+     "p": 55,
+     "x": 0.1429,
+     "y": 0.424,
+     "w": 0.5153,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.795784+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997e5308ayl6",
+   "pagina": 56,
+   "categoria": "sair",
+   "texto": "Os trajetos de ligação também se mostraram visíveis na prática",
+   "comentario": "[Claude · estrutura 4] A 3.5.2 já diz isso ('Esses trajetos apareciam na calibração como retas atravessando a chapa'). Pode sair daqui.",
+   "rects": [
+    {
+     "p": 56,
+     "x": 0.2605,
+     "y": 0.6664,
+     "w": 0.564,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.851680+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997e8709b5h7",
+   "pagina": 60,
+   "categoria": "mudar",
+   "texto": "O resultado é o caso previsto na Seção",
+   "comentario": "[Claude · estrutura 4] Metade do parágrafo repete a 3.7: 'sem o registro... o ajuste seria invisível' é o 'para que essa divergência não se torne invisível' de lá, e o critério da siena_white, citado lá entre aspas, volta aqui parafraseado (e esta seção já tem o exemplo da itaunas_white). O que só existe aqui: a divergência foi sistemática e do mesmo sinal, e o experimento decide qual limiar marca melhor. Sugestão: ficar só com essas duas ideias.",
+   "rects": [
+    {
+     "p": 60,
+     "x": 0.1429,
+     "y": 0.6491,
+     "w": 0.3532,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.903972+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997ed0101d40",
+   "pagina": 61,
+   "categoria": "mudar",
+   "texto": "A própria sonda white stain surgiu de uma necessidade desse tipo",
+   "comentario": "[Claude · estrutura 4] A história da white stain é contada na 3.5.3 (testada na san_francisco_green, marcou manchas que light spot não alcançava) e recontada aqui. Como evidência ela faz sentido; basta encurtar: 'A sonda white stain surgiu de uma necessidade desse tipo (Seção 3.5.3).' Prioridade baixa.",
+   "rects": [
+    {
+     "p": 61,
+     "x": 0.3559,
+     "y": 0.2508,
+     "w": 0.5488,
+     "h": 0.0141
+    },
+    {
+     "p": 61,
+     "x": 0.1429,
+     "y": 0.2764,
+     "w": 0.033,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:28.976315+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997f03113myr",
+   "pagina": 63,
+   "categoria": "mudar",
+   "texto": "Ele é real, é aplicado milhares de vezes por dia",
+   "comentario": "[Claude · estrutura 4] A frase final deste parágrafo copia quase igual a 1.1 ('não pode ser consultado, discutido, comparado entre turnos nem auditado por um cliente que conteste'). Retomar a ideia na conclusão é esperado; repetir a frase faz parecer colagem. Sugestão: retomar em outras palavras e mais curto (ex.: 'mas vive só na experiência de cada operador, sem registro que permita conferi-lo'), já que o leitor acabou de ler o trabalho.",
+   "rects": [
+    {
+     "p": 63,
+     "x": 0.3045,
+     "y": 0.2428,
+     "w": 0.4173,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:29.027436+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997f3712l9k9",
+   "pagina": 65,
+   "categoria": "mudar",
+   "texto": "A auditoria cega compara os braços entre si",
+   "comentario": "[Claude · estrutura 4] Dentro da própria 5.2, a mesma coisa é dita duas vezes: este parágrafo (o recall absoluto e a qualidade do contorno ficam para o futuro) e o item 'Ausência de referência desenhada à mão' logo abaixo ('o recall é relativo... e a qualidade do contorno não é medida'). Sugestão: este parágrafo fica só com o que não está no item (a ampliação do grupo de avaliadores) ou se junta ao primeiro parágrafo do escopo; o recall e o contorno ficam só no item.",
+   "rects": [
+    {
+     "p": 65,
+     "x": 0.1422,
+     "y": 0.8223,
+     "w": 0.4061,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:29.079139+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a224997f8e13wvvb",
+   "pagina": 67,
+   "categoria": "mudar",
+   "texto": "a partir de quantas imagens a especialização compensa",
+   "comentario": "[Claude · estrutura 4] A expressão 'a partir de quantas imagens a especialização compensa o custo de manter um modelo dedicado' aparece igual na 1.3 e aqui. Que o trabalho futuro retome a pergunta da introdução está certo; a frase idêntica não. Sugestão: aqui, 'responde à pergunta deixada na Seção 1.3' ou outra formulação.",
+   "rects": [
+    {
+     "p": 67,
+     "x": 0.8319,
+     "y": 0.3101,
+     "w": 0.0732,
+     "h": 0.0143
+    },
+    {
+     "p": 67,
+     "x": 0.192,
+     "y": 0.3359,
+     "w": 0.4271,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:29.166474+00:00",
+   "n_ocorrencias": 2
+  },
+  {
+   "id": "cl1a224997fd814lm71",
+   "pagina": 67,
+   "categoria": "mudar",
+   "texto": "O Professor empregado é um modelo de fundação genérico",
+   "comentario": "[Claude · estrutura 4] Repete quase palavra por palavra o item 'Professor genérico' das Limitações, uma seção acima ('nunca foi treinado em rochas, e a calibração o adapta sem alterar os seus pesos'). Sugestão: abrir o item remetendo à limitação ('Para superar o limite do Professor genérico (Seção 5.2), um passo além seria...') e seguir com o que só existe aqui.",
+   "rects": [
+    {
+     "p": 67,
+     "x": 0.5442,
+     "y": 0.5903,
+     "w": 0.3606,
+     "h": 0.0143
+    },
+    {
+     "p": 67,
+     "x": 0.192,
+     "y": 0.6163,
+     "w": 0.178,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-28T23:59:29.240141+00:00",
+   "n_ocorrencias": 1
+  }
+ ]
+}

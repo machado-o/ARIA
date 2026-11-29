@@ -13,7 +13,7 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 28/11/2026, noite):** a estrutura está encerrada e aplicada. Seguir com a
+➡️ **Próximo (desde 28/11/2026, noite):** a estrutura está encerrada e aplicada (quatro passadas, a última só de repetições). Seguir com a
 sessão de **fatos (números)** e depois a de citações (ver *Texto do TCC → Revisão em sessões*).
 Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
@@ -125,7 +125,31 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
      repetem a ideia de adaptação sem mexer nos pesos; (d) talvez a Varredura (3.8) vire
      subseção do Estágio 2; (e) agrupar 4.2–4.4 numa seção "Verificações do Professor"; (f) mover
      o comentário TODO do resultado da H1, na conclusão, para depois do parágrafo da pergunta de
-     pesquisa. O Henrique quer ainda uma sessão rápida de estrutura, por segurança.
+     pesquisa.
+   - [x] **Terceira passada de estrutura** (28/11, noite): 10 marcas em
+     `revisao/marcas/claude_estrutura3_2026-11-28.json`, 9 aplicadas: objetivos 3 (Professor) e 4
+     (protocolo) trocados, na introdução e na lista da conclusão; Organização do Trabalho com a
+     varredura dentro do Professor; tamanho das imagens na 3.2; a 3.9.1 apresenta os braços antes de
+     usá-los; o procedimento que verifica a varredura saiu da 3.11 para a 3.5.1 (o label da 3.11
+     virou `sec:ambiente`) e a 4.2.1 perdeu o parágrafo repetido; na 5.1, o parágrafo da auditoria
+     juntou-se ao da pergunta de pesquisa e os resultados seguem a ordem do Cap. 4, com o do
+     classificador como primeiro (redação desse trecho ainda confusa: ver na sessão de escrita).
+     **Não aplicada, por decisão do Henrique:** limitações da avaliação (uma só avaliadora,
+     autor calibrador e avaliador, "movimentado" classificado pelo autor). Ele trata na defesa, e
+     o número de avaliadores vai crescer até a versão final. Compilado: 79 páginas, sem erro.
+   - [x] **Quarta passada de estrutura: repetições** (29/11): 15 marcas em
+     `revisao/marcas/claude_estrutura4_2026-11-28.json`, todas aplicadas pelo Claude seguindo a
+     própria recomendação (pedido do Henrique), com o humanizer. Cada ideia ficou num lugar só:
+     FracStoneAI contado na 1.1 (a 2.8 só remete); reprodutibilidade do conjunto público só na 1.5;
+     números da escala log só na 4.2.2; a justificativa do braço do autor passou da 3.7 para a 3.10;
+     a ancoragem tem o fato na 3.8.2 e a interpretação na 4.3.1; "matriz limpa" só na 3.6; "um
+     Professor, braços como filtros" só na 3.9.1; "minutos → milissegundos" saiu da 4.2.1; "retas
+     atravessando a chapa" só na 3.5.2; a 4.3.1 perdeu a repetição do registro e da siena_white;
+     a white stain é contada na 3.5.3; a 5.1 retoma a 1.1 sem copiar a frase; a 5.2 diz o recall e
+     o contorno uma vez só; a 5.3 não repete a 1.3 nem as Limitações (label novo `sec:hipotese`).
+     Compilado: 78 páginas, sem erro. **Em aberto:** a 5.2 diz que levar a avaliação a
+     profissionais do setor "fica como desdobramento", mas a 5.3 não tem esse item (decidir na
+     sessão de consistência, junto com o plano de mais avaliadores).
 2. [ ] **Fatos: números** — cada número, data e contagem conferido em `docs/`, nos
    `calibracao.json`, nos `runs/` e no código. Conferir em especial o que entrou em 28/11: as
    imagens com "cerca de 1.300 × 800 pixels" (amostra de 693 imagens, tamanhos variam). A frase
@@ -137,7 +161,10 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    o `.bib` (4 entradas não citadas: `diffusion_rogers2003`, `iou_mahmood2021`,
    `sociotech_trist1951`, `tam_davis1989`).
 4. [ ] **Consistência** — termos (imagem × vaga, nomes dos braços, *Stain* × *stain*), remissões,
-   legendas, ABNT.
+   legendas, ABNT. Achado na estrutura 3 (28/11): a 3.8.2 diz que as etapas do calibrador
+   "correspondem às duas perguntas da Seção \ref{sec:regra}", mas as duas perguntas (quais sondas,
+   qual limiar) estão na 3.6 (`sec:protocolo`). Na mesma 3.8.2, "É a forma visual do princípio da
+   Seção \ref{sec:regra}" (um limiar submetido a três casos): o princípio também está na 3.6.
 5. [ ] **Escrita** — frase por frase, com atenção a palavras repetidas (pedido do Henrique).
 6. [ ] **Leitura de banca** — perguntas prováveis, para a defesa.
 

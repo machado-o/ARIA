@@ -65,6 +65,10 @@ data, depois de perguntada com alternativas prontas.
 - Perguntas de decisão vão em **questionário com alternativas prontas**, não em relatório longo.
 - LaTeX com **um parágrafo por linha** (sem quebra manual). Estilo e regras: `docs/diretrizes-escrita.md`.
 - Fato se confere em `docs/`, nunca em `apresentações/` (D13).
+- **Humanizer sempre** (pedido de 29/11/2026): todo texto novo ou reescrito do TCC passa pela
+  skill `humanizer`, só a parte que tira vícios de texto de IA (terceira pessoa e tom acadêmico
+  ficam). Com muitas marcas, ele pode pedir que você decida as claras pela sua recomendação; aí
+  edite direto e liste o que fez.
 - **Auditoria cega:** nenhuma figura, trecho ou exemplo com chapa do `test/` vai para ele antes
   de ele julgar, e o conteúdo de `itens.json` e `limiares.json` não se expõe.
 
@@ -101,7 +105,7 @@ hifenização de quebra de linha.
 
 ## 5. Sessões planejadas (ordem)
 
-1. Estrutura (feita, com segunda passada)
+1. Estrutura (feita, em quatro passadas; a 4ª só de ideias repetidas)
 2. Fatos: números
 3. Fatos: citações
 4. Consistência
