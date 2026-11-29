@@ -13,8 +13,8 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 29/11/2026, madrugada):** estrutura e fatos (números) encerrados e aplicados.
-Seguir com a sessão de **fatos (citações)** e depois a de consistência (ver *Texto do TCC → Revisão em sessões*).
+➡️ **Próximo (desde 29/11/2026, tarde):** estrutura, fatos (números) e fatos (citações) encerrados e
+aplicados. Seguir com a sessão de **consistência** (ver *Texto do TCC → Revisão em sessões*).
 Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
 calendário até a entrega de 02/12: 29/11 estrutura + fatos; 30/11 citações + consistência; 01/12
@@ -174,9 +174,31 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    **confirmada pelo Henrique em 28/11**: no `rock_viewer`, alguns litotipos tinham várias
    imagens seguidas com anomalias (o mesmo bloco com defeito), mas no geral predominava a matriz
    limpa.
-3. [ ] **Fatos: citações** — cada referência diz o que o texto atribui a ela? Inclui a epígrafe e
-   o `.bib` (4 entradas não citadas: `diffusion_rogers2003`, `iou_mahmood2021`,
-   `sociotech_trist1951`, `tam_davis1989`).
+3. [x] **Fatos: citações** (29/11/2026). 16 marcas em `revisao/marcas/claude_citacoes_2026-11-29.json`,
+   respondidas pelo Henrique e aplicadas. Conferiram: epígrafe (Box e Draper), Camargo, Kneedle, Zobel,
+   Cohen, Efron, Tversky e Kahneman, VOC, Arpit, Hinton, Soft Teacher, Boxes2Pixels, SAM 3 e FracStoneAI
+   (números e "falsos positivos eram defeitos reais", contra o PDF publicado). Mudou:
+   - Introdução: "determina o preço da chapa" (saiu "fração relevante da margem", sem página no Vidal);
+     López e Tereso passam a ser "classificação de rochas por aprendizado de máquina", não inspeção
+     (o López classifica granito por espectrofotômetro, sem imagem).
+   - 2.1: "concentram-se na classificação da rocha" (saiu "detecção de descontinuidades"); Castro e
+     Frascá ficam, por decisão do Henrique, mas sem "e entre turnos"; concreto e têxteis trocados por
+     Koch et al. (2015) e Ngan, Pang e Yung (2011), revisões de inspeção por imagem (Waqar e Sikka
+     não eram inspeção).
+   - 2.2: Xception em uma frase ("construída sobre convoluções separáveis em profundidade"; a de antes
+     dizia que reduz parâmetros, o contrário do artigo); a frase do DeepStoneAI não cita mais o TCC do
+     João Victor Araujo, que não é do grupo (ele segue citado como autor do conjunto de dados).
+   - 2.3: SAM 1 com "ponto, caixa ou máscara"; a ponte texto–imagem do SAM 3 é "na linha do CLIP", não
+     o CLIP.
+   - 2.4: pseudo-rotulagem do Lee sem modelo grande/pequeno; YOLO "em tempo real"; Unbiased Teacher
+     pelo que ele trata (pseudo-rótulos concentrados nas classes frequentes).
+   - `.bib`: Castro e Frascá como organizadoras (`editor` + `editortype = {Org.}`, título e local reais);
+     Vidal et al. como editores; Xception no CVPR 2017; Minaee 2022; páginas do Lee (2014). Apagadas as
+     entradas sem citação: Rogers, Mahmood, Trist, Davis, Waqar, Sikka e o TCC do Araujo (2022).
+   Compilado: 78 páginas, sem erro nem citação indefinida.
+   **Não verificado:** o texto do Vidal (2013), porque o repositório do CETEM estava em manutenção (as
+   duas citações seguem sem página, por decisão do Henrique), e o artigo do Bahiense (2023), que não
+   abriu (dados do governo do ES confirmam a liderança nas exportações).
 4. [ ] **Consistência** — termos (imagem × vaga, nomes dos braços, *Stain* × *stain*), remissões,
    legendas, ABNT. Achado na estrutura 3 (28/11): a 3.8.2 diz que as etapas do calibrador
    "correspondem às duas perguntas da Seção \ref{sec:regra}", mas as duas perguntas (quais sondas,
