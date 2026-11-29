@@ -13,8 +13,8 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 28/11/2026, noite):** a estrutura está encerrada e aplicada (quatro passadas, a última só de repetições). Seguir com a
-sessão de **fatos (números)** e depois a de citações (ver *Texto do TCC → Revisão em sessões*).
+➡️ **Próximo (desde 29/11/2026, madrugada):** estrutura e fatos (números) encerrados e aplicados.
+Seguir com a sessão de **fatos (citações)** e depois a de consistência (ver *Texto do TCC → Revisão em sessões*).
 Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
 calendário até a entrega de 02/12: 29/11 estrutura + fatos; 30/11 citações + consistência; 01/12
@@ -150,9 +150,26 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
      Compilado: 78 páginas, sem erro. **Em aberto:** a 5.2 diz que levar a avaliação a
      profissionais do setor "fica como desdobramento", mas a 5.3 não tem esse item (decidir na
      sessão de consistência, junto com o plano de mais avaliadores).
-2. [ ] **Fatos: números** — cada número, data e contagem conferido em `docs/`, nos
-   `calibracao.json`, nos `runs/` e no código. Conferir em especial o que entrou em 28/11: as
-   imagens com "cerca de 1.300 × 800 pixels" (amostra de 693 imagens, tamanhos variam). A frase
+2. [x] **Fatos: números** (feita em 29/11/2026, direto no terminal, sem marcas no PDF): cada
+   número recalculado da fonte (os 11 `calibracao.json`, o cache das vagas pelo `sam_cache`, só
+   detecção com peça, os `runs/` do Xception, as pastas do `dataset/`, o `d18_verificado.json` e,
+   para a 4.4, o código da preparação da auditoria, imprimindo só os totais que o texto já traz;
+   nada de `itens.json` ou `limiares.json` na tela). Quase tudo bateu, inclusive o Apêndice A
+   inteiro. Corrigido:
+   - 4.4: limiar da regra da *Dark patches* "0,018 a 0,238" → **0,040** a 0,238 (o 0,018 era o
+     mínimo do *crack*; o da *Dark patches* é 0,0395, shadow_white).
+   - 4.3: "a regra produziu 4.093" → **4.077** (o 4.093 contava 16 detecções sem peça; a razão
+     continua ~7×).
+   - 4.3.1: quartis "2,1 e 4,7" → **2,3** e 4,7 (método padrão; 2,1 só sai pelo de Weibull).
+   - 3.2 e 5.2: "cerca de 1.300 por 800" → **1.360 por 830** (1.386 imagens, 1 em 25 do conjunto:
+     mediana 1.361 × 825, de 928–1.733 × 599–1.129); a 3.2 diz "variando de imagem para imagem".
+   - Resumo, *abstract*, 4.3.1 e 5.1: os "sete" são 7 dos 11 litotipos (não dos 45 pares), e o
+     critério é a matriz limpa deixar de ser marcada. Dos sete registros, três nomeiam a típica,
+     um a sutil (santa_cecilia) e três não dizem a imagem; o texto agora diz isso.
+   Ficou como está, de propósito: as Tabelas 4.1 e 4.2 contam o que o modelo devolve (inclusive
+   detecção sem peça), e o "45 de 76, 18 contornos" (4.2.3) é a medição de antes da D21 (com o
+   cache de hoje daria 38 de 76). Compilado sem erro.
+   Nota original da sessão: a frase
    "o autor observou que a maior parte das chapas tem a matriz limpa" (3.6 e 3.11.1) foi
    **confirmada pelo Henrique em 28/11**: no `rock_viewer`, alguns litotipos tinham várias
    imagens seguidas com anomalias (o mesmo bloco com defeito), mas no geral predominava a matriz
