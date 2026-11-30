@@ -28,7 +28,7 @@ Entrega em 02/12.
 4. o Henrique faz os julgamentos dele na auditoria.
 
 **Prazos (confirmados em 26/11/2026):** versão escrita para a banca em **02/12/2026**;
-apresentação e defesa em **09/12 e 10/12/2026**. Publicação até fevereiro de 2027 (informada em
+defesa em **09/12/2026** (confirmada em 30/11). Publicação até fevereiro de 2027 (informada em
 19/11).
 
 **Ideias e análises da sessão de 25/11:** ver [`reflexao.md`](reflexao.md), seção 12 (próximos
@@ -51,11 +51,15 @@ O sorteio não se refaz (ver `CLAUDE.md`).
   dizer o que o sistema deveria marcar, nem o que o Henrique espera, para não enviesar o julgamento.
 - [ ] Combinar com ela um prazo de devolução que caiba antes de 02/12 (ou decidir se o resultado
   entra só na versão da defesa).
-- [ ] O Henrique julga a mesma amostra, separado: cada um na sua tela, sem ver nem comentar a
+- [x] (30/11, 420 de 420, em `auditoria/respostas/`) O Henrique julga a mesma amostra, separado: cada um na sua tela, sem ver nem comentar a
   resposta do outro, e sem abrir `itens.json` nem `limiares.json` antes.
 - [ ] Os `.json` vão para `AI/SAM/auditoria/respostas/`; rodar `auditoria_analisar.py`.
 - [ ] Rodar também as análises secundárias registradas na emenda de 25/11 da **D4** (exploratórias).
-- [ ] Escrever o resultado na seção do experimento (o TODO está em `resultados.tex`).
+  Em 30/11 saíram as três que um só avaliador permite (`auditoria_secundarias.py`).
+- [x] Resultado do **autor** escrito na 4.4.1, na 5.1 e no resumo/abstract (30/11, pedido do Henrique).
+  Quando a Marcelli devolver, trocar o "em andamento" nesses lugares. Não mostrar a ela os números
+  do autor antes de ela terminar.
+- [ ] Escrever o resultado da avaliadora na seção do experimento (o TODO está em `resultados.tex`).
 
 **Previsão do Henrique, registrada antes dos julgamentos (25/11):** a Marcelli deve marcar menos
 coisas como defeito do que ele.
@@ -68,16 +72,13 @@ coisas como defeito do que ele.
 
 - [ ] **Resultado do experimento**, com número; depois, a frase de resultado no resumo e no
   abstract, e a síntese da H1 na conclusão (inclusive se for negativa).
-- [ ] **Data da defesa**, quando o Henrique tiver. A folha de aprovação segue comentada; o
-  `\approvaldate` ainda tem um valor fictício (15/10/2026).
-- [ ] **Título definitivo.** Hoje está o provisório no `macros.tex` (a versão longa, sem
-  "Teacher-Student"); as opções enxutas estão em `docs/Titulo TCC.txt`. Escolhido, registrar em
-  `decisoes.md`.
-- [ ] **Uma frase sobre a `white stain`** não ter sido admitida na `san_francisco_green`, a rocha em
-  que ela nasceu. Não é contradição (quem decide é a vaga de descoberta), mas a banca pode
-  perguntar. A frase é do Henrique.
-- [ ] **Epígrafe de Box e Draper** (*Empirical Model-Building and Response Surfaces*, 1987):
-  conferir a página na fonte (~p. 424).
+- [x] **Data da defesa** (30/11): envio à banca em 02/12, defesa em **09/12/2026**. O `\approvaldate`
+  já está em 09/12; a folha de aprovação segue comentada até a defesa.
+- [x] **Título definitivo** (30/11): o do `macros.tex`.
+- [x] **`white stain`**: sem frase no texto (30/11). Resposta do Henrique para a banca: ao testá-la
+  na calibração viu que era uma boa sonda, mas não para a `san_francisco_green`.
+- Conferências na fonte (página da epígrafe; ancoragem em Tversky e Kahneman): dispensadas pelo
+  Henrique em 30/11.
 
 ### Conferir no Overleaf
 
@@ -85,15 +86,8 @@ O Overleaf é ligado ao GitHub (`machado-o/ARIA`), mas não puxa sozinho: commit
 depois de *Menu → GitHub → Pull*.
 
 - [ ] Puxar o que está no git.
-- [ ] Ver se o título provisório cabe na capa.
-- [ ] Ver se as figuras (arquitetura e as quatro capturas de tela) cabem na página.
-- [ ] Ver se o Apêndice A cabe agora: em 25/11 a tabela foi dividida em duas (parte 1 e parte 2),
-  porque 45 linhas num float só não quebram de página.
-- [ ] Conferir as figuras novas de 26/11 (as 4 imagens de calibração, a curva com o joelho, o
-  gráfico regra × autor, os 3 exemplos no capítulo 4 e o Apêndice B com as 11 rochas). Compilado
-  localmente: 78 páginas, sem erro.
-- [ ] Ler a seção *Adjustment and Anchoring* de Tversky e Kahneman (1974), citada desde 26/11 na
-  ferramenta de calibração (ancoragem do controle no valor da regra).
+- Conferência visual no Overleaf dispensada pelo Henrique (30/11). O Claude olhou as miniaturas das
+  páginas do PDF local de 30/11: capa, figuras e Apêndice A cabem na página.
 
 ### Revisão em sessões (plano de 28/11/2026)
 
@@ -244,7 +238,7 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    - Aplicado também: o limite de 200 detecções (3.5), o alcance do intervalo de 95% (3.9.2) e os
      644 *pixels* (5.2, com item novo na 5.3; medição em `AI/SAM/comparar_resolucao.py`). A resolução
      não se troca agora: exigiria recalibrar as 11 rochas e refazer a auditoria.
-   - **Falta:** a frase do Henrique sobre a `white stain` e, se a resposta vier, o motivo dos 644.
+   - Sem resposta: o motivo dos 644 (não registrado).
    - Achado na sessão de consistência (29/11): os agradecimentos dizem que a Marcelli ensinou o
      autor a "enxergar muitos dos defeitos" e que ele aprendeu "marcando chapas ao lado dela".
      A banca pode perguntar se avaliadora e autor/calibrador compartilham critério (afeta a

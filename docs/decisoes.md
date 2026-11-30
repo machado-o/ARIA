@@ -946,4 +946,5 @@ de rodapé no primeiro uso da Introdução (com a distinção para litologia). E
 de litotipo: são internos, e trocar lá só criaria risco. As alternativas descartadas foram manter
 "litologia" só com uma definição (termo continua impreciso) e trocar em tudo.
 
-O título também passou a "...Critério Parametrizado por Litotipo" (2026-11-26), por ora.
+O título também passou a "...Critério Parametrizado por Litotipo" (2026-11-26). **Definitivo desde
+2026-11-30** (Henrique).

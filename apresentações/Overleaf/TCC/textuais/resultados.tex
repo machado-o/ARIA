@@ -184,7 +184,7 @@ A Figura \ref{fig:ex_mirage} mostra a imagem forte da \textit{white\_mirage}, um
 
 Os quatro braços foram aplicados às 33 chapas da amostra de avaliação (Seção \ref{sec:referencia}). Os limiares da regra foram recalculados na máquina que processou essas chapas, sobre uma captura feita com a versão da biblioteca instalada nela; a máquina e a versão são diferentes das usadas na calibração. Nos 45 pares de litotipo e sonda da calibração, o valor recalculado diferiu do registrado em no máximo 0,0002 em 43 casos, e em 0,0013 e 0,0125 nos outros dois: a regra mostrou-se reproduzível entre equipamentos e versões.
 
-O braço Único, aplicado com o limiar obtido sobre os onze litotipos reunidos, produziu de longe o maior volume de marcações (Tabela \ref{tab:exp1_volume}). Sobre o material reunido, o joelho das sondas \textit{crack} e \textit{dark patches} caiu em 0,0071 e 0,0167, próximo ao piso de captura, e as duas respondem por 77\% das marcações desse braço. A explicação mais provável é a mistura: cada litotipo tem a queda da sua curva num ponto diferente da escala de confiança, e, somados os onze, as quedas se espalham e o joelho da soma desloca-se para perto do começo da curva. Tratar os litotipos como um só, portanto, empurra o limiar dessas sondas para perto do piso, o que não aconteceu em nenhum dos onze litotipos tomados um a um: neles, o limiar da regra foi de 0,018 a 0,179 para \textit{crack} e de 0,040 a 0,238 para \textit{dark patches}. Quanto desse volume corresponde a defeito é o que a auditoria responde.
+O braço Único, aplicado com o limiar obtido sobre os onze litotipos reunidos, produziu de longe o maior volume de marcações (Tabela \ref{tab:exp1_volume}). Sobre o material reunido, o joelho das sondas \textit{crack} e \textit{dark patches} caiu em 0,0071 e 0,0167, próximo ao piso de captura, e as duas respondem por 77\% das marcações desse braço. A explicação mais provável é a mistura: cada litotipo tem a queda da sua curva num ponto diferente da escala de confiança, e, somados os onze, as quedas se espalham e o joelho da soma desloca-se para perto do começo da curva. Tratar os litotipos como um só, portanto, empurra o limiar dessas sondas para perto do piso, o que não aconteceu em nenhum dos onze litotipos tomados um a um: neles, o limiar da regra foi de 0,018 a 0,179 para \textit{crack} e de 0,040 a 0,238 para \textit{dark patches}. Quanto desse volume corresponde a defeito é o que a auditoria mede.
 
 \begin{table}[ht]
   \caption{Volume de marcações por braço nas 33 chapas da amostra de avaliação.}
@@ -203,7 +203,43 @@ O braço Único, aplicado com o limiar obtido sobre os onze litotipos reunidos, 
   \legend{Elaborado pelo autor (2026)}
 \end{table}
 
-% TODO (Claude): quando as respostas da auditoria chegarem (auditoria_analisar.py),
+\subsection{Julgamento do autor}
+\label{sec:res_autor}
+
+O autor julgou os 420 itens da amostra em 30 de novembro de 2026, numa sessão de 35 minutos. Respondeu ``sim'' em 69 e ``não'' em 351, sem nenhum ``não sei''. O julgamento da avaliadora, que é a referência da H1 (Seção \ref{sec:decisao_h1}), estava em andamento no fechamento desta versão. Os números desta seção são, portanto, os do julgamento reportado à parte e não decidem a hipótese. A Tabela \ref{tab:exp1_autor} traz a precisão e o \textit{recall} relativo de cada braço.
+
+\begin{table}[ht]
+  \caption{Precisão e \textit{recall} relativo por braço segundo o julgamento do autor, com intervalos de confiança de 95\%.}
+  \label{tab:exp1_autor}
+  \centering
+  \begin{tabular}{lcccc}
+    \hline
+    \bfseries Braço & \bfseries Precisão (\%) & \bfseries IC 95\% & \bfseries \textit{Recall} relativo (\%) & \bfseries IC 95\% \\
+    \hline
+    Único        & 11,7 & 7,4--16,4  & 79,1 & 67,1--89,0 \\
+    Regra-todas  & 17,3 & 12,5--22,0 & 71,4 & 53,5--92,2 \\
+    Regra-autor  & 15,3 & 9,5--21,8  & 26,8 & 16,9--39,5 \\
+    Ajustado     & 30,0 & 20,6--40,6 &  8,1 & 5,1--12,6  \\
+    \hline
+  \end{tabular}
+  \legend{Elaborado pelo autor (2026)}
+\end{table}
+
+Na comparação que testa H1, o Regra-todas teve precisão 5,6 pontos maior que a do Único (IC de 0,3 a 10,5), e a diferença de \textit{recall} relativo, de 7,7 pontos a favor do Único, não se distingue de zero (IC de $-$32,6 a 23,4 para Regra-todas menos Único). Aplicada a este julgamento, a regra de decisão daria dominância ao Regra-todas, por margem estreita. A vantagem de precisão aparece nos litotipos movimentados (12,1 pontos, IC de 4,0 a 19,9) e não se distingue de zero nos demais (1,9 ponto, IC de $-$5,3 a 8,4).
+
+Nas outras duas comparações, a seleção de sondas custou 44,5 pontos de \textit{recall} relativo (IC de 30,3 a 62,4) sem ganho de precisão que se distinga de zero ($-$1,9 ponto, IC de $-$7,3 a 3,1). Parte dessa perda pode vir de o \textit{recall} contar marcações, o que favorece o braço com mais sondas (Seção \ref{sec:referencia}). O ajuste do limiar pelo autor, por sua vez, elevou a precisão em 14,7 pontos (IC de 4,9 a 25,4) e reduziu o \textit{recall} relativo em 18,7 pontos (IC de 9,5 a 29,8): 0,79 ponto de precisão ganho para cada ponto de \textit{recall} perdido. No limiar da regra, cerca de 85\% das marcações do braço Regra-autor foram rejeitadas pelo autor; no limiar que ele adotou, 70\%. O preço é a cobertura: o braço Ajustado contém 8,1\% das marcações que o próprio autor, diante do conjunto reunido, reconheceu como defeito. A calibração foi conservadora, e mais do que o julgamento item a item de quem a fez.
+
+Das sete análises secundárias, três dependem de um único avaliador e puderam ser feitas. Elas são exploratórias.
+
+\begin{itemize}
+  \item A confiança do Professor prevê a resposta ``sim'' de forma moderada: uma marcação julgada como defeito tem confiança maior que uma rejeitada em 69\% dos pares (IC de 56\% a 80\%; 50\% seria o acaso).
+  \item Nos limiares intermediários entre o da regra e o do autor, tomados em escala logarítmica, a precisão fica em 15,3\% a um quarto do caminho, 17,2\% na metade e 27,0\% a três quartos, contra 15,3\% e 30,0\% nas duas pontas. O \textit{recall} relativo cai de 26,8\% para 18,0\%, 12,5\%, 10,0\% e 8,1\%. O ganho de precisão concentra-se na segunda metade do caminho, depois de o limiar já ter subido bastante.
+  \item A precisão por sonda, no conjunto reunido, vai de 7,3\% (\textit{dark patches}) a 26,9\% (\textit{scratch}); as demais ficam entre 10,2\% e 17,2\%, com 20 a 119 itens julgados por sonda.
+\end{itemize}
+
+Duas características do julgamento pesam na sua leitura. A primeira é o ritmo: a resposta saiu, em mediana, dois segundos depois da anterior, e 59 vieram em menos de um segundo, todas ``não''; sem elas, a vantagem de precisão do Regra-todas passa a 7,1 pontos (IC de 1,1 a 12,7). A segunda é a deriva. A ordem dos itens é intercalada entre os estratos, e os três terços da lista deveriam ter proporções parecidas de ``sim''; o autor respondeu ``sim'' a 12 itens no primeiro terço, 26 no segundo e 31 no terceiro. O critério de um mesmo avaliador mudou ao longo de 35 minutos, o que é um exemplo, dentro do próprio trabalho, da arbitrariedade que o Capítulo 1 descreve. A vantagem de precisão do Regra-todas tem tamanho parecido nos três terços (6,0, 5,7 e 5,1 pontos), mas só no primeiro o intervalo fica acima de zero.
+
+% TODO (Claude): quando a avaliadora devolver as respostas (auditoria_analisar.py),
 % reportar aqui precisão e recall relativo por braço, com IC 95%, para todas as
 % litotipos e para movimentados x demais; aplicar a regra de decisão da
 % sec:decisao_h1 a unico x regra_todas e dizer em uma frase se H1 foi

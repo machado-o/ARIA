@@ -428,8 +428,8 @@ não virar ensaio.
   confiança mostra a incerteza.
 - *"Calibrou no `train/` e testou num `test/` que pode ser de outro bloco. Não é injusto?"* É mais
   exigente, não injusto: mostra se o critério funciona em chapas que a calibração não viu.
-- *"Por que a `white stain` não entrou justamente na rocha em que nasceu?"* Ainda sem resposta
-  escrita. Falta uma frase do Henrique.
+- *"Por que a `white stain` não entrou justamente na rocha em que nasceu?"* Resposta do
+  Henrique (30/11): ao testá-la, viu que era uma boa sonda, mas não para aquela rocha.
 
 **Leitura de banca (30/11/2026).** Medido no cache das vagas (só `train/`), sem tocar na auditoria:
 

@@ -1,0 +1,328 @@
+{
+ "pacote": "aria-auditoria-20261119",
+ "avaliadores": {
+  "Henrique": {
+   "respondidas": 420,
+   "todas": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.1165064638359523,
+      "recall_relativo": 0.7909530249581508,
+      "marcacoes": 11964,
+      "precisao_ic95": [
+       0.07403146940822468,
+       0.16414315864259443
+      ],
+      "recall_relativo_ic95": [
+       0.6714065056543399,
+       0.8896147393301822
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.17250880321946313,
+      "recall_relativo": 0.7135156094839082,
+      "marcacoes": 7289,
+      "precisao_ic95": [
+       0.12530108153839117,
+       0.22029559381716743
+      ],
+      "recall_relativo_ic95": [
+       0.5349718130915301,
+       0.9220353306139811
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.15316483041693668,
+      "recall_relativo": 0.2682126407974503,
+      "marcacoes": 3086,
+      "precisao_ic95": [
+       0.0945846835169583,
+       0.21787778137826744
+      ],
+      "recall_relativo_ic95": [
+       0.168813283974756,
+       0.3951343392429166
+      ]
+     },
+     "autor": {
+      "precisao": 0.30042194092827007,
+      "recall_relativo": 0.08080425962529673,
+      "marcacoes": 474,
+      "precisao_ic95": [
+       0.20569620253164558,
+       0.40611814345991565
+      ],
+      "recall_relativo_ic95": [
+       0.05136216852581178,
+       0.12624058871339036
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": 0.05600233938351083,
+      "precisao_ic95": [
+       0.003083973566520492,
+       0.1049179174378901
+      ],
+      "recall_relativo": -0.07743741547424254,
+      "recall_relativo_ic95": [
+       -0.3255568694531115,
+       0.23390876727470294
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": -0.01934397280252645,
+      "precisao_ic95": [
+       -0.07274489078216653,
+       0.03148104777865095
+      ],
+      "recall_relativo": -0.44530296868645797,
+      "recall_relativo_ic95": [
+       -0.6243220743930128,
+       -0.3025959072636156
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.1472571105113334,
+      "precisao_ic95": [
+       0.049034444380638316,
+       0.2538615935311506
+      ],
+      "recall_relativo": -0.18740838117215353,
+      "recall_relativo_ic95": [
+       -0.2975168159766051,
+       -0.0948660464410778
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 60,
+     "0110": 60,
+     "0111": 60,
+     "1000": 60,
+     "1100": 60,
+     "1110": 60,
+     "1111": 60
+    },
+    "nao_sei": 0
+   },
+   "movimentadas": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.10776218852731108,
+      "recall_relativo": 0.6632369550595617,
+      "marcacoes": 4447,
+      "precisao_ic95": [
+       0.05661026159958024,
+       0.177376588818572
+      ],
+      "recall_relativo_ic95": [
+       0.4597416044289292,
+       0.8459755065323709
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.22873760687077835,
+      "recall_relativo": 0.8474637466524383,
+      "marcacoes": 2677,
+      "precisao_ic95": [
+       0.1494176596229384,
+       0.3143699973176182
+      ],
+      "recall_relativo_ic95": [
+       0.6148809412265347,
+       1.0
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.19867973033620168,
+      "recall_relativo": 0.42703178527614305,
+      "marcacoes": 1553,
+      "precisao_ic95": [
+       0.1113810757283069,
+       0.2912960496790181
+      ],
+      "recall_relativo_ic95": [
+       0.2551896827631315,
+       0.6530226995754406
+      ]
+     },
+     "autor": {
+      "precisao": 0.2680613668061367,
+      "recall_relativo": 0.08866808176876628,
+      "marcacoes": 239,
+      "precisao_ic95": [
+       0.15102859135285915,
+       0.3857740585774059
+      ],
+      "recall_relativo_ic95": [
+       0.045167306856096316,
+       0.15935598516330213
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": 0.12097541834346727,
+      "precisao_ic95": [
+       0.04025592395142929,
+       0.19931367285007887
+      ],
+      "recall_relativo": 0.18422679159287658,
+      "recall_relativo_ic95": [
+       -0.17736152182315476,
+       0.5347505333117061
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": -0.030057876534576672,
+      "precisao_ic95": [
+       -0.1084759847887127,
+       0.04778686091923772
+      ],
+      "recall_relativo": -0.42043196137629524,
+      "recall_relativo_ic95": [
+       -0.6371643756129743,
+       -0.21059160668847063
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.069381636469935,
+      "precisao_ic95": [
+       -0.06862401036185134,
+       0.20506674452868193
+      ],
+      "recall_relativo": -0.33836370350737677,
+      "recall_relativo_ic95": [
+       -0.5469185595082683,
+       -0.17441239592714258
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 21,
+     "0110": 33,
+     "0111": 60,
+     "1000": 28,
+     "1100": 5,
+     "1110": 32,
+     "1111": 30
+    },
+    "nao_sei": 0
+   },
+   "demais": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.12620725993664,
+      "recall_relativo": 0.8705861005579653,
+      "marcacoes": 7517,
+      "precisao_ic95": [
+       0.06306489633598188,
+       0.1956111388320672
+      ],
+      "recall_relativo_ic95": [
+       0.7079247157111004,
+       0.9712346203211003
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.1450714145640425,
+      "recall_relativo": 0.613979661845568,
+      "marcacoes": 4612,
+      "precisao_ic95": [
+       0.08864020483708254,
+       0.20466922451283898
+      ],
+      "recall_relativo_ic95": [
+       0.39456607866967136,
+       1.0
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.10193209703972914,
+      "recall_relativo": 0.14339564268175295,
+      "marcacoes": 1533,
+      "precisao_ic95": [
+       0.03576864535768646,
+       0.18329295188394992
+      ],
+      "recall_relativo_ic95": [
+       0.05711664676347545,
+       0.2916537984557821
+      ]
+     },
+     "autor": {
+      "precisao": 0.3333333333333333,
+      "recall_relativo": 0.07188353869007576,
+      "marcacoes": 235,
+      "precisao_ic95": [
+       0.16666666666666666,
+       0.5
+      ],
+      "recall_relativo_ic95": [
+       0.035291637698855495,
+       0.14041350578908923
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": 0.018864154627402485,
+      "precisao_ic95": [
+       -0.052616764540059854,
+       0.0835583464135193
+      ],
+      "recall_relativo": -0.2566064387123973,
+      "recall_relativo_ic95": [
+       -0.541159615227124,
+       0.20541764697119178
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": -0.04313931752431335,
+      "precisao_ic95": [
+       -0.11149349850731308,
+       0.02637831622542275
+      ],
+      "recall_relativo": -0.470584019163815,
+      "recall_relativo_ic95": [
+       -0.778183287584755,
+       -0.2835682107397027
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.23140123629360418,
+      "precisao_ic95": [
+       0.08747709129313826,
+       0.3979358866834405
+      ],
+      "recall_relativo": -0.07151210399167719,
+      "recall_relativo_ic95": [
+       -0.18909878564769642,
+       0.0
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 39,
+     "0110": 27,
+     "1000": 32,
+     "1100": 55,
+     "1110": 28,
+     "1111": 30
+    },
+    "nao_sei": 0
+   }
+  }
+ }
+}
