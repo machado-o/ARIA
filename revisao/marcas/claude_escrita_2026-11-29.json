@@ -1,0 +1,1195 @@
+{
+ "formato": "aria-revisao/1",
+ "pdf": "main.pdf",
+ "impressao": "",
+ "exportado_em": "2026-11-30T01:56:43.979043+00:00",
+ "categorias": [
+  {
+   "id": "mover",
+   "nome": "Mover",
+   "cor": "#ec4899",
+   "descricao": "mudar de lugar; a nota diz para onde"
+  }
+ ],
+ "marcas": [
+  {
+   "id": "cl1a22a2b26ef00yfdk",
+   "pagina": 5,
+   "categoria": "mudar",
+   "texto": "não está escrito em lugar nenhum",
+   "comentario": "[Claude · escrita] Coloquial para o resumo. Proposta: \"não está registrado por escrito\".",
+   "rects": [
+    {
+     "p": 5,
+     "x": 0.2305,
+     "y": 0.2007,
+     "w": 0.3141,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:40.815911+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b271e018vvf",
+   "pagina": 5,
+   "categoria": "mudar",
+   "texto": "a hipótese opõe a regra",
+   "comentario": "[Claude · escrita] Frase difícil: \"opõe a regra automática aplicada a cada litotipo separadamente e a todos juntos\". Proposta: \"e a hipótese compara a regra automática calculada para cada litotipo com a mesma regra calculada sobre todos eles reunidos\". No abstract: \"and the hypothesis compares the automatic rule computed for each lithotype with the same rule computed over all of them pooled\".",
+   "rects": [
+    {
+     "p": 5,
+     "x": 0.4832,
+     "y": 0.6126,
+     "w": 0.2163,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:40.862263+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b277502yfq5",
+   "pagina": 14,
+   "categoria": "mudar",
+   "texto": "A dificuldade vem antes da vista",
+   "comentario": "[Claude · escrita] Imagem que não se entende na primeira leitura, e \"A dificuldade\" volta no parágrafo da visão computacional. Proposta: \"A principal dificuldade é a falta de um critério escrito que separe uma feição natural da rocha de um defeito comercial.\" E, mais adiante, \"A dificuldade é que as abordagens...\" vira \"Porém, as abordagens...\"; \"pelo mesmo motivo descrito acima, subjetivo\" vira \"pelo mesmo motivo, subjetivo\".",
+   "rects": [
+    {
+     "p": 14,
+     "x": 0.6964,
+     "y": 0.415,
+     "w": 0.2084,
+     "h": 0.0141
+    },
+    {
+     "p": 14,
+     "x": 0.1429,
+     "y": 0.4405,
+     "w": 0.0717,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:40.949908+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b27a403krfj",
+   "pagina": 14,
+   "categoria": "mudar",
+   "texto": "Sem esse registro, o critério",
+   "comentario": "[Claude · escrita] \"Esse registro\" não tem antecedente (só se falou em critério escrito), e \"registro\" volta no fim do parágrafo. Proposta: \"O critério existe, assim, apenas na experiência de cada operador. [...] Duas chapas equivalentes podem receber destinos diferentes sem que se saiba qual regra produziu cada decisão.\"",
+   "rects": [
+    {
+     "p": 14,
+     "x": 0.1429,
+     "y": 0.5613,
+     "w": 0.2514,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:40.996876+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b27d20417k2",
+   "pagina": 15,
+   "categoria": "mudar",
+   "texto": "sai da cabeça do inspetor",
+   "comentario": "[Claude · escrita] \"Cabeça do inspetor\" é coloquial e reaparece na 5.1. Proposta: \"mas essa escolha deixa de depender só da experiência do inspetor e passa a ser um parâmetro que qualquer pessoa pode ler\".",
+   "rects": [
+    {
+     "p": 15,
+     "x": 0.2647,
+     "y": 0.4266,
+     "w": 0.227,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.042918+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b280005jjwd",
+   "pagina": 16,
+   "categoria": "mudar",
+   "texto": "A pergunta seguinte, se",
+   "comentario": "[Claude · escrita] Entre o sujeito (\"A pergunta seguinte\") e o verbo (\"depende\") há mais de trinta palavras. Proposta: \"Se segmentadores especializados por litotipo superam um único modelo treinado sobre todos, e a partir de quantas imagens compensa manter um modelo dedicado, é a pergunta seguinte. Ela depende de as marcações já estarem calibradas e avaliadas e fica como continuação do trabalho (Seção 5.3).\"",
+   "rects": [
+    {
+     "p": 16,
+     "x": 0.3701,
+     "y": 0.2249,
+     "w": 0.2147,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.088940+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b284106vy0c",
+   "pagina": 17,
+   "categoria": "mudar",
+   "texto": "para servir de referência quantitativa",
+   "comentario": "[Claude · escrita] \"Avaliação\" duas vezes no mesmo item. Proposta: \"..., que sirva de referência quantitativa ao experimento\".",
+   "rects": [
+    {
+     "p": 17,
+     "x": 0.6852,
+     "y": 0.1929,
+     "w": 0.2196,
+     "h": 0.0143
+    },
+    {
+     "p": 17,
+     "x": 0.192,
+     "y": 0.2187,
+     "w": 0.1022,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.153279+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b287107wi1f",
+   "pagina": 17,
+   "categoria": "sair",
+   "texto": "O centro do trabalho é tornar",
+   "comentario": "[Claude · escrita] O parágrafo abre com \"tornar explícito o critério\" e fecha repetindo a ideia. Proposta: a última frase vira só \"A automação da marcação vem como consequência.\" Junto: \"campo que estuda justamente o que acontece\" (parágrafo seguinte) vira \"campo que estuda o que acontece\".",
+   "rects": [
+    {
+     "p": 17,
+     "x": 0.3432,
+     "y": 0.4751,
+     "w": 0.2617,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.201129+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b289f08529s",
+   "pagina": 18,
+   "categoria": "mudar",
+   "texto": "O restante deste documento está organizado",
+   "comentario": "[Claude · escrita] Parágrafo quase só de listas, com frases de 65 e 74 palavras que repetem o sumário. Proposta mais curta: \"O Capítulo 2 apresenta a fundamentação teórica: o problema da inspeção, as arquiteturas usadas em cada estágio, a escolha do limiar sob rótulos ruidosos, as métricas e os trabalhos relacionados. O Capítulo 3 descreve os dados, os dois estágios implementados, a calibração, a auditoria cega e o experimento, com o critério que decide a hipótese. O Capítulo 4 traz os resultados na mesma ordem. O Capítulo 5 retoma a pergunta de pesquisa, delimita o escopo e as limitações e reúne os trabalhos futuros.\" A frase dos apêndices fica como está.",
+   "rects": [
+    {
+     "p": 18,
+     "x": 0.1429,
+     "y": 0.5494,
+     "w": 0.4115,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.247971+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b28ce09xwvr",
+   "pagina": 20,
+   "categoria": "mudar",
+   "texto": "Este capítulo reúne os fundamentos",
+   "comentario": "[Claude · escrita] A abertura anuncia em vez de informar (\"parte\", \"percorre\", \"detém-se no ponto que mais condiciona\") e deixa de fora as métricas e os trabalhos relacionados. Proposta: \"Este capítulo reúne os fundamentos do ARIA: o problema da inspeção no setor de rochas ornamentais, as arquiteturas usadas em cada estágio do pipeline, o treinamento com rótulos que não foram produzidos por um humano, as métricas de avaliação e os trabalhos relacionados.\"",
+   "rects": [
+    {
+     "p": 20,
+     "x": 0.1429,
+     "y": 0.1477,
+     "w": 0.3348,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.294512+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b28fc109i34",
+   "pagina": 21,
+   "categoria": "mudar",
+   "texto": "A arquitetura Xception é construída",
+   "comentario": "[Claude · escrita] Frase solta: ainda não se sabe por que a Xception aparece. Proposta: \"A Xception, arquitetura do classificador deste trabalho, é construída sobre convoluções separáveis em profundidade\".",
+   "rects": [
+    {
+     "p": 21,
+     "x": 0.2848,
+     "y": 0.1993,
+     "w": 0.306,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.340147+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b292b118l6x",
+   "pagina": 23,
+   "categoria": "mudar",
+   "texto": "Duas ressalvas importam",
+   "comentario": "[Claude · escrita] \"Importam para a transposição desse consenso ao presente trabalho\" é pesado, e logo depois vem \"este trabalho transporta\". Proposta: \"Duas ressalvas limitam o uso desse consenso aqui.\" E: \"Por isso, aproveita-se a direção da recomendação (na dúvida, preferir o limiar mais alto), mas não o valor numérico.\" (\"cortar mais apertado\" é coloquial.)",
+   "rects": [
+    {
+     "p": 23,
+     "x": 0.1429,
+     "y": 0.3023,
+     "w": 0.2234,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.387013+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b295a12s4iy",
+   "pagina": 24,
+   "categoria": "mudar",
+   "texto": "As duas medidas puxam",
+   "comentario": "[Claude · escrita] Coloquial. Proposta: \"As duas medidas costumam variar em sentidos opostos.\" E \"deixa muita coisa para trás\" vira \"deixa muitas anomalias sem marcação\".",
+   "rects": [
+    {
+     "p": 24,
+     "x": 0.1422,
+     "y": 0.3016,
+     "w": 0.219,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.434420+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b298713zzxv",
+   "pagina": 24,
+   "categoria": "mudar",
+   "texto": "É essa a forma de",
+   "comentario": "[Claude · escrita] Inversão desnecessária. Proposta: \"Este trabalho adota essa forma de recall (Seção 3.9).\"",
+   "rects": [
+    {
+     "p": 24,
+     "x": 0.4055,
+     "y": 0.6797,
+     "w": 0.1632,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.479941+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b29c914tnct",
+   "pagina": 25,
+   "categoria": "mudar",
+   "texto": "Essas medidas são as que",
+   "comentario": "[Claude · escrita] \"São as que... e as que\" trava a frase, e \"nenhuma das duas\" (duas frases adiante) não diz quais: foram citadas três (IoU, AP e mAP). Proposta: \"Os trabalhos relacionados reportam essas medidas (Seção 2.8), e a avaliação de um Aluno treinado também as usaria.\" E \"não usa nenhuma das duas\" vira \"não usa nenhuma delas\".",
+   "rects": [
+    {
+     "p": 25,
+     "x": 0.6978,
+     "y": 0.1556,
+     "w": 0.2069,
+     "h": 0.0143
+    },
+    {
+     "p": 25,
+     "x": 0.1429,
+     "y": 0.1816,
+     "w": 0.0331,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.545974+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2a09150oh3",
+   "pagina": 25,
+   "categoria": "mudar",
+   "texto": "A coincidência de estrutura",
+   "comentario": "[Claude · escrita] Trio com \"mesmo, mesma, mesmo\". Proposta: \"A semelhança é grande: o arranjo Professor–Aluno, a origem do rótulo e o domínio geral, o da inspeção industrial, são os mesmos.\"",
+   "rects": [
+    {
+     "p": 25,
+     "x": 0.7485,
+     "y": 0.8479,
+     "w": 0.1563,
+     "h": 0.0141
+    },
+    {
+     "p": 25,
+     "x": 0.1429,
+     "y": 0.8735,
+     "w": 0.0809,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.609086+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2a3816obhl",
+   "pagina": 26,
+   "categoria": "mudar",
+   "texto": "O que distingue o presente trabalho",
+   "comentario": "[Claude · escrita] Frase de 64 palavras com (i) e (ii), e um fecho com cara de texto de IA (\"mais do que uma conveniência de engenharia\"). Proposta: \"O presente trabalho se distingue em dois pontos. O prompt do Professor é condicionado à classe do domínio: cada litotipo recebe seu próprio conjunto de sondas e seus próprios limiares, em vez de uma configuração única para todo o conjunto de dados. E essa configuração é o artefato central do trabalho, o registro auditável de um critério que, no processo manual, não existe por escrito. O registro importa porque, nas rochas ornamentais, a fronteira entre feição natural e defeito é convenção comercial.\"",
+   "rects": [
+    {
+     "p": 26,
+     "x": 0.1429,
+     "y": 0.1734,
+     "w": 0.3353,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.656150+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2a6617z3ju",
+   "pagina": 27,
+   "categoria": "mudar",
+   "texto": "Este capítulo descreve o conjunto de dados",
+   "comentario": "[Claude · escrita] Repete quase palavra por palavra a Organização do Trabalho (1.7). Proposta: \"Este capítulo descreve os dados e a arquitetura, os dois estágios implementados (o classificador e o Professor), a calibração (protocolo, regra e ferramentas) e a avaliação (auditoria cega, experimento e ambiente de execução).\"",
+   "rects": [
+    {
+     "p": 27,
+     "x": 0.1429,
+     "y": 0.1478,
+     "w": 0.3845,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.702883+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2a9518uuvc",
+   "pagina": 27,
+   "categoria": "mudar",
+   "texto": "O conjunto reúne 34.630",
+   "comentario": "[Claude · escrita] Três frases seguidas com \"O conjunto\" (é público, reúne, é distribuído). Proposta: \"São 34.630 imagens de chapas polidas, de 45 litotipos, com cerca de 1.360 por 830 pixels, tamanho que varia de imagem para imagem. O conjunto já vem particionado, nas proporções...\"",
+   "rects": [
+    {
+     "p": 27,
+     "x": 0.1429,
+     "y": 0.6555,
+     "w": 0.2325,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.749409+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2ac519lk86",
+   "pagina": 28,
+   "categoria": "mudar",
+   "texto": "Em qualquer ponto de interrupção",
+   "comentario": "[Claude · escrita] Construção pesada. Proposta: \"Assim, há um resultado reportável em qualquer ponto em que o trabalho seja interrompido.\"",
+   "rects": [
+    {
+     "p": 28,
+     "x": 0.2236,
+     "y": 0.605,
+     "w": 0.2957,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.797770+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2af420cwlm",
+   "pagina": 28,
+   "categoria": "mudar",
+   "texto": "o autor encontrou litotipos",
+   "comentario": "[Claude · escrita] \"O autor encontrou litotipos de padrão movimentado\" e, três linhas depois, \"foram identificados assim pelo autor\" dizem a mesma coisa. Proposta: \"Durante a seleção das imagens da faixa A, o autor identificou quatro litotipos de padrão movimentado (shadow_white, san_francisco_green, white_mirage e golden_storm), em que é difícil distinguir o que é defeito do que é o próprio desenho da pedra: [...] Eles formam um dos recortes do experimento, ...\"",
+   "rects": [
+    {
+     "p": 28,
+     "x": 0.5585,
+     "y": 0.7453,
+     "w": 0.2433,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.844448+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2b3221eumd",
+   "pagina": 30,
+   "categoria": "mudar",
+   "texto": "A versão prevista para o Aluno foi fixada",
+   "comentario": "[Claude · escrita] \"Trabalho\" três vezes e, mais importante, o argumento não se sustenta: o Aluno não foi treinado, então não há \"resultados obtidos antes e depois da troca\". Opções: (a) \"A versão prevista para o Aluno é o YOLO11-seg, vigente quando o trabalho começou e a mesma do FracStoneAI (Seção 2.8), o que facilita a comparação futura com aquele trabalho.\"; (b) só \"vigente quando o trabalho começou\"; (c) manter. Recomendo (a). Precisa da sua decisão, porque muda o motivo, e não só a redação.",
+   "rects": [
+    {
+     "p": 30,
+     "x": 0.1422,
+     "y": 0.1735,
+     "w": 0.3563,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.906741+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2b6122y9t8",
+   "pagina": 31,
+   "categoria": "mudar",
+   "texto": "A resolução foi mantida na de carregamento",
+   "comentario": "[Claude · escrita] Frase de 59 palavras, com \"ampliação\" três vezes. Proposta: \"A resolução foi mantida na de carregamento porque ampliar para 1.080 pixels não acrescenta informação à imagem e multiplica o custo de treino. A ampliação só seria testada se a acurácia em 480 ficasse claramente abaixo da original, e a Seção 4.1 mostra que a diferença não veio da resolução.\"",
+   "rects": [
+    {
+     "p": 31,
+     "x": 0.1422,
+     "y": 0.6472,
+     "w": 0.3711,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.953177+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2b8f23e9xp",
+   "pagina": 31,
+   "categoria": "mudar",
+   "texto": "foi conferida no código, e não",
+   "comentario": "[Claude · escrita] Vício geral do texto: a construção \"X, e não Y\" aparece 23 vezes nos cinco capítulos (13 no Cap. 3). Proposta: manter onde o contraste é o ponto (a hipótese em 1.3, sondas que não são rótulos, a divisão dos dados em 4.1, o joelho em 4.3.1 e o título da 4.3.2) e reescrever as demais. As que não têm marca própria eu resolvo junto: aqui, \"foi conferida também no código\"; em 2.6, \"é um sinal que a rede aprende, ao contrário do ruído aleatório, que se dilui\"; em 4.2.1, \"por execução, além da inspeção do código\"; em 3.8.2, \"a pergunta é se a sonda responde a algo que existe na rocha; onde cortá-la fica para a etapa seguinte\"; em 5.1, \"vem da divisão dos dados, já que o modelo e a resolução são os mesmos\".",
+   "rects": [
+    {
+     "p": 31,
+     "x": 0.3948,
+     "y": 0.8449,
+     "w": 0.2776,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:41.999114+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2bbc24pmli",
+   "pagina": 33,
+   "categoria": "mudar",
+   "texto": "Não se trata de aproximação",
+   "comentario": "[Claude · escrita] Fórmula \"não é X: é Y\". Proposta: \"... é exatamente equivalente, sem aproximação, a reexecutar o modelo em cada limiar. É como fotografar a chapa uma vez e decidir, sobre a foto, o que recortar, em vez de fotografá-la de novo a cada recorte.\" A analogia da foto fica.",
+   "rects": [
+    {
+     "p": 33,
+     "x": 0.5191,
+     "y": 0.2764,
+     "w": 0.2723,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.044786+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2beb258zrh",
+   "pagina": 33,
+   "categoria": "mudar",
+   "texto": "A equivalência não foi presumida",
+   "comentario": "[Claude · escrita] Mistura de tempos (\"não foi presumida, e é verificada\"). Proposta: \"A equivalência é verificada por um procedimento automatizado: ...\"",
+   "rects": [
+    {
+     "p": 33,
+     "x": 0.1422,
+     "y": 0.4228,
+     "w": 0.2885,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.091055+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2c28268d89",
+   "pagina": 34,
+   "categoria": "mudar",
+   "texto": "Essas palavras não afirmam nada",
+   "comentario": "[Claude · escrita] Duas negações em sequência para uma ideia só, e mais um \"e não\" no parágrafo seguinte. Proposta: \"Essas palavras são chaves lexicais, escolhidas por fazerem o modelo responder a certas assinaturas visuais, e não rótulos que dizem o que a região é.\" No seguinte: \"O conjunto de sondas busca a maior cobertura possível das regiões anômalas, sem classificá-las.\"",
+   "rects": [
+    {
+     "p": 34,
+     "x": 0.1429,
+     "y": 0.7754,
+     "w": 0.2995,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.152876+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2c56273pet",
+   "pagina": 35,
+   "categoria": "mudar",
+   "texto": "O conjunto de sondas não é fechado",
+   "comentario": "[Claude · escrita] Parágrafo de nove frases com dois assuntos: como uma sonda entra e por que o identificador não muda. Proposta: quebrar em dois antes de \"O identificador de uma sonda é permanente\". Texto igual.",
+   "rects": [
+    {
+     "p": 35,
+     "x": 0.1429,
+     "y": 0.2765,
+     "w": 0.3271,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.198963+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2c8628xaxh",
+   "pagina": 35,
+   "categoria": "mudar",
+   "texto": "o que o ARIA acrescenta é tornar",
+   "comentario": "[Claude · escrita] Proposta mais direta: \"A capacidade zero-shot é do modelo de fundação; o ARIA acrescenta a adaptação que o domínio exige, explícita e registrada.\"",
+   "rects": [
+    {
+     "p": 35,
+     "x": 0.2362,
+     "y": 0.8304,
+     "w": 0.2971,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.246369+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2cc529jrtb",
+   "pagina": 36,
+   "categoria": "mudar",
+   "texto": "A imagem ideal para responder",
+   "comentario": "[Claude · escrita] Concordância: uma imagem só não pode ser \"oposta\". Proposta: \"As imagens ideais para responder a uma e a outra são opostas, e confundi-las é a origem de um viés concreto.\"",
+   "rects": [
+    {
+     "p": 36,
+     "x": 0.7147,
+     "y": 0.1042,
+     "w": 0.19,
+     "h": 0.0143
+    },
+    {
+     "p": 36,
+     "x": 0.1429,
+     "y": 0.13,
+     "w": 0.0904,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.309987+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2cf430ydwg",
+   "pagina": 36,
+   "categoria": "mudar",
+   "texto": "O protocolo adotado separa",
+   "comentario": "[Claude · escrita] No .tex falta a linha em branco antes desta frase, e ela colou no parágrafo anterior. O mesmo acontece em \"O braço que isola a seleção de sondas\" (3.10) e em \"Depois da separação, verificou-se\" (4.2.3). Corrijo as três.",
+   "rects": [
+    {
+     "p": 36,
+     "x": 0.3008,
+     "y": 0.328,
+     "w": 0.2424,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.356492+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2d2231h0np",
+   "pagina": 36,
+   "categoria": "mudar",
+   "texto": "A imagem típica merece uma precisão",
+   "comentario": "[Claude · escrita] \"Precisão\" é o nome de uma métrica do trabalho; aqui confunde. E vem seguida de \"ela não é..., e sim\". Proposta: \"A imagem típica merece um esclarecimento, porque é a mais fácil de escolher errado. Ela é a chapa mais comum do litotipo, sem relação com uma quantidade “média” de defeitos: se o litotipo costuma produzir chapas limpas, a típica é limpa.\"",
+   "rects": [
+    {
+     "p": 36,
+     "x": 0.1422,
+     "y": 0.8444,
+     "w": 0.3477,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.402581+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2d5032wu0c",
+   "pagina": 37,
+   "categoria": "mudar",
+   "texto": "Três observações completam o protocolo",
+   "comentario": "[Claude · escrita] Anúncio e ordinais mecânicos (Primeiro, Segundo, Terceiro), e depois vêm mais dois parágrafos que não estão na conta. Proposta: tirar a frase e os ordinais. O primeiro parágrafo vira: \"As três imagens de limiar servem a um único limiar, submetido a três casos. Promediar três limiares não resolveria: o caso sutil pediria um valor baixo, o caso forte um valor alto, e a média seria um número nunca verificado em imagem alguma, possivelmente ruim nas duas pontas. A pergunta que o protocolo faz é qual limiar erra menos nas três.\" Os outros dois começam em \"A seleção das quatro imagens é manual\" e \"As quatro imagens saem exclusivamente\".",
+   "rects": [
+    {
+     "p": 37,
+     "x": 0.1422,
+     "y": 0.225,
+     "w": 0.366,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.448889+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2d8133rpze",
+   "pagina": 38,
+   "categoria": "mudar",
+   "texto": "Estabelece-se, portanto, a seguinte",
+   "comentario": "[Claude · escrita] Anúncio inflado (\"a seguinte distinção, que é o núcleo do desenho\"). Proposta: \"A calibração separa, por isso, duas coisas:\". Logo abaixo, \"A regra adotada é a seguinte. Para cada sonda, constrói-se\" vira \"Para cada sonda, constrói-se\". E, no parágrafo de cima, \"reproduziria exatamente a prática\" vira \"reproduziria a prática\".",
+   "rects": [
+    {
+     "p": 38,
+     "x": 0.1429,
+     "y": 0.3671,
+     "w": 0.3156,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.497310+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2dc534la4r",
+   "pagina": 40,
+   "categoria": "mudar",
+   "texto": "Três aspectos da regra são fixados",
+   "comentario": "[Claude · escrita] O terceiro aspecto (sem parâmetro livre) já foi dito no parágrafo anterior (\"não tem parâmetro a fixar\"). Proposta: \"Dois aspectos da regra foram fixados deliberadamente.\" e, no fim: \"Sem parâmetro livre, não há constante a ajustar para favorecer um resultado. A forma da regra foi fixada antes da primeira calibração e não foi alterada depois.\" (No parágrafo anterior, fica como está.)",
+   "rects": [
+    {
+     "p": 40,
+     "x": 0.1422,
+     "y": 0.2249,
+     "w": 0.3195,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.565233+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2df535q7q2",
+   "pagina": 40,
+   "categoria": "mudar",
+   "texto": "Reconhece-se, porém, que uma curva",
+   "comentario": "[Claude · escrita] Proposta: \"A regra é aplicada mecanicamente, mas uma curva pode enganar em casos particulares, e o autor pode divergir do valor produzido.\" Mais adiante, \"é isso que a torna auditável\" vira \"o que a torna auditável\".",
+   "rects": [
+    {
+     "p": 40,
+     "x": 0.4902,
+     "y": 0.4743,
+     "w": 0.3606,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.613475+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2e3736qrjw",
+   "pagina": 40,
+   "categoria": "mudar",
+   "texto": "As responsabilidades são separadas de propósito",
+   "comentario": "[Claude · escrita] Proposta: \"As responsabilidades são separadas: a ferramenta de seleção escolhe as quatro imagens de cada litotipo; a de calibração decide quais sondas entram e com que limiar; e somente o script de inferência do Professor grava as anotações finais.\" (tira \"de propósito\" e os dois \"apenas\").",
+   "rects": [
+    {
+     "p": 40,
+     "x": 0.5482,
+     "y": 0.8739,
+     "w": 0.3566,
+     "h": 0.0142
+    },
+    {
+     "p": 40,
+     "x": 0.1429,
+     "y": 0.8997,
+     "w": 0.0814,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.679759+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2e653729az",
+   "pagina": 41,
+   "categoria": "mudar",
+   "texto": "Três propriedades do protocolo",
+   "comentario": "[Claude · escrita] Mais um \"e não\", na voz passiva. Proposta: \"A ferramenta garante três propriedades do protocolo sem depender da disciplina de quem a opera.\"",
+   "rects": [
+    {
+     "p": 41,
+     "x": 0.1422,
+     "y": 0.8061,
+     "w": 0.2807,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.725984+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2e9e38duz9",
+   "pagina": 43,
+   "categoria": "mudar",
+   "texto": "o autor diverge dele se quiser",
+   "comentario": "[Claude · escrita] \"E nunca o contrário\" não se entende (o contrário de quê?). Proposta: \"O controle parte do valor da regra, e o autor diverge dele se quiser.\" Na mesma altura, \"É a forma visual do princípio da Seção 3.6: um limiar submetido a três casos, e não três limiares a serem combinados\" vira \"É a forma visual do princípio da Seção 3.6, um limiar submetido a três casos.\"",
+   "rects": [
+    {
+     "p": 43,
+     "x": 0.6945,
+     "y": 0.2329,
+     "w": 0.2103,
+     "h": 0.0143
+    },
+    {
+     "p": 43,
+     "x": 0.1429,
+     "y": 0.2588,
+     "w": 0.0536,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.782678+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2ecc39t7wg",
+   "pagina": 44,
+   "categoria": "mudar",
+   "texto": "Cada campo responde a uma pergunta",
+   "comentario": "[Claude · escrita] (1) \"Varredura fora de linha\" escapou da sessão de consistência: vira \"a varredura sobre a captura\". (2) Quatro frases seguidas no molde \"X diz\". (3) \"É esse arquivo, e não o modelo treinado, que materializa\". Proposta: \"Cada campo responde a uma pergunta que um auditor faria: por que o limiar é aquele (o critério), quanto do valor veio da regra e quanto do autor (os dois limiares e a divergência), qual é o efeito do limiar, sem reexecutar nada (as contagens por imagem) e sob que condições a varredura sobre a captura foi exata (o piso e a versão da biblioteca). Esse arquivo materializa o que o trabalho propõe: o critério de marcação de um litotipo, escrito em um lugar onde pode ser lido, contestado e versionado.\"",
+   "rects": [
+    {
+     "p": 44,
+     "x": 0.1429,
+     "y": 0.6149,
+     "w": 0.3554,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.828830+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2f0540j0ek",
+   "pagina": 44,
+   "categoria": "mudar",
+   "texto": "Usar a saída do próprio Professor",
+   "comentario": "[Claude · escrita] \"Mediria fidelidade de cópia, e não acerto, e tornaria\" encadeia três \"e\". Proposta: \"Usar a saída do próprio Professor como referência mediria apenas fidelidade de cópia. A comparação entre configurações também perderia o sentido, porque cada uma teria um gabarito diferente.\"",
+   "rects": [
+    {
+     "p": 44,
+     "x": 0.7551,
+     "y": 0.8599,
+     "w": 0.1497,
+     "h": 0.0143
+    },
+    {
+     "p": 44,
+     "x": 0.1429,
+     "y": 0.8858,
+     "w": 0.1527,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.885408+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2f32413dcu",
+   "pagina": 46,
+   "categoria": "mudar",
+   "texto": "As detecções são agrupadas em estratos",
+   "comentario": "[Claude · escrita] Frase de 64 palavras com dois parênteses. Proposta: \"As detecções são agrupadas em estratos, definidos pelo padrão de pertencimento aos quatro braços (por exemplo, “marcada pelos braços Regra-todas e Regra-autor e não pelos demais”). Cada estrato contribui com o mesmo número de itens, o que garante julgamentos suficientes também para os braços que marcam pouco; um estrato menor que essa cota entra inteiro, e a sobra é redistribuída entre os demais.\"",
+   "rects": [
+    {
+     "p": 46,
+     "x": 0.1422,
+     "y": 0.2508,
+     "w": 0.3684,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.930890+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2f604251f3",
+   "pagina": 48,
+   "categoria": "mudar",
+   "texto": "O ponto delicado do desenho",
+   "comentario": "[Claude · escrita] Proposta: \"O desenho depende de como se define o braço de controle. Uma configuração única escolhida arbitrariamente tornaria a comparação vazia, pois o resultado dependeria dessa escolha. Por isso o controle é derivado por regra: aplica-se a mesma regra da Seção 3.7, alterando-se apenas o escopo do material sobre o qual ela é calculada.\"",
+   "rects": [
+    {
+     "p": 48,
+     "x": 0.1429,
+     "y": 0.1042,
+     "w": 0.2759,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:42.976710+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2fa243p55u",
+   "pagina": 49,
+   "categoria": "mudar",
+   "texto": "O braço Único não é definido como",
+   "comentario": "[Claude · escrita] Primeira frase com mais de 60 palavras, e depois \"contrafactual honesto\" e \"precisamente\". Proposta: \"Uma alternativa que parece natural seria definir o braço Único pela mediana dos limiares calibrados. O resultado, nesse caso, seria quase aritmético: por construção, o valor ótimo de cada litotipo supera a mediana dos valores ótimos nos dados desse mesmo litotipo, o que caracteriza regressão à média. Além disso, o controle passaria a ser função do tratamento. A regra aplicada ao material reunido responde à pergunta da H1: e se todos os litotipos tivessem sido tratados como um só? O desenho admite resultado negativo, e por isso a hipótese é falseável.\"",
+   "rects": [
+    {
+     "p": 49,
+     "x": 0.1429,
+     "y": 0.3537,
+     "w": 0.3129,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.042614+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b2fe344qu7i",
+   "pagina": 49,
+   "categoria": "mudar",
+   "texto": "A regra abaixo foi fixada",
+   "comentario": "[Claude · escrita] \"Antes\" três vezes na frase (e \"de antemão\" na anterior). Proposta: \"A regra abaixo foi fixada e registrada antes de o material ser enviado à avaliadora e de qualquer julgamento, inclusive o do autor.\"",
+   "rects": [
+    {
+     "p": 49,
+     "x": 0.3915,
+     "y": 0.8722,
+     "w": 0.2245,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.107951+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b301145305c",
+   "pagina": 51,
+   "categoria": "mudar",
+   "texto": "Foram declaradas também, antes",
+   "comentario": "[Claude · escrita] Sete análises numa frase de mais de 100 palavras, separadas por ponto e vírgula. A diretriz 1.3 pede lista. Proposta: \"Foram declaradas também, antes dos julgamentos, sete análises secundárias, de caráter exploratório, que não decidem H1:\" e um itemize com os sete itens, sem mudar o conteúdo.",
+   "rects": [
+    {
+     "p": 51,
+     "x": 0.1429,
+     "y": 0.1042,
+     "w": 0.3058,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.153450+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b303e460inw",
+   "pagina": 51,
+   "categoria": "mudar",
+   "texto": "A diferença não foi uniformizada",
+   "comentario": "[Claude · escrita] \"Máquina\" e \"versão\" quatro vezes cada no parágrafo. Proposta: \"A diferença não foi uniformizada, porque a validade dos resultados depende da versão da biblioteca de modelos, que cada registro de calibração grava.\" O resto do parágrafo fica.",
+   "rects": [
+    {
+     "p": 51,
+     "x": 0.4654,
+     "y": 0.4007,
+     "w": 0.2965,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.198899+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b306c47gdix",
+   "pagina": 51,
+   "categoria": "sair",
+   "texto": "Nas duas máquinas, o Professor roda",
+   "comentario": "[Claude · escrita] Repete o que a 3.5 (mesma configuração) e a 3.5.1 (verificado nas duas versões) já disseram. Proposta: remover o parágrafo.",
+   "rects": [
+    {
+     "p": 51,
+     "x": 0.1429,
+     "y": 0.8666,
+     "w": 0.347,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.244338+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b3099489g8j",
+   "pagina": 53,
+   "categoria": "mudar",
+   "texto": "Este capítulo segue a ordem do",
+   "comentario": "[Claude · escrita] Proposta mais curta: \"Este capítulo segue a ordem do Capítulo 3: o classificador, as verificações que sustentam o Professor, a calibração da faixa A e o experimento.\"",
+   "rects": [
+    {
+     "p": 53,
+     "x": 0.1429,
+     "y": 0.1477,
+     "w": 0.2962,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.289777+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b30c749rl26",
+   "pagina": 53,
+   "categoria": "mudar",
+   "texto": "Uma sondagem por similaridade",
+   "comentario": "[Claude · escrita] \"Sondagem\" confunde com \"sonda\", e \"esse litotipo... em todos: em outros\" enrola. Proposta: \"Uma comparação por similaridade de cor e brilho reforça essa leitura para esse litotipo; em outros, porém, o teste está tão próximo do treinamento quanto a validação.\"",
+   "rects": [
+    {
+     "p": 53,
+     "x": 0.2546,
+     "y": 0.5907,
+     "w": 0.2924,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.335247+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b30f650nev1",
+   "pagina": 53,
+   "categoria": "sair",
+   "texto": "e nenhum é tratado como",
+   "comentario": "[Claude · escrita] Não se entende o que seria um número ser \"erro do outro\". Proposta: \"Os dois números descrevem cenários de uso distintos.\"",
+   "rects": [
+    {
+     "p": 53,
+     "x": 0.6349,
+     "y": 0.9094,
+     "w": 0.2286,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.382169+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b313a514r7e",
+   "pagina": 54,
+   "categoria": "mudar",
+   "texto": "afirma que executar o Professor",
+   "comentario": "[Claude · escrita] Repete a 3.5.1 quase inteira antes de começar. Proposta para o parágrafo: \"Todo o protocolo de calibração depende da equivalência afirmada na Seção 3.5.1. Por isso ela foi verificada por execução, além da inspeção do código.\"",
+   "rects": [
+    {
+     "p": 54,
+     "x": 0.2758,
+     "y": 0.4641,
+     "w": 0.2888,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.450896+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b316e52yg0i",
+   "pagina": 54,
+   "categoria": "mudar",
+   "texto": "comparou duas grandezas",
+   "comentario": "[Claude · escrita] São dois resultados comparados em três grandezas; o texto diz \"duas grandezas\" aqui e \"três grandezas\" no parágrafo seguinte. Proposta: \"comparou dois resultados em oito limiares...: o de executar o Professor com aquele limiar e o de filtrar...\". Na seguinte, \"no número de regiões\" vira \"no número de detecções\".",
+   "rects": [
+    {
+     "p": 54,
+     "x": 0.3476,
+     "y": 0.6105,
+     "w": 0.2431,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.502202+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b319d53s23s",
+   "pagina": 56,
+   "categoria": "mudar",
+   "texto": "não é igualmente benigno",
+   "comentario": "[Claude · escrita] Proposta: \"O caso individual, porém, pode ser grave: em uma detecção composta por 18 contornos, ...\" E, abaixo, \"A implicação é que o efeito é desprezível\" vira \"O efeito é, portanto, desprezível\".",
+   "rects": [
+    {
+     "p": 56,
+     "x": 0.1429,
+     "y": 0.4684,
+     "w": 0.2354,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.549436+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b31cc540h3v",
+   "pagina": 57,
+   "categoria": "mudar",
+   "texto": "O autor não ignorou a regra",
+   "comentario": "[Claude · escrita] Três frases seguidas dizem a mesma coisa (o que mudou foi o nível; a regra captou a ordem, e não o patamar; em outras palavras...). Proposta: \"O autor não ignorou a regra. A correlação entre os logaritmos dos dois limiares, nos 45 pares, é de 0,71: onde a regra corta alto, o autor também tende a cortar alto. O que mudou foi o nível, deslocado para cima por um fator que variou de par para par. A forma da curva carrega informação sobre onde cortar, mas não diz quanto de marcação é aceitável numa chapa comum.\"",
+   "rects": [
+    {
+     "p": 57,
+     "x": 0.1429,
+     "y": 0.6841,
+     "w": 0.2521,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.596671+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b31fd55ox2x",
+   "pagina": 60,
+   "categoria": "mudar",
+   "texto": "É o caso, previsto na Seção",
+   "comentario": "[Claude · escrita] Frase enrolada (\"mas com uma regularidade que um litotipo isolado não permitiria afirmar\"). Proposta: \"A Seção 3.7 previa que a curva poderia enganar em casos particulares; o que se observou foi uma divergência sistemática, que um litotipo isolado não permitiria afirmar.\"",
+   "rects": [
+    {
+     "p": 60,
+     "x": 0.1429,
+     "y": 0.6234,
+     "w": 0.2495,
+     "h": 0.0142
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.645628+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b323356gb75",
+   "pagina": 61,
+   "categoria": "mudar",
+   "texto": "Os limiares da regra foram recalculados",
+   "comentario": "[Claude · escrita] Difícil saber qual máquina e qual versão. Proposta: \"Os limiares da regra foram recalculados na máquina que processou essas chapas, com a versão da biblioteca instalada nela; a máquina e a versão são diferentes das usadas na calibração.\"",
+   "rects": [
+    {
+     "p": 61,
+     "x": 0.1904,
+     "y": 0.7971,
+     "w": 0.3584,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.699746+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b326457uytv",
+   "pagina": 63,
+   "categoria": "mudar",
+   "texto": "não tenta eliminar a arbitrariedade",
+   "comentario": "[Claude · escrita] \"Eliminar\" duas vezes, \"cabeça do inspetor\" e o \"não X; a proposta é Y\" com negrito. Proposta: \"A arbitrariedade dessa fronteira depende de convenção comercial, e nenhum sistema poderia eliminá-la. O ARIA a desloca: ela sai da experiência do inspetor e passa a um conjunto de sondas textuais e limiares de confiança por litotipo, gravado em arquivo versionável, produzido por uma regra idêntica para todos os litotipos e acompanhado do registro de cada divergência entre a regra e o julgamento do autor.\"",
+   "rects": [
+    {
+     "p": 63,
+     "x": 0.2153,
+     "y": 0.3378,
+     "w": 0.3003,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.748968+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b3294584dwe",
+   "pagina": 64,
+   "categoria": "mudar",
+   "texto": "As cinco contribuições listadas",
+   "comentario": "[Claude · escrita] É o trecho que ficou anotado como confuso na estrutura 3. \"Mesmo o desenho de quatro braços... vale\" não acrescenta, e \"resultado\" se repete. Proposta: \"As cinco contribuições listadas na Seção 1.6 não dependem do desfecho do experimento. Antes da auditoria, o trabalho já produziu quatro resultados, retomados aqui na ordem do Capítulo 4.\"",
+   "rects": [
+    {
+     "p": 64,
+     "x": 0.1422,
+     "y": 0.377,
+     "w": 0.283,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.796540+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b32c459bxum",
+   "pagina": 64,
+   "categoria": "mudar",
+   "texto": "O segundo sustenta a terceira",
+   "comentario": "[Claude · escrita] \"O segundo sustenta a terceira contribuição\" e \"O terceiro sustenta a segunda\" fazem o leitor voltar à lista para entender. Proposta: abrir cada parágrafo pelo assunto. 1º: \"No classificador, a reprodução atingiu...\". 2º: \"No Professor, verificou-se que o limiar de confiança é um filtro aplicado após a inferência, ...\". 3º: \"Na calibração dos onze litotipos da faixa A, o autor divergiu da regra em todos os 45 pares...\". 4º: \"Nos litotipos movimentados, o ajuste do limiar seguiu o mesmo padrão dos demais, e o que faltou foi vocabulário...\"",
+   "rects": [
+    {
+     "p": 64,
+     "x": 0.1429,
+     "y": 0.6956,
+     "w": 0.2731,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.844920+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b331c60swvm",
+   "pagina": 65,
+   "categoria": "mudar",
+   "texto": "É o protocolo que permite afirmar",
+   "comentario": "[Claude · escrita] Frase de 56 palavras que reconta o protocolo inteiro em trio. Proposta: \"Essa conclusão só é possível porque o protocolo separa a escolha das sondas da escolha do limiar, usa a mesma regra em todos os litotipos e registra cada divergência com o critério escrito ao lado.\" A frase final (\"não deixaria rastro\") fica.",
+   "rects": [
+    {
+     "p": 65,
+     "x": 0.8748,
+     "y": 0.1815,
+     "w": 0.0299,
+     "h": 0.0141
+    },
+    {
+     "p": 65,
+     "x": 0.1429,
+     "y": 0.2072,
+     "w": 0.2664,
+     "h": 0.0143
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.932296+00:00",
+   "n_ocorrencias": 1
+  },
+  {
+   "id": "cl1a22a2b334b61shbu",
+   "pagina": 65,
+   "categoria": "mudar",
+   "texto": "O desenho executa as faixas",
+   "comentario": "[Claude · escrita] \"(Seção 5.3)\" três vezes em dois parágrafos, e \"continuação direta\" já apareceu na 3.2 e na 3.3. Proposta: deixar a remissão só no fim do segundo parágrafo (\"Esses desdobramentos estão na Seção 5.3.\") e, aqui, \"as demais são o passo seguinte, no mesmo protocolo\"; o treinamento do Aluno, logo abaixo, vira \"e o seu treinamento fica para a sequência do trabalho\".",
+   "rects": [
+    {
+     "p": 65,
+     "x": 0.229,
+     "y": 0.5726,
+     "w": 0.2482,
+     "h": 0.0141
+    }
+   ],
+   "criada_em": "2026-11-30T01:56:43.979038+00:00",
+   "n_ocorrencias": 1
+  }
+ ]
+}

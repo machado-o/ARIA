@@ -13,8 +13,8 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 29/11/2026, noite):** estrutura, fatos (números), fatos (citações) e
-consistência encerrados e aplicados. Seguir com a sessão de **escrita** (ver *Texto do TCC →
+➡️ **Próximo (desde 29/11/2026, noite):** estrutura, fatos (números), fatos (citações),
+consistência e escrita encerrados e aplicados. Seguir com a **leitura de banca** (ver *Texto do TCC →
 Revisão em sessões*).
 Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
@@ -227,7 +227,19 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    Não mudou, por decisão do Henrique: "mais de mil imagens" na 5.2. Ficou como estava: a
    Carion sai com "[s.n.]" em vez de "[S.l.: s.n.]" (efeito do estilo com URL; sem local a pôr).
    Compilado: 79 páginas, sem erro nem referência indefinida.
-5. [ ] **Escrita** — frase por frase, com atenção a palavras repetidas (pedido do Henrique).
+5. [x] **Escrita** (29/11/2026), aplicada pelo Claude por delegação do Henrique, com o humanizer.
+   62 marcas em `revisao/marcas/claude_escrita_2026-11-29.json` (achados em `achados_escrita.json`),
+   sobre o PDF do commit `d7ddf1f`. Mudou, sem mudar o sentido:
+   - a construção "X, e não Y" ficou só onde o contraste é o ponto; saíram anúncios e aberturas
+     que repetiam o sumário (1.7, abertura dos Caps. 2, 3 e 4);
+   - frases longas divididas; as sete análises secundárias (3.10.1) viraram lista; três parágrafos
+     colados foram separados; o último trecho repetido da 3.11 saiu;
+   - palavras que confundiam: "sondagem", "merece uma precisão", "duas grandezas"; e o último
+     "varredura fora de linha" (3.8.3), que escapou da consistência;
+   - na 5.1, os quatro resultados abrem pelo assunto (o trecho confuso da estrutura 3).
+   - Decisões do Henrique: motivo do YOLO11 (ver D10) e "sem parâmetro livre" → "sem parâmetro
+     ajustado por litotipo" (1.6 e 3.7), com a sensibilidade na 4.3.1 (script novo).
+   Compilado: 77 páginas, sem erro nem referência indefinida.
 6. [ ] **Leitura de banca** — perguntas prováveis, para a defesa.
    - Achado na sessão de consistência (29/11): os agradecimentos dizem que a Marcelli ensinou o
      autor a "enxergar muitos dos defeitos" e que ele aprendeu "marcando chapas ao lado dela".
@@ -235,6 +247,9 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
      leitura do kappa e a independência da referência). O texto (1.3, 3.9.3) só diz que ela
      não participou da calibração, o que é verdade. Preparar a resposta ou decidir se o texto
      comenta.
+   - Parâmetros da regra (29/11): o texto dizia "sem parâmetro livre"; agora diz "sem parâmetro
+     ajustado por litotipo", e a 4.3.1 reporta a sensibilidade às constantes 80 e 0,9, medida por
+     `AI/SAM/sensibilidade_regra.py`. Na defesa: com início em 0,5 a regra muda em 33 dos 45 pares.
 
 ### Melhorias aceitas ou a decidir
 

@@ -494,6 +494,10 @@ grafia antiga.
 período de estudo inicial — avaliação apenas **se houver tempo**, com YOLO11 como baseline de
 versão. Não é bloqueador.
 
+> **29/11/2026 (motivo no texto do TCC):** YOLO11-seg por ser a versão vigente quando o trabalho
+> começou e a mesma do FracStoneAI, o que facilita a comparação futura. O motivo anterior
+> (comparabilidade de resultados antes e depois da troca) saiu, porque o Aluno não foi treinado.
+
 ---
 
 ## D11 — Aprendizado Ativo: TRABALHO FUTURO

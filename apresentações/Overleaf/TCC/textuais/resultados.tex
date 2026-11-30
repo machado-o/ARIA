@@ -1,6 +1,6 @@
 \chapter[RESULTADOS]{RESULTADOS}
 
-Este capítulo segue a ordem do Capítulo 3. Começa pelo classificador, o primeiro estágio; passa às verificações que sustentam o Professor, sem as quais o experimento não faria sentido, e à calibração da faixa A; e termina no experimento propriamente dito.
+Este capítulo segue a ordem do Capítulo 3: o classificador, as verificações que sustentam o Professor, a calibração da faixa A e o experimento.
 
 % TODO (estrutura): as seções 4.1 a 4.3 estão completas; a do experimento
 % aguarda os julgamentos da auditoria cega. A 4.2.3 (contornos) pode ganhar
@@ -11,11 +11,11 @@ Este capítulo segue a ordem do Capítulo 3. Começa pelo classificador, o prime
 
 A reprodução do classificador (Seção \ref{sec:classificador}) atingiu 96,72\% de acurácia sobre as 5.153 imagens da partição de teste original, com acurácia balanceada de 92,32\% e F1 macro de 0,924. Os erros concentram-se em poucos litotipos (15 dos 45 apresentam algum) e em poucos pares: \textit{naica} confundida com \textit{white\_olympus} em 33 imagens, \textit{white\_himalaya} com \textit{white\_liberdade} em 31, e \textit{white\_superiore} com \textit{kalahari} em 21 e com \textit{white\_olympus} em 15.
 
-O caso da \textit{white\_superiore} indica a causa. O modelo acertou 35 de suas 37 imagens de validação e nenhuma de suas 36 imagens de teste. Na inspeção visual, as imagens de teste são acinzentadas, com veios lineares e paralelos, enquanto as de treinamento e de validação são brancas, com veios ramificados: as de teste aparentam pertencer a outro bloco. Uma sondagem por similaridade de cor e brilho reforça essa leitura para esse litotipo, mas não se confirma em todos: em outros, o teste está tão próximo do treinamento quanto a validação.
+O caso da \textit{white\_superiore} indica a causa. O modelo acertou 35 de suas 37 imagens de validação e nenhuma de suas 36 imagens de teste. Na inspeção visual, as imagens de teste são acinzentadas, com veios lineares e paralelos, enquanto as de treinamento e de validação são brancas, com veios ramificados: as de teste aparentam pertencer a outro bloco. Uma comparação por similaridade de cor e brilho reforça essa leitura para esse litotipo; em outros, porém, o teste está tão próximo do treinamento quanto a validação.
 
 Para isolar o efeito do particionamento, o mesmo modelo foi treinado com a mesma receita e as partições sorteadas por imagem, como no trabalho original. O resultado foi de 99,92\% de acurácia, com 4 erros em 5.195 imagens, acima dos 99,21\% reportados pelo DeepStoneAI. A diferença de cerca de três pontos vem, portanto, da divisão dos dados, e não da resolução nem do modelo: no sorteio por imagem, chapas vizinhas das de treinamento, cortadas do mesmo bloco e com os mesmos veios, caem na partição de teste. A situação equivale a uma prova com questões quase iguais às da lista de exercícios: a nota passa a medir, em parte, a memória da lista.
 
-Os dois números descrevem cenários de uso distintos, e nenhum é tratado como erro do outro. O de 99,92\% corresponde a classificar chapas de um bloco já visto, situação comum na indústria, em que um mesmo bloco gera dezenas de chapas. O de 96,72\% aproxima-se de classificar chapas de um bloco novo. O valor do DeepStoneAI não é diretamente comparável a nenhum dos dois, por adotar particionamento próprio. O modelo empregado no \textit{pipeline} é o treinado sobre as partições originais.
+Os dois números descrevem cenários de uso distintos. O de 99,92\% corresponde a classificar chapas de um bloco já visto, situação comum na indústria, em que um mesmo bloco gera dezenas de chapas. O de 96,72\% aproxima-se de classificar chapas de um bloco novo. O valor do DeepStoneAI não é diretamente comparável a nenhum dos dois, por adotar particionamento próprio. O modelo empregado no \textit{pipeline} é o treinado sobre as partições originais.
 
 \section{Verificações do Professor}
 \label{sec:res_verificacoes}
@@ -25,11 +25,11 @@ Antes de calibrar, três propriedades do Professor foram verificadas: que captur
 \subsection{Equivalência da varredura sobre a captura}
 \label{sec:res_d18}
 
-A Seção \ref{sec:varredura} afirma que executar o Professor uma única vez com o limiar no piso e filtrar o material armazenado é exatamente equivalente a reexecutar o modelo em cada limiar. Como todo o protocolo de calibração depende dessa afirmação, ela foi verificada por execução, e não apenas por inspeção do código.
+Todo o protocolo de calibração depende da equivalência afirmada na Seção \ref{sec:varredura}. Por isso, ela foi verificada por execução, além da inspeção do código.
 
-O procedimento fixou uma imagem e, para cada uma de quatro sondas (\textit{crack}, \textit{vein}, \textit{stain} e \textit{dark patches}), comparou duas grandezas em oito limiares distribuídos entre 0,005 e 0,50: o resultado de executar o Professor com aquele limiar e o resultado de filtrar, naquele mesmo valor, o material capturado com o limiar no piso de 0,001. A comparação abrangeu o número de detecções, as confianças e os vértices dos polígonos, sem tolerância numérica.
+O procedimento fixou uma imagem e, para cada uma de quatro sondas (\textit{crack}, \textit{vein}, \textit{stain} e \textit{dark patches}), comparou dois resultados em oito limiares distribuídos entre 0,005 e 0,50: o de executar o Professor com aquele limiar e o de filtrar, naquele mesmo valor, o material capturado com o limiar no piso de 0,001. A comparação abrangeu o número de detecções, as confianças e os vértices dos polígonos, sem tolerância numérica.
 
-A verificação foi executada três vezes. A primeira, sobre a imagem de descoberta da \textit{siena\_white}, primeiro litotipo selecionado, antes do início da calibração. As outras duas, sobre a imagem de descoberta da \textit{golden\_storm}, uma em cada versão da biblioteca de modelos do Quadro \ref{quad:ambiente}; estas são as registradas no repositório, e a segunda delas já incorpora a mudança no tratamento dos contornos descrita na Seção \ref{sec:res_contornos}. Nas três, as 32 comparações deram resultado idêntico nas três grandezas, sem divergência em nenhum limiar, no número de regiões ou em qualquer coordenada de polígono. A Tabela \ref{tab:d18} resume o número de detecções sobreviventes em cada configuração na primeira execução; como o valor é idêntico nos dois métodos, cada célula traz um número só.
+A verificação foi executada três vezes. A primeira, sobre a imagem de descoberta da \textit{siena\_white}, primeiro litotipo selecionado, antes do início da calibração. As outras duas, sobre a imagem de descoberta da \textit{golden\_storm}, uma em cada versão da biblioteca de modelos do Quadro \ref{quad:ambiente}; estas são as registradas no repositório, e a segunda delas já incorpora a mudança no tratamento dos contornos descrita na Seção \ref{sec:res_contornos}. Nas três, as 32 comparações deram resultado idêntico nas três grandezas, sem divergência em nenhum limiar, no número de detecções ou em qualquer coordenada de polígono. A Tabela \ref{tab:d18} resume o número de detecções sobreviventes em cada configuração na primeira execução; como o valor é idêntico nos dois métodos, cada célula traz um número só.
 
 \begin{table}[ht]
   \caption{Detecções sobreviventes por limiar na imagem de descoberta da \textit{siena\_white}, idênticas entre execução real e varredura sobre a captura.}
@@ -78,9 +78,10 @@ Os valores de confiança percorrem quase duas ordens de grandeza, de 0,011 a 0,7
 
 A Seção \ref{sec:poligonos} descreve a fusão dos contornos desconexos de uma detecção em uma única poligonal e a decisão de separá-los. Esta seção traz as medições que motivaram a decisão e as que verificaram o seu efeito.
 
-A medição sobre a imagem de descoberta da \textit{siena\_white}, com a sonda \textit{crack} no limiar de 0,08, encontrou 45 detecções com mais de um contorno em um total de 76. Como os trajetos de ligação têm área praticamente nula, o efeito agregado é pequeno: a área total dos polígonos supera a das máscaras em 2,4\%, e a sobreposição entre a união das máscaras e a união dos polígonos atinge IoU de 0,928. O caso individual, porém, não é igualmente benigno: em uma detecção composta por 18 contornos, a área do polígono alcançou 2,5 vezes a da máscara correspondente.
+A medição sobre a imagem de descoberta da \textit{siena\_white}, com a sonda \textit{crack} no limiar de 0,08, encontrou 45 detecções com mais de um contorno em um total de 76. Como os trajetos de ligação têm área praticamente nula, o efeito agregado é pequeno: a área total dos polígonos supera a das máscaras em 2,4\%, e a sobreposição entre a união das máscaras e a união dos polígonos atinge IoU de 0,928. O caso individual, porém, pode ser grave: em uma detecção composta por 18 contornos, a área do polígono alcançou 2,5 vezes a da máscara correspondente.
 
-A implicação é que o efeito é desprezível quando se avalia a cobertura agregada, mas não quando uma detecção fragmentada é tomada isoladamente como instância de treinamento.
+O efeito é, portanto, desprezível quando se avalia a cobertura agregada, mas não quando uma detecção fragmentada é tomada isoladamente como instância de treinamento.
+
 Depois da separação, verificou-se, nos três litotipos calibrados à época, que as contagens por imagem no limiar adotado (36 pares de imagem e sonda) e o limiar produzido pela regra (nove sondas) permaneceram idênticos após a mudança, e a verificação da Seção \ref{sec:res_d18} foi repetida com o mesmo resultado.
 
 A mudança tem um efeito residual no piso de confiança. Um contorno com menos de três pontos não forma polígono e é descartado; uma detecção composta apenas de contornos assim deixa de existir, quando antes a fusão reunia seus pontos e ela sobrevivia. Em 168 pares de imagem e sonda medidos, 15 perderam uma única detecção no piso de 0,001, e nenhum perdeu detecção acima do limiar adotado pelo autor.
@@ -93,6 +94,7 @@ Os onze litotipos da faixa A foram calibrados pelo protocolo da Seção \ref{sec
 A etapa de descoberta admitiu de duas a seis sondas por litotipo, em um total de 45 pares de litotipo e sonda. As sondas mais admitidas foram \textit{crack} e \textit{dark patches}, em nove litotipos cada, e a menos admitida foi \textit{vein}, em três. A sonda \textit{white stain}, registrada durante a calibração da faixa, pôde ser avaliada nos sete litotipos calibrados depois do registro e foi admitida em seis deles; nos outros quatro, permanece candidata não avaliada, como prevê a Seção \ref{sec:sondas}.
 
 \subsection{Divergência entre a regra e o autor}
+\label{sec:res_divergencia}
 
 Em nenhum dos 45 pares o autor adotou o limiar produzido pela regra, e em todos adotou um valor maior. A razão entre o limiar adotado e o da regra teve mediana de 3,3, com quartis de 2,3 e 4,7, e variou de 1,08, na sonda \textit{crack} da \textit{shadow\_white}, a 17,9, na sonda \textit{white stain} da \textit{white\_olympus}. Em 34 dos 45 pares, o limiar adotado foi ao menos o dobro do da regra. A Figura \ref{fig:regra_x_autor} mostra os 45 pares: todos ficam acima da diagonal em que os dois limiares seriam iguais. A Tabela \ref{tab:calib_faixa_a} resume os valores por litotipo, e o Apêndice \ref{apendice:limiares} lista os dois limiares de cada par.
 
@@ -104,9 +106,11 @@ Em nenhum dos 45 pares o autor adotou o limiar produzido pela regra, e em todos 
   \legend{Elaborado pelo autor (2026)}
 \end{figure}
 
-O autor não ignorou a regra. A correlação entre os logaritmos dos dois limiares, nos 45 pares, é de 0,71: onde a regra corta alto, o autor também tende a cortar alto, e onde ela corta baixo, ele tende a cortar baixo. O que mudou foi o nível, deslocado para cima por um fator que variou de par para par. A regra captou, em boa parte, a ordem relativa entre as sondas, e não o patamar. Em outras palavras, a forma da curva carrega informação sobre onde cortar, mas não diz quanto de marcação é aceitável numa chapa comum.
+O autor não ignorou a regra. A correlação entre os logaritmos dos dois limiares, nos 45 pares, é de 0,71: onde a regra corta alto, o autor também tende a cortar alto. O que mudou foi o nível, deslocado para cima por um fator que variou de par para par. A forma da curva carrega informação sobre onde cortar, mas não diz quanto de marcação é aceitável numa chapa comum.
 
 A divergência foi medida sob uma condição que favorecia a concordância. A ferramenta de calibração abre o controle do limiar no valor da regra (Seção \ref{sec:ferramentas}), e um valor de partida tende a atrair o ajuste para perto de si. Mesmo assim, o autor se afastou da regra nos 45 pares, sempre no mesmo sentido. Se houve ancoragem, ela aproximou os dois limiares, e a divergência real tende a ser maior que a medida.
+
+A divergência pouco depende das duas constantes da grade em que a regra é calculada (Seção \ref{sec:regra}). Com 40 a 1.000 limiares em vez de 80, o limiar da regra mudou mais de 10\% em 4 a 10 dos 45 pares; com o início entre 0,8 e 1,0 vez a menor confiança, em vez de 0,9, mudou em 4 a 11. Nessas variações, a razão mediana entre o limiar do autor e o da regra ficou entre 3,0 e 3,6, e no máximo um par, em cada uma, inverteu o sentido da divergência. A regra é mais sensível quando a grade começa bem abaixo da menor confiança observada, num trecho em que nenhuma detecção é eliminada: com o início em 0,5, o limiar mudou mais de 10\% em 33 pares e, em mediana, caiu para 0,36 do valor original, o que aumentaria a distância até o limiar do autor.
 
 \begin{table}[ht]
   \caption{Calibração da faixa A: sondas admitidas, razão entre o limiar do autor e o da regra, e marcações no limiar do autor.}
@@ -157,7 +161,7 @@ A Figura \ref{fig:ex_siena} mostra o efeito na imagem forte da \textit{siena\_wh
 
 Os critérios escritos indicam de onde vem a divergência. Em sete dos onze litotipos, o critério gira em torno de uma mesma condição: subir o limiar até que a matriz limpa da rocha deixe de ser marcada. Quando o registro diz em qual imagem, é a típica, em três litotipos, ou a sutil, em um. Na \textit{itaunas\_white}, por exemplo, o registro diz: ``Subi até não marcar a rocha limpa, tudo que devia marcar foi marcado''. A regra não tem acesso a essa condição. O joelho depende apenas da forma da curva de contagem, e não do conteúdo do que é marcado. A divergência para cima é coerente com um critério de precisão que a curva não enxerga, e com a direção que a literatura de pseudo-rotulagem recomenda (Seção \ref{sec:ruidosos}).
 
-É o caso, previsto na Seção \ref{sec:regra}, em que a curva engana, mas com uma regularidade que um litotipo isolado não permitiria afirmar: a divergência foi sistemática e sempre no mesmo sentido. Qual dos dois limiares marca melhor é a pergunta que o experimento responde, ao comparar os braços Regra-autor e Ajustado.
+A Seção \ref{sec:regra} previa que a curva poderia enganar em casos particulares; o que se observou foi uma divergência sistemática, que um litotipo isolado não permitiria afirmar. Qual dos dois limiares marca melhor é a pergunta que o experimento responde, ao comparar os braços Regra-autor e Ajustado.
 
 \subsection{Litotipos movimentados: o que marcar, e não quanto}
 
@@ -178,7 +182,7 @@ A Figura \ref{fig:ex_mirage} mostra a imagem forte da \textit{white\_mirage}, um
 \section{Experimento --- Critério por Litotipo \textit{versus} Critério Único}
 \label{sec:res_exp1}
 
-Os quatro braços foram aplicados às 33 chapas da amostra de avaliação (Seção \ref{sec:referencia}). Os limiares da regra foram recalculados sobre a captura feita na mesma versão da biblioteca usada nessas chapas, em uma máquina diferente da que produziu a calibração. Nos 45 pares de litotipo e sonda da calibração, o valor recalculado diferiu do registrado em no máximo 0,0002 em 43 casos, e em 0,0013 e 0,0125 nos outros dois: a regra mostrou-se reproduzível entre equipamentos e versões.
+Os quatro braços foram aplicados às 33 chapas da amostra de avaliação (Seção \ref{sec:referencia}). Os limiares da regra foram recalculados na máquina que processou essas chapas, sobre uma captura feita com a versão da biblioteca instalada nela; a máquina e a versão são diferentes das usadas na calibração. Nos 45 pares de litotipo e sonda da calibração, o valor recalculado diferiu do registrado em no máximo 0,0002 em 43 casos, e em 0,0013 e 0,0125 nos outros dois: a regra mostrou-se reproduzível entre equipamentos e versões.
 
 O braço Único, aplicado com o limiar obtido sobre os onze litotipos reunidos, produziu de longe o maior volume de marcações (Tabela \ref{tab:exp1_volume}). Sobre o material reunido, o joelho das sondas \textit{crack} e \textit{dark patches} caiu em 0,0071 e 0,0167, próximo ao piso de captura, e as duas respondem por 77\% das marcações desse braço. A explicação mais provável é a mistura: cada litotipo tem a queda da sua curva num ponto diferente da escala de confiança, e, somados os onze, as quedas se espalham e o joelho da soma desloca-se para perto do começo da curva. Tratar os litotipos como um só, portanto, empurra o limiar dessas sondas para perto do piso, o que não aconteceu em nenhum dos onze litotipos tomados um a um: neles, o limiar da regra foi de 0,018 a 0,179 para \textit{crack} e de 0,040 a 0,238 para \textit{dark patches}. Quanto desse volume corresponde a defeito é o que a auditoria responde.
 
