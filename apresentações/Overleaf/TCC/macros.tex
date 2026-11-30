@@ -30,8 +30,8 @@
 \approvaldate{15}{Outubro}{2026}
 
 % Palavras-chaves
-\palavraschave{Visão Computacional}[Segmentação Semântica][Rochas Ornamentais][Modelos de Fundação][Pseudo-rotulagem]
-\keywords{Computer Vision}[Semantic Segmentation][Dimension Stone][Foundation Models][Pseudo-labeling]
+\palavraschave{Visão Computacional}[Segmentação de Imagens][Rochas Ornamentais][Modelos de Fundação][Pseudo-rotulagem]
+\keywords{Computer Vision}[Image Segmentation][Dimension Stone][Foundation Models][Pseudo-labelling]
 
 % Ficha catalográfica
 \fichabiblioteca{
@@ -71,3 +71,5 @@
 %% Listas [Siglas e Simbolos]
 \editarlistasiglas{\input{pre_textuais/siglas}}
 \editarlistasimbolos{\input{pre_textuais/simbolos}}
+% Código numerado em sequência, como figuras, tabelas e quadros (revisão de consistência, 29/11/2026).
+\AtBeginDocument{\renewcommand{\thelstlisting}{\arabic{lstlisting}}}

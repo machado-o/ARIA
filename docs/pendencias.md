@@ -13,8 +13,9 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 29/11/2026, tarde):** estrutura, fatos (números) e fatos (citações) encerrados e
-aplicados. Seguir com a sessão de **consistência** (ver *Texto do TCC → Revisão em sessões*).
+➡️ **Próximo (desde 29/11/2026, noite):** estrutura, fatos (números), fatos (citações) e
+consistência encerrados e aplicados. Seguir com a sessão de **escrita** (ver *Texto do TCC →
+Revisão em sessões*).
 Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
 Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
 calendário até a entrega de 02/12: 29/11 estrutura + fatos; 30/11 citações + consistência; 01/12
@@ -199,13 +200,41 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    **Não verificado:** o texto do Vidal (2013), porque o repositório do CETEM estava em manutenção (as
    duas citações seguem sem página, por decisão do Henrique), e o artigo do Bahiense (2023), que não
    abriu (dados do governo do ES confirmam a liderança nas exportações).
-4. [ ] **Consistência** — termos (imagem × vaga, nomes dos braços, *Stain* × *stain*), remissões,
-   legendas, ABNT. Achado na estrutura 3 (28/11): a 3.8.2 diz que as etapas do calibrador
-   "correspondem às duas perguntas da Seção \ref{sec:regra}", mas as duas perguntas (quais sondas,
-   qual limiar) estão na 3.6 (`sec:protocolo`). Na mesma 3.8.2, "É a forma visual do princípio da
-   Seção \ref{sec:regra}" (um limiar submetido a três casos): o princípio também está na 3.6.
+4. [x] **Consistência** (29/11/2026). 38 marcas em `revisao/marcas/claude_consistencia_2026-11-29.json`
+   (achados em `achados_consistencia.json`), respondidas pelo Henrique e aplicadas; uma retirada
+   pelo Claude (a 11: um Aluno por litotipo é o plano, D6, e o classificador escolher as sondas
+   também está certo). Mudou:
+   - **Termos.** Braços com nome curto em todo o texto: **Único, Regra-todas, Regra-autor,
+     Ajustado** ("Calibrado" confundiria com "critério calibrado"). "Fora de linha" saiu: o
+     Professor roda "fora da linha de produção" e a varredura é "sobre a captura" (captura =
+     a execução única no piso, definida na 3.5; títulos da 3.5.1 e 4.2.1 mudaram). Sondas em
+     minúscula (*stain*, *dark patches*): o tokenizador do CLIP já rebaixa a caixa; o Código 1
+     segue o arquivo real. "Vaga" definida na 3.6; Quadro 5 com Descoberta/Sutil/Típica/Forte;
+     contagens são de detecções/marcações, não de "regiões"; "arcabouço" só para o PyTorch.
+   - **Remissões.** 3.8.2 (duas) → 3.6; 2.3 → 4.2.2; "(Seção 3.10)" repetido na 3.9.1 saiu.
+   - **Fatos entre seções.** Verificação da varredura "para um conjunto de sondas"; braço Único
+     sobre "os litotipos calibrados (os onze da faixa A)"; "33 imagens de limiar (três por
+     litotipo, do treinamento)"; curva do calibrador descrita como é (quatro curvas, duas linhas).
+   - **Figura 1 refeita** por `AI/SAM/figura_arquitetura.py` (novo): litotipo, SAM 3, um Aluno
+     por litotipo; "dataset" e "train" ficam em inglês, por decisão do Henrique.
+   - **ABNT.** Fontes "Elaborado pelo autor (2026)", Nota em linha própria, sem ponto duplo;
+     Código numerado em sequência e com Fonte, "[...]" no campo protocolo; Meyer com apud;
+     citação da 1.1 em ordem alfabética; palavra-chave "Segmentação de Imagens" / "Image
+     Segmentation", "Pseudo-labelling". `.bib`: partículas (da, de), {E}spírito {S}anto,
+     {Industry 4.0}, TCC do Pedro como `@thesis`, Boxes2Pixels como arXiv igual aos outros,
+     editoras fora dos artigos. **Sem "Acesso em"**, por decisão do Henrique.
+   - 5.3 ganhou "Avaliação por profissionais do setor" (fecha o aberto da estrutura 4).
+   Não mudou, por decisão do Henrique: "mais de mil imagens" na 5.2. Ficou como estava: a
+   Carion sai com "[s.n.]" em vez de "[S.l.: s.n.]" (efeito do estilo com URL; sem local a pôr).
+   Compilado: 79 páginas, sem erro nem referência indefinida.
 5. [ ] **Escrita** — frase por frase, com atenção a palavras repetidas (pedido do Henrique).
 6. [ ] **Leitura de banca** — perguntas prováveis, para a defesa.
+   - Achado na sessão de consistência (29/11): os agradecimentos dizem que a Marcelli ensinou o
+     autor a "enxergar muitos dos defeitos" e que ele aprendeu "marcando chapas ao lado dela".
+     A banca pode perguntar se avaliadora e autor/calibrador compartilham critério (afeta a
+     leitura do kappa e a independência da referência). O texto (1.3, 3.9.3) só diz que ela
+     não participou da calibração, o que é verdade. Preparar a resposta ou decidir se o texto
+     comenta.
 
 ### Melhorias aceitas ou a decidir
 

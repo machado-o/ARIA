@@ -30,7 +30,7 @@ As cinco contribuições listadas na Seção \ref{sec:contribuicoes} não depend
 
 O primeiro vem do classificador. A reprodução atingiu 96,72\% de acurácia nas partições originais do conjunto de dados e 99,92\% quando treinada com as partições sorteadas por imagem, como no trabalho original (Seção \ref{sec:res_classificador}). A diferença vem da divisão dos dados, e não do modelo nem da resolução: no sorteio por imagem, chapas cortadas do mesmo bloco caem no treinamento e no teste. Para quem trabalha com esse conjunto de dados, a consequência é que a acurácia medida depende de as chapas avaliadas virem ou não de blocos já vistos.
 
-O segundo sustenta a terceira contribuição: o limiar de confiança do Professor é um filtro aplicado após a inferência, o que torna a varredura de limiares fora de linha exatamente equivalente a reexecutar o modelo. A propriedade foi verificada experimentalmente, sem tolerância numérica, em duas versões da biblioteca, e reduz o ciclo de calibração de minutos para milissegundos.
+O segundo sustenta a terceira contribuição: o limiar de confiança do Professor é um filtro aplicado após a inferência, o que torna a varredura de limiares sobre a captura exatamente equivalente a reexecutar o modelo. A propriedade foi verificada experimentalmente, sem tolerância numérica, em duas versões da biblioteca, e reduz o ciclo de calibração de minutos para milissegundos.
 
 O terceiro sustenta a segunda contribuição e veio da aplicação do protocolo aos onze litotipos da faixa A. O autor divergiu da regra em todos os 45 pares de litotipo e sonda, sempre para cima, com o limiar adotado em torno de três vezes o da regra (Seção \ref{sec:res_calibracao}), mesmo partindo, na ferramenta, do valor da regra. Os dois limiares andaram juntos (correlação de 0,71 entre seus logaritmos), o que indica que a forma da curva carrega informação sobre onde cortar, e os critérios escritos mostram o que ela não carrega: quanto de marcação é aceitável numa chapa comum. Em sete dos onze litotipos, o critério escrito foi subir o limiar até a matriz limpa da rocha deixar de ser marcada. É o protocolo que permite afirmar isso: a separação entre a imagem que descobre \textit{quais} sondas entram e as três que submetem um \textit{único} limiar a casos sutil, típico e forte, a distinção entre o valor do limiar, que varia por litotipo, e a regra que o produz, que não varia, e o registro de cada divergência, com o critério escrito ao lado. No processo de marcação manual, uma divergência dessas não deixaria rastro.
 
@@ -41,7 +41,7 @@ O quarto resultado é a localização da dificuldade nos litotipos movimentados.
 
 Os resultados desta versão cobrem a faixa A, os onze litotipos com mais de mil imagens. O desenho executa as faixas de volume em sequência, cada uma como marco completo, e as demais são a continuação direta do trabalho (Seção \ref{sec:futuros}). A avaliação trata das marcações do Professor, que são o lugar onde o critério se materializa; o Aluno, que aprende a reproduzi-las em produção, faz parte da arquitetura descrita, e o seu treinamento é o passo seguinte. Todas as calibrações foram feitas pelo autor; o protocolo torna o critério explícito, e a comparação entre calibradores diferentes, aplicando-o ao mesmo litotipo, é a extensão natural (Seção \ref{sec:futuros}).
 
-A auditoria cega compara os braços entre si, que é o que a H1 pergunta. Levar essa avaliação a profissionais do setor não muda o protocolo e fica como desdobramento.
+A auditoria cega compara os braços entre si, que é o que a H1 pergunta. Levar essa avaliação a profissionais do setor não muda o protocolo e fica como desdobramento (Seção \ref{sec:futuros}).
 
 Além do escopo, os resultados têm limitações que convém deixar explícitas:
 
@@ -74,8 +74,10 @@ Os desdobramentos estão ordenados do mais próximo ao mais distante: primeiro o
 
   \item[Concordância entre calibradores] Repetir a calibração de um mesmo litotipo com calibradores diferentes, sob o mesmo protocolo, mediria quanto do critério é do protocolo e quanto é de quem o aplica, uma pergunta que só pode ser feita porque o critério passou a estar escrito.
 
+  \item[Avaliação por profissionais do setor] Repetir a auditoria cega com inspetores de chapas, sob o mesmo protocolo, mostraria se a ordem entre os braços se mantém quando quem julga faz isso por ofício.
+
   \item[Integração de ponta a ponta e medição de latência] Conectar o classificador, já treinado, ao roteamento automático entre os três estágios, e medir a latência do sistema completo na linha de produção.
 
-  \item[Aprendizado ativo] O arranjo Professor--Aluno admite um ciclo em que o Professor reexamina, fora de linha, as predições de baixa confiança do Aluno em produção, realimentando o conjunto de treinamento.
+  \item[Aprendizado ativo] O arranjo Professor--Aluno admite um ciclo em que o Professor reexamina, fora da linha de produção, as predições de baixa confiança do Aluno em produção, realimentando o conjunto de treinamento.
 
 \end{description}

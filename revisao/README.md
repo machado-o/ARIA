@@ -59,9 +59,6 @@ data, depois de perguntada com alternativas prontas.
 
 ## 3. Hábitos do Henrique a respeitar
 
-- **"Sessão" × "seção":** ele troca as duas e pediu (28/11/2026) para ser avisado **toda vez**.
-  Sessão = período de trabalho ("sessão de estrutura"); seção = parte do texto ("Seção 3.5").
-  Avisar numa linha curta no início da resposta; quando estiver certo, não comentar.
 - Perguntas de decisão vão em **questionário com alternativas prontas**, não em relatório longo.
 - LaTeX com **um parágrafo por linha** (sem quebra manual). Estilo e regras: `docs/diretrizes-escrita.md`.
 - Fato se confere em `docs/`, nunca em `apresentações/` (D13).
