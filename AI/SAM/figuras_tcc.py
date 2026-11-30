@@ -7,6 +7,7 @@ Gera em `apresentações/Overleaf/TCC/figuras/`:
   normalizada com a corda e o ponto mais distante dela (o joelho).
 - `regra_x_autor.png`: os 45 pares (litologia, sonda) da faixa A, limiar da
   regra × limiar do autor, em escala log, com a diagonal y = x.
+- `mesma_feicao.jpg`: o par de chapas do capítulo 1.
 - `exemplo_<rocha>_<vaga>.jpg`: cópia das figuras regra × autor que o
   `figuras_regra_autor.py` grava em `apresentações/jacitec/figuras/`.
 
@@ -166,6 +167,22 @@ def quatro_vagas(rocha: str) -> None:
     print(f"vagas_{rocha}.jpg")
 
 
+def mesma_feicao() -> None:
+    """Cap. 1: a linha escura que o autor marcou numa rocha e as que não marcou noutra."""
+    from PIL import Image
+
+    fig, eixos = plt.subplots(1, 2, figsize=(11, 3.5))
+    for ax, letra, rocha, vaga in zip(eixos, "ab", ("ipanema_beige", "white_olympus"),
+                                      ("limiar_forte", "limiar_tipica")):
+        ax.imshow(Image.open(next((SELECT_ROCKS / rocha).glob(f"{vaga}.*"))))
+        ax.set_title(f"({letra}) {rocha}", fontsize=12)
+        ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(SAIDA / "mesma_feicao.jpg", dpi=170, bbox_inches="tight", pil_kwargs={"quality": 88})
+    plt.close(fig)
+    print("mesma_feicao.jpg")
+
+
 def copiar_exemplos() -> None:
     if not JACITEC.exists():
         print("sem apresentações/jacitec/figuras: rode o figuras_regra_autor.py antes")
@@ -184,6 +201,7 @@ def main() -> None:
     curva_joelho(a.rocha, a.sonda)
     regra_x_autor()
     quatro_vagas(a.rocha)
+    mesma_feicao()
     copiar_exemplos()
 
 

@@ -7,19 +7,16 @@ Regra da casa: item fechado sai daqui. Se ele deixou um fato que precisa ser lem
 para o documento certo (decisão, dataset, arquitetura). O histórico completo está no git; a
 versão anterior a esta reorganização é a do commit `fb24729`.
 
-Última atualização: 28/11/2026
+Última atualização: 30/11/2026
 
 ---
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 29/11/2026, noite):** estrutura, fatos (números), fatos (citações),
-consistência e escrita encerrados e aplicados. Seguir com a **leitura de banca** (ver *Texto do TCC →
-Revisão em sessões*).
-Antes de qualquer sessão, ler [`revisao/README.md`](../revisao/README.md). Pendentes da revisão de 28/11: a figura do
-Cap. 1 e a figura do aplicativo da auditoria (em *Melhorias aceitas ou a decidir*). Sugestão de
-calendário até a entrega de 02/12: 29/11 estrutura + fatos; 30/11 citações + consistência; 01/12
-escrita e compilação final.
+➡️ **Próximo (desde 30/11/2026):** as seis sessões de revisão estão encerradas e as duas figuras
+(Cap. 1 e aplicativo da auditoria) entraram. Falta o resultado da H1 (julgamentos da Marcelli e do
+Henrique, ver *Auditoria cega*), as pontas de *Falta para fechar* e a leitura livre do Henrique.
+Entrega em 02/12.
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 
@@ -240,7 +237,14 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
    - Decisões do Henrique: motivo do YOLO11 (ver D10) e "sem parâmetro livre" → "sem parâmetro
      ajustado por litotipo" (1.6 e 3.7), com a sensibilidade na 4.3.1 (script novo).
    Compilado: 77 páginas, sem erro nem referência indefinida.
-6. [ ] **Leitura de banca** — perguntas prováveis, para a defesa.
+6. [x] **Leitura de banca** — perguntas prováveis, para a defesa. Texto lido inteiro em 30/11 pelo
+   Claude; perguntas e respostas em [`reflexao.md`](reflexao.md), seção 9.
+   - Aplicado (decisão do Henrique): a 3.9.2 diz que as medidas contam marcações, e não anomalias
+     distintas, com os 57% de sobreposição entre sondas (`AI/SAM/sobreposicao_sondas.py`).
+   - Aplicado também: o limite de 200 detecções (3.5), o alcance do intervalo de 95% (3.9.2) e os
+     644 *pixels* (5.2, com item novo na 5.3; medição em `AI/SAM/comparar_resolucao.py`). A resolução
+     não se troca agora: exigiria recalibrar as 11 rochas e refazer a auditoria.
+   - **Falta:** a frase do Henrique sobre a `white stain` e, se a resposta vier, o motivo dos 644.
    - Achado na sessão de consistência (29/11): os agradecimentos dizem que a Marcelli ensinou o
      autor a "enxergar muitos dos defeitos" e que ele aprendeu "marcando chapas ao lado dela".
      A banca pode perguntar se avaliadora e autor/calibrador compartilham critério (afeta a
@@ -253,12 +257,12 @@ O Henrique revisa o texto com o Claude em sessões separadas, cada uma olhando u
 
 ### Melhorias aceitas ou a decidir
 
-- [ ] **Figura no Cap. 1** (aceita na revisão de estrutura, 28/11): a mesma feição sendo defeito
+- [x] **Figura no Cap. 1** (aceita na revisão de estrutura, 28/11): a mesma feição sendo defeito
   numa rocha e desenho valorizado em outra. Só imagens do `train/`. O Henrique escolhe as chapas,
-  porque a figura afirma o que é defeito.
-- [ ] **Figura do aplicativo da auditoria** na Seção 3.10 (aceita em 28/11). Não pode mostrar chapa
-  do `test/` antes de o Henrique julgar: ou uma tela montada com chapa do `train/`, ou a figura
-  entra depois dos julgamentos dele.
+  porque a figura afirma o que é defeito. Escolhido em 30/11: ipanema_beige forte ×
+  white_olympus típica (`figuras_tcc.py`, `mesma_feicao`).
+- [x] **Figura do aplicativo da auditoria** (30/11): na 3.9.1, tela montada com chapa do `train/`
+  por `AI/SAM/figura_auditoria.py`.
 - [ ] **Seção 4.4 (contornos) mais rica** (ideia do Henrique, 28/11): análise qualitativa com
   figuras (marcações que acertaram ou não), segmentações sobrepostas e o que isso implica, quais
   sondas geram mais polígonos, tamanho dos polígonos. Exige análise nova sobre o cache; hoje a

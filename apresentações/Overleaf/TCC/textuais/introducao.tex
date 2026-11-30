@@ -13,7 +13,15 @@ A visão computacional é uma resposta natural a esse tipo de problema, e o seto
 \section{Problema de Pesquisa}
 \label{sec:problema}
 
-O problema que este trabalho ataca é a arbitrariedade não registrada do critério de marcação, mais do que a dificuldade técnica de detectar anomalias. Não existe uma resposta absolutamente correta a ser descoberta: o que é defeito em um litotipo pode ser exatamente o padrão estético valorizado em outro. Isso limita o que um sistema automatizado pode prometer: ele continua tendo de escolher onde fica a fronteira, mas essa escolha deixa de depender só da experiência do inspetor e passa a ser um parâmetro que qualquer pessoa pode ler.
+O problema que este trabalho ataca é a arbitrariedade não registrada do critério de marcação, mais do que a dificuldade técnica de detectar anomalias. Não existe uma resposta absolutamente correta a ser descoberta: o que é defeito em um litotipo pode ser exatamente o padrão estético valorizado em outro. A Figura \ref{fig:mesma_feicao} traz um exemplo: com os limiares que o autor adotou na calibração, a linha escura que corta a chapa da \textit{ipanema\_beige} é marcada, e as linhas da chapa da \textit{white\_olympus}, que formam o desenho da rocha, não são. Isso limita o que um sistema automatizado pode prometer: ele continua tendo de escolher onde fica a fronteira, mas essa escolha deixa de depender só da experiência do inspetor e passa a ser um parâmetro que qualquer pessoa pode ler.
+
+\begin{figure}[ht]
+  \caption{Linhas escuras em dois litotipos: (a) na \textit{ipanema\_beige}, a linha interrompe a textura uniforme da rocha e foi marcada; (b) nesta chapa da \textit{white\_olympus}, as linhas formam o desenho da rocha e nenhuma foi marcada.}
+  \label{fig:mesma_feicao}
+  \centering
+  \includegraphics[width=\textwidth]{mesma_feicao.jpg}
+  \legend{Elaborado pelo autor (2026), sobre imagens de \citeonline{dataset_araujo2023}}
+\end{figure}
 
 Formula-se, assim, a seguinte pergunta de pesquisa: \textit{é possível materializar o critério de marcação de anomalias em chapas de rochas ornamentais como um conjunto de parâmetros explícito, versionável e específico por litotipo? E esse critério parametrizado produz marcações mais alinhadas ao julgamento humano do que um critério único aplicado a todas as rochas?}
 

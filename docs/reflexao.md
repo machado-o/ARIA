@@ -431,6 +431,40 @@ não virar ensaio.
 - *"Por que a `white stain` não entrou justamente na rocha em que nasceu?"* Ainda sem resposta
   escrita. Falta uma frase do Henrique.
 
+**Leitura de banca (30/11/2026).** Medido no cache das vagas (só `train/`), sem tocar na auditoria:
+
+- *"O que limita a curva do lado esquerdo?"* O modelo, e não o piso. O SAM 3 devolve no máximo 200
+  detecções por imagem e sonda (`num_queries=200`). Nas 324 capturas, a mediana é 195 e três quartos
+  têm 184 ou mais. A ponta esquerda da curva é quase a mesma em qualquer rocha, e a informação está
+  em **onde** ela cai. A regra normaliza o eixo, então não usa o valor absoluto.
+- *"A mesma anomalia não é contada várias vezes?"* É. A supressão de não-máximos age dentro de cada
+  sonda. Nas 33 imagens de limiar (`sobreposicao_sondas.py`), 57% das 572 marcações do autor (58% das 4.077 da regra) têm
+  outra, de **outra** sonda, sobre a mesma região (IoU ≥ 0,5). Precisão e recall contam
+  **marcações**, não anomalias distintas. O recall favorece o braço com mais sondas, o que pesa em
+  `regra_todas` × `regra_autor`; na H1 os dois braços usam todas as sondas.
+- *"O intervalo de confiança vale para quê?"* Para as marcações **destas 33 chapas**. A reamostragem
+  é por marcação dentro do estrato; não reamostra chapas. Generalizar para chapas novas exigiria
+  reamostrar por chapa, e os intervalos seriam mais largos.
+- *"O desempate pela precisão foi escolhido depois de ver os volumes (19/11 × 25/11)."* Verdade, e a
+  3.10.1 diz isso. Os motivos são anteriores e de fora (a direção da literatura, defeito raro), nenhum
+  julgamento existia, e a troca é reportada em números. Se a precisão for igual, H1 não se confirma.
+- *"Se a H1 compara a regra com a regra, e ninguém usa a regra pura, para que serve?"* Para isolar o
+  escopo do limiar. O que o sistema usa é o Ajustado, comparado ao Regra-autor no mesmo experimento.
+- *"Por que 644 pixels?"* **Motivo não registrado**: o valor está no código desde o primeiro commit
+  (20/05/2026); o tamanho do modelo na biblioteca é 1008. Medido em 30/11 nas 33 imagens de limiar
+  (45 pares, sem gravar cache; a captura a 644 reproduziu os limiares da regra registrados):
+  1008 custa 57 s contra 37 s; o limiar da regra muda mais de 10% em 42 dos 45 pares (mediana 1,29
+  vez); no limiar do autor, 572 marcações viram 1.002. Autor/regra cai de 3,3 para 2,6, e em 4 pares
+  o autor ficaria abaixo da regra (mas ele não calibrou a 1008). Resposta: limiar vale para uma
+  resolução, como vale para um modelo; todos os braços usaram a mesma, então a comparação é justa.
+  Não está medido se 1008 marca **melhor**.
+- *"A Marcelli ensinou o autor a enxergar os defeitos; os dois não têm o mesmo critério?"* Em parte.
+  Ela não teve contato com a calibração (D7). Consequência: o kappa entre os dois tende a ser
+  **maior** que entre estranhos, e por isso uma discordância medida seria evidência mais forte.
+  A previsão do Henrique (25/11) é que ela marque menos.
+- *"As constantes 80 e 0,9?"* Medido na 4.3.1. O ponto fraco é começar a grade muito abaixo da menor
+  confiança (0,5: 33 dos 45 pares mudam), e aí a regra se afasta ainda mais do autor.
+
 ---
 
 ## 10. Coisas desatualizadas encontradas nos documentos
