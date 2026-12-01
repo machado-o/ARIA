@@ -534,7 +534,8 @@ nem para o Claude, nem para o Henrique.
 
 > **Nota de 01/12/2026:** os dois artigos e a apresentação de PD1 foram para
 > `apresentações/anteriores/`. Na raiz ficam só o TCC (`Overleaf/TCC`) e a Jacitec (`jacitec/`, usada
-> pelos scripts de figura).
+> pelos scripts de figura). No mesmo dia o artigo da LatinoWare, recusado em 06/11, foi apagado
+> (Henrique); a última versão está no commit `452d538`.
 
 A verdade do projeto é `docs/`. A correção dessa pasta é uma tarefa posterior, listada em
 `pendencias.md`, e acontece **depois** que `docs/` estiver estável.

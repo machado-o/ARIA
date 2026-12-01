@@ -76,7 +76,7 @@ data, depois de perguntada com alternativas prontas.
 | `revisao_pdf.html` | O Henrique abre no navegador, carrega o PDF, grifa por cor e escreve notas |
 | `marcar.py` | Você: achados (`.json` com trecho + nota) → marcas com posição no PDF |
 | `mapear.py` | Marca → `arquivo.tex:linha`, mesmo que o texto tenha mudado depois |
-| `marcas/` | As marcas de cada sessão, nomeadas `claude_<sessão>_<data>.json` |
+| `marcas/` | As marcas de cada sessão, nomeadas `claude_<sessão>_<data>.json`. Apagada em 01/12/2026 (as antigas estão no commit `452d538`): criar a pasta antes de rodar o `marcar.py` |
 
 Cores da legenda: **Sair** (vermelho, remover), **Mudar** (amarelo, reescrever), **Acrescentar**
 (laranja, falta algo), **Mover** (rosa, o `marcar.py` acrescenta).

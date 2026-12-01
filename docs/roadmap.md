@@ -31,7 +31,7 @@ fevereiro de 2027. Data de trabalho da versão para a banca: 01/12/2026.
 | Monografia (`apresentações/Overleaf/TCC/`) | 🟡 tudo escrito menos o resultado do experimento; compila (22/11: 60 páginas, sem erro) |
 | Inferência em lote sobre o dataset (`sam_batch.py`) | ⏸️ trabalho futuro (D6) |
 | Treino e avaliação do YOLO | ⏸️ trabalho futuro (D6); `AI/YOLO/` está vazio |
-| Artigos de PD1 e LatinoWare | 🔴 desatualizados (D13); o da LatinoWare foi recusado (06/11) |
+| Artigos de PD1 e LatinoWare | 🔴 PD1 desatualizado (D13), guardado como entrega; o da LatinoWare foi recusado (06/11) e apagado (01/12) |
 
 ---
 

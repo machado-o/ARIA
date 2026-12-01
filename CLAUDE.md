@@ -37,7 +37,7 @@ Cada fato mora em **um** lugar só. Antes de escrever ou codar, consultar a font
 
 > ⚠️ **`apresentações/` não é fonte de verdade** (**D13**). A monografia
 > (`apresentações/Overleaf/TCC/`) foi realinhada às decisões e é onde se escreve, mas fato se
-> confere em `docs/`. O artigo da LatinoWare2026, o artigo e a apresentação de PD1 são saída
+> confere em `docs/`. O artigo e a apresentação de PD1 são saída
 > antiga, em `apresentações/anteriores/`: nunca copiar um fato de lá.
 
 ---
