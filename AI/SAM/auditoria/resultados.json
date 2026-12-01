@@ -323,6 +323,338 @@
     },
     "nao_sei": 0
    }
+  },
+  "Marcelli": {
+   "respondidas": 420,
+   "todas": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.28251864822338957,
+      "recall_relativo": 0.8174772849474292,
+      "marcacoes": 11964,
+      "precisao_ic95": [
+       0.20736658185479226,
+       0.3641726851930556
+      ],
+      "recall_relativo_ic95": [
+       0.7452013846912781,
+       0.8799209955728586
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.28550439162519564,
+      "recall_relativo": 0.5033069333187851,
+      "marcacoes": 7289,
+      "precisao_ic95": [
+       0.22654623562191137,
+       0.3442822668890311
+      ],
+      "recall_relativo_ic95": [
+       0.3958420931017561,
+       0.6375881081025725
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.30500482838190524,
+      "recall_relativo": 0.22764326512108998,
+      "marcacoes": 3086,
+      "precisao_ic95": [
+       0.22580615092109263,
+       0.38376919910527996
+      ],
+      "recall_relativo_ic95": [
+       0.1658573035657174,
+       0.3055006154516457
+      ]
+     },
+     "autor": {
+      "precisao": 0.4873846813988415,
+      "recall_relativo": 0.055873050949741626,
+      "marcacoes": 474,
+      "precisao_ic95": [
+       0.381549023814632,
+       0.5931988843595796
+      ],
+      "recall_relativo_ic95": [
+       0.04025918834363982,
+       0.07669967431895294
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": 0.0029857434018060736,
+      "precisao_ic95": [
+       -0.08270435048110983,
+       0.08228110615676805
+      ],
+      "recall_relativo": -0.31417035162864415,
+      "recall_relativo_ic95": [
+       -0.4676108089855563,
+       -0.12517959175424734
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": 0.019500436756709594,
+      "precisao_ic95": [
+       -0.044740792286665894,
+       0.08648368357713529
+      ],
+      "recall_relativo": -0.27566366819769506,
+      "recall_relativo_ic95": [
+       -0.36876742266170925,
+       -0.19661541541608926
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.18237985301693627,
+      "precisao_ic95": [
+       0.06124705888692469,
+       0.30666521197679525
+      ],
+      "recall_relativo": -0.17177021417134836,
+      "recall_relativo_ic95": [
+       -0.24159777613499153,
+       -0.11672648124933518
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 59,
+     "0110": 57,
+     "0111": 59,
+     "1000": 59,
+     "1100": 59,
+     "1110": 60,
+     "1111": 60
+    },
+    "nao_sei": 7
+   },
+   "movimentadas": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.39409741184533176,
+      "recall_relativo": 0.8402789768084783,
+      "marcacoes": 4447,
+      "precisao_ic95": [
+       0.26293198096362447,
+       0.5216425198368081
+      ],
+      "recall_relativo_ic95": [
+       0.7384992777498209,
+       0.9188155437852922
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.36740191345400974,
+      "recall_relativo": 0.4715660932876159,
+      "marcacoes": 2677,
+      "precisao_ic95": [
+       0.27488462346120646,
+       0.4621281253363555
+      ],
+      "recall_relativo_ic95": [
+       0.35124642541571727,
+       0.6476679105529929
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.3748132146274206,
+      "recall_relativo": 0.27908669692367477,
+      "marcacoes": 1553,
+      "precisao_ic95": [
+       0.264877528253135,
+       0.4926488007537807
+      ],
+      "recall_relativo_ic95": [
+       0.1959756342705144,
+       0.39724655159621064
+      ]
+     },
+     "autor": {
+      "precisao": 0.5044086707798501,
+      "recall_relativo": 0.05780071759101755,
+      "marcacoes": 239,
+      "precisao_ic95": [
+       0.3814008462756778,
+       0.6166820320071863
+      ],
+      "recall_relativo_ic95": [
+       0.041130995792762574,
+       0.08398123243494174
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": -0.026695498391322015,
+      "precisao_ic95": [
+       -0.1679253436460582,
+       0.11766881772381835
+      ],
+      "recall_relativo": -0.3687128835208624,
+      "recall_relativo_ic95": [
+       -0.5510504479416779,
+       -0.11265218259152908
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": 0.007411301173410878,
+      "precisao_ic95": [
+       -0.07765612541196676,
+       0.08845201533600905
+      ],
+      "recall_relativo": -0.19247939636394112,
+      "recall_relativo_ic95": [
+       -0.2970363433242798,
+       -0.11029594023253776
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.12959545615242946,
+      "precisao_ic95": [
+       -0.01875606328845171,
+       0.2751822533953035
+      ],
+      "recall_relativo": -0.22128597933265723,
+      "recall_relativo_ic95": [
+       -0.32566841249961903,
+       -0.1427031591999767
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 20,
+     "0110": 32,
+     "0111": 59,
+     "1000": 28,
+     "1100": 5,
+     "1110": 32,
+     "1111": 30
+    },
+    "nao_sei": 3
+   },
+   "demais": {
+    "bracos": {
+     "unico": {
+      "precisao": 0.20537089816078946,
+      "recall_relativo": 0.785749677401944,
+      "marcacoes": 7517,
+      "precisao_ic95": [
+       0.12353352455717202,
+       0.30436848562272334
+      ],
+      "recall_relativo_ic95": [
+       0.65584071886365,
+       0.8799406821492641
+      ]
+     },
+     "regra_todas": {
+      "precisao": 0.2376977323052778,
+      "recall_relativo": 0.5579754560125793,
+      "marcacoes": 4612,
+      "precisao_ic95": [
+       0.17551330406848617,
+       0.31077659523068224
+      ],
+      "recall_relativo_ic95": [
+       0.394969442209357,
+       0.7990974415238883
+      ]
+     },
+     "regra_autor": {
+      "precisao": 0.21511726151647875,
+      "recall_relativo": 0.167848774282553,
+      "marcacoes": 1533,
+      "precisao_ic95": [
+       0.11842698723324946,
+       0.3222010685552759
+      ],
+      "recall_relativo_ic95": [
+       0.09041425870878028,
+       0.279994705542013
+      ]
+     },
+     "autor": {
+      "precisao": 0.43333333333333335,
+      "recall_relativo": 0.051831134930947036,
+      "marcacoes": 235,
+      "precisao_ic95": [
+       0.26666666666666666,
+       0.6
+      ],
+      "recall_relativo_ic95": [
+       0.02964586961983998,
+       0.08708461936371895
+      ]
+     }
+    },
+    "comparacoes": {
+     "regra_todas-unico": {
+      "mede": "escopo do limiar (H1)",
+      "precisao": 0.03232683414448834,
+      "precisao_ic95": [
+       -0.06513213542611686,
+       0.12598191545891588
+      ],
+      "recall_relativo": -0.22777422138936476,
+      "recall_relativo_ic95": [
+       -0.4577424444439487,
+       0.11533075828910905
+      ]
+     },
+     "regra_autor-regra_todas": {
+      "mede": "seleção de sondas",
+      "precisao": -0.022580470788799045,
+      "precisao_ic95": [
+       -0.113236697470114,
+       0.0678050076303432
+      ],
+      "recall_relativo": -0.3901266817300263,
+      "recall_relativo_ic95": [
+       -0.5825899496263376,
+       -0.25674821067181086
+      ]
+     },
+     "autor-regra_autor": {
+      "mede": "ajuste do autor",
+      "precisao": 0.2182160718168546,
+      "precisao_ic95": [
+       0.04908146180846769,
+       0.39274655981113904
+      ],
+      "recall_relativo": -0.11601763935160594,
+      "recall_relativo_ic95": [
+       -0.21188184670563126,
+       -0.045316024057282106
+      ]
+     }
+    },
+    "julgados_por_estrato": {
+     "0100": 39,
+     "0110": 25,
+     "1000": 31,
+     "1100": 54,
+     "1110": 28,
+     "1111": 30
+    },
+    "nao_sei": 4
+   }
   }
+ },
+ "concordancia": {
+  "avaliadores": [
+   "Henrique",
+   "Marcelli"
+  ],
+  "itens": 413,
+  "concordancia": 0.7554479418886199,
+  "kappa": 0.32285190175484146
  }
 }

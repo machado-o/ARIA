@@ -19,7 +19,7 @@
 | D1 | Escopo | O TCC é o ARIA, isolado de qualquer empresa ou produto |
 | D2 | Sondas | As palavras são instrumentos de busca, não rótulos; rótulo único (`class_id = 0`) |
 | D3 | Problema | A arbitrariedade não escrita do critério de marcação, não o falso positivo |
-| D4 | Hipótese | **Só a H1** (a H2 saiu em 23/11). Decidida por dominância, com a precisão desempatando (emenda de 25/11) |
+| D4 | Hipótese | **Só a H1** (a H2 saiu em 23/11). Decidida por dominância, com a precisão desempatando (emenda de 25/11). **Refutada** pelo julgamento da avaliadora (resultado de 01/12) |
 | D5 | Experimento | Quatro braços do Professor (`unico`, `regra_todas`, `regra_autor`, `autor`); o teste da H1 é `unico` × `regra_todas` |
 | D6 | Experimento 2 | **Trabalho futuro** desde 23/11, com a H2 |
 | D7 | Referência | Auditoria cega (emenda de 19/11): avaliadora externa como referência, o autor julga à parte, kappa entre os dois |
@@ -164,6 +164,15 @@ litologia precisa para que a especialização compense?* (ver D6).
 >   regra e o do autor?; precisão por sonda; precisão de uma família de limiares entre o da regra
 >   e o do autor; precisão do braço `autor` julgada pelo autor × pela avaliadora. Detalhes em
 >   `reflexao.md`.
+
+> **Resultado (01/12/2026), com a regra acima aplicada como estava.** Julgamento da avaliadora
+> (420 itens, 30/11): `regra_todas` − `unico` = **+0,3 ponto de precisão** (IC −8,3 a 8,2) e
+> **−31,4 pontos de recall relativo** (IC −46,8 a −12,5). O `unico` é melhor numa medida e não é
+> pior na outra: vence por dominância, e a **H1 é refutada**. A regra só usa a palavra "refutada"
+> na troca; aqui vale por extensão, já que o `unico` vencer por dominância, sem precisar do
+> desempate, é mais forte contra a H1 do que vencer na troca. O julgamento do autor, sozinho,
+> daria o contrário (+5,6 de precisão, IC 0,3 a 10,5), e não decide. Kappa entre os dois: 0,32
+> (IC 0,23 a 0,42). Números em `AI/SAM/auditoria/resultados.json`; texto na seção 4.4 do TCC.
 
 ---
 

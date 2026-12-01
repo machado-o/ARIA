@@ -81,10 +81,10 @@ treino nenhum.
 3. ✅ Montar o pacote: 420 itens estratificados e intercalados, sem braço, sonda, litologia nem
    score. **Não rodar o `auditoria_preparar.py` de novo** (ver `CLAUDE.md`).
 4. ✅ Fixar como a H1 é decidida, antes dos julgamentos (emenda de 25/11 na D4).
-5. [ ] Julgamentos: a avaliadora e o autor, separados.
-6. [ ] Analisar com o `auditoria_analisar.py`: precisão e recall relativo por braço, IC 95%,
+5. ✅ Julgamentos: a avaliadora e o autor, separados (30/11).
+6. ✅ (01/12) Analisar com o `auditoria_analisar.py`: precisão e recall relativo por braço, IC 95%,
    kappa; e as análises secundárias registradas na D4.
-7. [ ] Escrever o resultado no TCC.
+7. ✅ (01/12) Escrever o resultado no TCC: H1 refutada (**D4**). Falta a figura.
 
 **Entregável:** a H1 respondida, com número e figura.
 

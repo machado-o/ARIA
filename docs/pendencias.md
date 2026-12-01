@@ -7,16 +7,15 @@ Regra da casa: item fechado sai daqui. Se ele deixou um fato que precisa ser lem
 para o documento certo (decisão, dataset, arquitetura). O histórico completo está no git; a
 versão anterior a esta reorganização é a do commit `fb24729`.
 
-Última atualização: 30/11/2026
+Última atualização: 01/12/2026
 
 ---
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 30/11/2026):** as seis sessões de revisão estão encerradas e as duas figuras
-(Cap. 1 e aplicativo da auditoria) entraram. Falta o resultado da H1 (julgamentos da Marcelli e do
-Henrique, ver *Auditoria cega*), as pontas de *Falta para fechar* e a leitura livre do Henrique.
-Entrega em 02/12.
+➡️ **Próximo (desde 01/12/2026):** a Marcelli devolveu os 420 julgamentos (30/11) e o resultado
+está no texto: **H1 refutada** (D4, seção 4.4, 5.1, resumo e abstract). Falta o Henrique ler esses
+trechos, dar commit e push, puxar no Overleaf e entregar. Entrega em **02/12**.
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 
@@ -47,22 +46,17 @@ O sorteio não se refaz (ver `CLAUDE.md`).
 - [x] Mandar o `.zip` para a avaliadora, **Marcelli da Fonseca Carvalho** (estudante de
   Engenharia de Minas). Ela extrai, abre o `index.html`, julga quantas conseguir e devolve o
   `.json` exportado. Enviado em 26/11.
-- [ ] Gravar um vídeo curto explicando o aplicativo à Marcelli. Só como usar a ferramenta: sem
-  dizer o que o sistema deveria marcar, nem o que o Henrique espera, para não enviesar o julgamento.
-- [ ] Combinar com ela um prazo de devolução que caiba antes de 02/12 (ou decidir se o resultado
-  entra só na versão da defesa).
+- [x] (30/11, 420 de 420, em `auditoria/respostas/`) A Marcelli julgou e devolveu.
 - [x] (30/11, 420 de 420, em `auditoria/respostas/`) O Henrique julga a mesma amostra, separado: cada um na sua tela, sem ver nem comentar a
   resposta do outro, e sem abrir `itens.json` nem `limiares.json` antes.
-- [ ] Os `.json` vão para `AI/SAM/auditoria/respostas/`; rodar `auditoria_analisar.py`.
-- [ ] Rodar também as análises secundárias registradas na emenda de 25/11 da **D4** (exploratórias).
-  Em 30/11 saíram as três que um só avaliador permite (`auditoria_secundarias.py`).
-- [x] Resultado do **autor** escrito na 4.4.1, na 5.1 e no resumo/abstract (30/11, pedido do Henrique).
-  Quando a Marcelli devolver, trocar o "em andamento" nesses lugares. Não mostrar a ela os números
-  do autor antes de ela terminar.
-- [ ] Escrever o resultado da avaliadora na seção do experimento (o TODO está em `resultados.tex`).
+- [x] (01/12) `auditoria_analisar.py` rodado com os dois `.json`.
+- [x] (01/12) As sete análises secundárias da emenda de 25/11 da **D4**: `auditoria_secundarias.py`
+  (um avaliador por vez) e `auditoria_concordancia.py` (as que exigem os dois).
+- [x] (01/12) Resultado da avaliadora e decisão da H1 na 4.4.1; o do autor passou à 4.4.2;
+  concordância e análises secundárias na 4.4.3; 5.1, resumo e abstract atualizados.
 
 **Previsão do Henrique, registrada antes dos julgamentos (25/11):** a Marcelli deve marcar menos
-coisas como defeito do que ele.
+coisas como defeito do que ele. Não se confirmou: ela respondeu "sim" em 121, ele em 69.
 
 ---
 
@@ -70,8 +64,8 @@ coisas como defeito do que ele.
 
 ### Falta para fechar
 
-- [ ] **Resultado do experimento**, com número; depois, a frase de resultado no resumo e no
-  abstract, e a síntese da H1 na conclusão (inclusive se for negativa).
+- [x] **Resultado do experimento** (01/12): H1 refutada, com número no texto, no resumo, no
+  abstract e na conclusão.
 - [x] **Data da defesa** (30/11): envio à banca em 02/12, defesa em **09/12/2026**. O `\approvaldate`
   já está em 09/12; a folha de aprovação segue comentada até a defesa.
 - [x] **Título definitivo** (30/11): o do `macros.tex`.
@@ -368,3 +362,4 @@ Só os marcos, para orientar quem procura no git. Os fatos que importam estão n
 | 24/11 | Epígrafe e banca (Everson e Igor) no `macros.tex` | `macros.tex` |
 | 25/11 | Regra de decisão da H1; `reflexao.md`; apêndice dividido; documentos reorganizados | D4 |
 | 26/11 | Revisão do TCC inteiro; regra da H1 na metodologia; 6 figuras novas e Apêndice B | `figuras_tcc.py` |
+| 01/12 | Auditoria da avaliadora analisada; H1 refutada | D4, seção 4.4 |

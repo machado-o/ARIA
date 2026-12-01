@@ -337,7 +337,7 @@ marcação da IA, o resultado seria o mesmo. O caso da `siena_white` já basta c
 concentrarem entre os dois limiares, a regra e o humano estão marcando as duas pontas da mesma
 faixa de dúvida.
 *Previsão do Henrique (25/11, antes dos julgamentos):* a Marcelli deve marcar menos coisas como
-defeito do que ele. Se acontecer, a precisão de todos os braços cai quando julgada por ela, mas a
+defeito do que ele. **Não se confirmou** (01/12): ela marcou 121, ele 69. Se acontecer, a precisão de todos os braços cai quando julgada por ela, mas a
 ordem entre os braços pode continuar a mesma (seção 5.2).
 
 **F. O especialista só olha o difícil [ideia].** Em vez de pedir a um geólogo que veja tudo, mandar
@@ -461,7 +461,19 @@ não virar ensaio.
 - *"A Marcelli ensinou o autor a enxergar os defeitos; os dois não têm o mesmo critério?"* Em parte.
   Ela não teve contato com a calibração (D7). Consequência: o kappa entre os dois tende a ser
   **maior** que entre estranhos, e por isso uma discordância medida seria evidência mais forte.
-  A previsão do Henrique (25/11) é que ela marque menos.
+  A previsão do Henrique (25/11) era que ela marcasse menos; ela marcou mais (121 contra 69 "sim").
+  O kappa saiu 0,32 (01/12): mesmo com a proximidade, os dois discordam bastante.
+- *"A H1 foi refutada. Então o trabalho deu errado?"* (01/12) O teste era do escopo da regra
+  automática, e ela, calculada por rocha, não melhorou a precisão: mudou só o volume (1,64 vez as
+  marcações, 1,62 vez o recall). A regra de decisão foi registrada antes dos julgamentos e aplicada
+  como estava. O que mexeu na precisão, nos dois julgamentos, foi o ajuste humano (30,5% → 48,7%
+  para a avaliadora), ao custo de recall (22,8% → 5,6%). O protocolo, o registro e o kappa não
+  dependem da H1. **Não dizer** que Ajustado × Único salva a H1: muda vários fatores de uma vez (D5).
+- *"O autor julgou a favor da própria hipótese?"* (01/12) O julgamento dele, sozinho, daria vantagem
+  à regra por rocha. A diferença está nas marcações que só o `unico` faz (ele aceitou 4 de 60, ela
+  16 de 59). É por isso que a referência era externa, e o texto reporta os dois.
+- *"Por que 48,7% de precisão é bom, se metade está errada?"* (01/12) Não é um número de produção; é
+  comparação entre braços. Para virar rótulo de treino, ainda é ruidoso.
 - *"As constantes 80 e 0,9?"* Medido na 4.3.1. O ponto fraco é começar a grade muito abaixo da menor
   confiança (0,5: 33 dos 45 pares mudam), e aí a regra se afasta ainda mais do autor.
 

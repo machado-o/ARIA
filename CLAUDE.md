@@ -96,6 +96,8 @@ verificar_d18.py               # prova que a varredura offline é exata (D18)
 figuras_regra_autor.py         # regra × autor na mesma chapa, do cache, sem GPU
 figuras_tcc.py                 # figuras da monografia (joelho, regra × autor, vagas, exemplos)
 auditoria_analisar.py          # precisão e recall relativo por braço, IC 95%, kappa
+auditoria_secundarias.py <respostas.json>  # análises exploratórias de um avaliador
+auditoria_concordancia.py      # kappa por grupo, discordâncias, ordem dos braços (os dois avaliadores)
 auditoria_preparar.py --atualizar-app   # só troca o aplicativo do pacote e refaz o .zip
 ```
 
@@ -237,9 +239,9 @@ Estado da seleção e da calibração: `docs/roadmap.md` (hoje, a faixa A inteir
   `itens.json` existe (`--refazer-itens` só antes de qualquer resposta). Para reenviar, usar o
   `.zip` já gerado. Se só o `auditoria_app.html` mudou, `--atualizar-app` recopia o aplicativo e
   refaz o `.zip` sem tocar no sorteio.
-- **O Henrique também é avaliador:** ele não abre `itens.json` nem `limiares.json` antes de julgar,
-  e nenhuma figura com chapa do `test/` é mostrada a ele antes disso. O Claude também não expõe o
-  conteúdo desses arquivos.
+- **Julgamentos encerrados (30/11/2026):** Marcelli e Henrique julgaram os 420 itens, e o sigilo sobre
+  `itens.json`, `limiares.json` e as chapas do `test/` terminou para os dois. Avaliador novo continua
+  cego: não vê esses arquivos nem os resultados antes de julgar. O resultado está na **D4**.
 - **De onde vieram os arquivos neste PC (desde 22/11/2026):** o `.zip` e as capturas das 33 chapas
   (`auditoria/<rocha>/_cache/`) vieram da outra máquina (ultralytics 8.4.52), e o cache das vagas de
   lá, de onde saiu o `limiares.json`, está em `auditoria/_vagas_maquina2/`, **não** em

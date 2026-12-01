@@ -2,9 +2,8 @@
 
 Este capítulo segue a ordem do Capítulo 3: o classificador, as verificações que sustentam o Professor, a calibração da faixa A e o experimento.
 
-% TODO (estrutura): as seções 4.1 a 4.3 estão completas; a do experimento
-% aguarda os julgamentos da auditoria cega. A 4.2.3 (contornos) pode ganhar
-% análise qualitativa com figuras (ver docs/pendencias.md).
+% TODO (estrutura): a 4.2.3 (contornos) pode ganhar análise qualitativa com
+% figuras (ver docs/pendencias.md).
 
 \section{Classificador de Litotipos}
 \label{sec:res_classificador}
@@ -203,10 +202,42 @@ O braço Único, aplicado com o limiar obtido sobre os onze litotipos reunidos, 
   \legend{Elaborado pelo autor (2026)}
 \end{table}
 
+\subsection{Julgamento da avaliadora e decisão da hipótese}
+\label{sec:res_avaliadora}
+
+A avaliadora julgou os 420 itens da amostra em 30 de novembro de 2026, em duas horas e meia, com pausas. Respondeu ``sim'' em 121, ``não'' em 292 e ``não sei'' em 7. A Tabela \ref{tab:exp1_avaliadora} traz a precisão e o \textit{recall} relativo de cada braço.
+
+\begin{table}[ht]
+  \caption{Precisão e \textit{recall} relativo por braço segundo o julgamento da avaliadora, com intervalos de confiança de 95\%.}
+  \label{tab:exp1_avaliadora}
+  \centering
+  \begin{tabular}{lcccc}
+    \hline
+    \bfseries Braço & \bfseries Precisão (\%) & \bfseries IC 95\% & \bfseries \textit{Recall} relativo (\%) & \bfseries IC 95\% \\
+    \hline
+    Único        & 28,3 & 20,7--36,4 & 81,7 & 74,5--88,0 \\
+    Regra-todas  & 28,6 & 22,7--34,4 & 50,3 & 39,6--63,8 \\
+    Regra-autor  & 30,5 & 22,6--38,4 & 22,8 & 16,6--30,6 \\
+    Ajustado     & 48,7 & 38,2--59,3 & 5,6  & 4,0--7,7   \\
+    \hline
+  \end{tabular}
+  \legend{Elaborado pelo autor (2026)}
+\end{table}
+
+Na comparação que testa H1, o Regra-todas e o Único tiveram precisão praticamente igual: a diferença foi de 0,3 ponto a favor do Regra-todas (IC de $-$8,3 a 8,2). No \textit{recall} relativo, o Único ficou 31,4 pontos acima (IC de 12,5 a 46,8). Pela regra de decisão da Seção \ref{sec:decisao_h1}, o Único vence por dominância, pois foi melhor numa medida e não foi pior na outra. \textbf{A H1 foi refutada nesta amostra}: o limiar calculado pela regra para cada litotipo não produziu marcações mais alinhadas ao julgamento da avaliadora do que o limiar calculado sobre todos eles reunidos. O desempate pela precisão não chegou a ser usado.
+
+Os estratos mostram de onde vem o resultado. Das marcações que só o Único faz, das que só o Regra-todas faz e das que apenas esses dois fazem, a avaliadora aceitou a mesma proporção, 16 de 59 em cada grupo. Segundo ela, as marcações que o limiar por litotipo retira não foram piores que as que ele acrescenta, e a diferença de \textit{recall} acompanha a de volume: o Único tem 1,64 vez as marcações do Regra-todas e 1,62 vez o seu \textit{recall} relativo. Calcular a regra por litotipo mudou quanto se marca, sem mudar de forma mensurável a qualidade do que se marca.
+
+O recorte por grupo de litotipos (Seção \ref{sec:movimentadas}) não altera o quadro da precisão, cuja diferença não se distingue de zero nos movimentados ($-$2,7 pontos, IC de $-$16,8 a 11,8) nem nos demais (3,2 pontos, IC de $-$6,5 a 12,6). A vantagem de \textit{recall} relativo do Único aparece nos movimentados (36,9 pontos, IC de 11,3 a 55,1) e não se distingue de zero nos demais (22,8 pontos, IC de $-$11,5 a 45,8).
+
+As outras duas comparações decompõem a calibração. A seleção de sondas custou 27,6 pontos de \textit{recall} relativo (IC de 19,7 a 36,9), com ganho de precisão que não se distingue de zero (2,0 pontos, IC de $-$4,5 a 8,6). O ajuste do limiar pelo autor elevou a precisão em 18,2 pontos (IC de 6,1 a 30,7) e reduziu o \textit{recall} relativo em 17,2 pontos (IC de 11,7 a 24,2): 1,06 ponto de precisão ganho para cada ponto de \textit{recall} perdido. Dos três passos que separam o Único do Ajustado, só o último, o julgamento de quem calibra, trouxe ganho de precisão que se distingue de zero, e o preço foi a cobertura: o braço Ajustado contém 5,6\% das marcações que a avaliadora reconheceu como defeito no conjunto reunido.
+
+O resultado não depende das respostas ``não sei'': contadas todas como ``sim'' ou todas como ``não'', as duas diferenças da H1 mudam menos de meio ponto. Ao longo da lista, a avaliadora respondeu ``sim'' a 35 itens no primeiro terço, 45 no segundo e 41 no terceiro. A diferença de precisão entre Regra-todas e Único foi de 5,4, 8,0 e $-$11,9 pontos nos três terços, e em nenhum deles o intervalo exclui o zero.
+
 \subsection{Julgamento do autor}
 \label{sec:res_autor}
 
-O autor julgou os 420 itens da amostra em 30 de novembro de 2026, numa sessão de 35 minutos. Respondeu ``sim'' em 69 e ``não'' em 351, sem nenhum ``não sei''. O julgamento da avaliadora, que é a referência da H1 (Seção \ref{sec:decisao_h1}), estava em andamento no fechamento desta versão. Os números desta seção são, portanto, os do julgamento reportado à parte e não decidem a hipótese. A Tabela \ref{tab:exp1_autor} traz a precisão e o \textit{recall} relativo de cada braço.
+O autor julgou os mesmos 420 itens, também em 30 de novembro de 2026, numa sessão de 35 minutos. Respondeu ``sim'' em 69 e ``não'' em 351, sem nenhum ``não sei''. O seu julgamento é reportado à parte e não decide a hipótese (Seção \ref{sec:decisao_h1}). A Tabela \ref{tab:exp1_autor} traz a precisão e o \textit{recall} relativo de cada braço.
 
 \begin{table}[ht]
   \caption{Precisão e \textit{recall} relativo por braço segundo o julgamento do autor, com intervalos de confiança de 95\%.}
@@ -225,29 +256,52 @@ O autor julgou os 420 itens da amostra em 30 de novembro de 2026, numa sessão d
   \legend{Elaborado pelo autor (2026)}
 \end{table}
 
-Na comparação que testa H1, o Regra-todas teve precisão 5,6 pontos maior que a do Único (IC de 0,3 a 10,5), e a diferença de \textit{recall} relativo, de 7,7 pontos a favor do Único, não se distingue de zero (IC de $-$32,6 a 23,4 para Regra-todas menos Único). Aplicada a este julgamento, a regra de decisão daria dominância ao Regra-todas, por margem estreita. A vantagem de precisão aparece nos litotipos movimentados (12,1 pontos, IC de 4,0 a 19,9) e não se distingue de zero nos demais (1,9 ponto, IC de $-$5,3 a 8,4).
+Na comparação que testa H1, o Regra-todas teve precisão 5,6 pontos maior que a do Único (IC de 0,3 a 10,5), e a diferença de \textit{recall} relativo, de 7,7 pontos a favor do Único, não se distingue de zero (IC de $-$32,6 a 23,4 para Regra-todas menos Único). Aplicada a este julgamento, a regra de decisão daria dominância ao Regra-todas, por margem estreita, o contrário do que resultou do julgamento da avaliadora. A vantagem de precisão aparece nos litotipos movimentados (12,1 pontos, IC de 4,0 a 19,9) e não se distingue de zero nos demais (1,9 ponto, IC de $-$5,3 a 8,4).
 
 Nas outras duas comparações, a seleção de sondas custou 44,5 pontos de \textit{recall} relativo (IC de 30,3 a 62,4) sem ganho de precisão que se distinga de zero ($-$1,9 ponto, IC de $-$7,3 a 3,1). Parte dessa perda pode vir de o \textit{recall} contar marcações, o que favorece o braço com mais sondas (Seção \ref{sec:referencia}). O ajuste do limiar pelo autor, por sua vez, elevou a precisão em 14,7 pontos (IC de 4,9 a 25,4) e reduziu o \textit{recall} relativo em 18,7 pontos (IC de 9,5 a 29,8): 0,79 ponto de precisão ganho para cada ponto de \textit{recall} perdido. No limiar da regra, cerca de 85\% das marcações do braço Regra-autor foram rejeitadas pelo autor; no limiar que ele adotou, 70\%. O preço é a cobertura: o braço Ajustado contém 8,1\% das marcações que o próprio autor, diante do conjunto reunido, reconheceu como defeito. A calibração foi conservadora, e mais do que o julgamento item a item de quem a fez.
 
-Das sete análises secundárias, três dependem de um único avaliador e puderam ser feitas. Elas são exploratórias.
+Duas características do julgamento do autor pesam na sua leitura. A primeira é o ritmo: a resposta saiu, em mediana, dois segundos depois da anterior, e 59 vieram em menos de um segundo, todas ``não''; sem elas, a vantagem de precisão do Regra-todas passa a 7,1 pontos (IC de 1,1 a 12,7). A segunda é a deriva. A ordem dos itens é intercalada entre os estratos, e os três terços da lista deveriam ter proporções parecidas de ``sim''; o autor respondeu ``sim'' a 12 itens no primeiro terço, 26 no segundo e 31 no terceiro. O critério de um mesmo avaliador mudou ao longo de 35 minutos, o que é um exemplo, dentro do próprio trabalho, da arbitrariedade que o Capítulo 1 descreve. A vantagem de precisão do Regra-todas tem tamanho parecido nos três terços (6,0, 5,7 e 5,1 pontos), mas só no primeiro o intervalo fica acima de zero.
+
+\subsection{Concordância e análises secundárias}
+\label{sec:res_concordancia}
+
+Nos 413 itens que os dois julgaram com sim ou não, a avaliadora e o autor deram a mesma resposta em 75,5\%, com kappa de 0,32 (IC de 0,23 a 0,42). Ponderado pelo tamanho dos estratos, para descrever o conjunto reunido em vez da amostra, o kappa é de 0,27 (IC de 0,13 a 0,40). Concordaram em 268 ``não'' e em 44 ``sim''; outros 77 itens foram aceitos só pela avaliadora e 24, só pelo autor. Dos 145 itens que ao menos um deles marcaria como defeito, os dois marcariam 44, menos de um terço. A concordância fica acima do acaso e longe da completa, o que põe em número a arbitrariedade que o Capítulo 1 descreve.
+
+A discordância alcança a própria hipótese. Os dois julgamentos se separam sobretudo nas marcações que só o Único faz, o maior dos estratos: a avaliadora aceitou 16 de 59, e o autor, 4 de 60. É essa diferença que dá ao Regra-todas a vantagem de precisão no julgamento dele e a desfaz no dela.
+
+As sete análises secundárias da Seção \ref{sec:decisao_h1} são exploratórias:
 
 \begin{itemize}
-  \item A confiança do Professor prevê a resposta ``sim'' de forma moderada: uma marcação julgada como defeito tem confiança maior que uma rejeitada em 69\% dos pares (IC de 56\% a 80\%; 50\% seria o acaso).
-  \item Nos limiares intermediários entre o da regra e o do autor, tomados em escala logarítmica, a precisão fica em 15,3\% a um quarto do caminho, 17,2\% na metade e 27,0\% a três quartos, contra 15,3\% e 30,0\% nas duas pontas. O \textit{recall} relativo cai de 26,8\% para 18,0\%, 12,5\%, 10,0\% e 8,1\%. O ganho de precisão concentra-se na segunda metade do caminho, depois de o limiar já ter subido bastante.
-  \item A precisão por sonda, no conjunto reunido, vai de 7,3\% (\textit{dark patches}) a 26,9\% (\textit{scratch}); as demais ficam entre 10,2\% e 17,2\%, com 20 a 119 itens julgados por sonda.
+  \item A confiança do Professor prevê a resposta ``sim'' de forma moderada, para os dois: uma marcação julgada como defeito tem confiança maior que uma rejeitada em 64\% dos pares para a avaliadora (IC de 55\% a 72\%; 50\% seria o acaso) e em 69\% para o autor (IC de 56\% a 80\%).
+  \item A ordem dos braços em \textit{recall} relativo é a mesma para os dois: Único, Regra-todas, Regra-autor e Ajustado. Em precisão, coincidem o primeiro, o Ajustado, e o último, o Único; o Regra-todas e o Regra-autor trocam de lugar, e a diferença entre eles não se distingue de zero em nenhum dos julgamentos.
+  \item A concordância não é pior nos litotipos movimentados: o kappa foi de 0,40 neles (IC de 0,27 a 0,53) e de 0,22 nos demais (IC de 0,07 a 0,37), com intervalos que se sobrepõem. O ``não sei'' da avaliadora é raro nos dois grupos (3 de 209 itens e 4 de 211).
+  \item As discordâncias não se concentram entre o limiar da regra e o do autor: são 22\% dos itens nessa faixa (26 de 117), 29\% acima do limiar do autor (34 de 119) e 23\% fora do braço Regra-autor (41 de 177).
+  \item A precisão por sonda, no conjunto reunido, vai de 23,1\% (\textit{crack}) a 37,7\% (\textit{stain}) para a avaliadora e de 7,3\% (\textit{dark patches}) a 26,9\% (\textit{scratch}) para o autor, com 19 a 119 itens julgados por sonda.
+  \item Nos limiares intermediários entre o da regra e o do autor, tomados em escala logarítmica, a precisão sobe e o \textit{recall} relativo cai nos dois julgamentos (Tabela \ref{tab:intermediarios}). A maior parte do ganho de precisão vem da segunda metade do caminho, depois de o limiar já ter subido bastante.
+  \item A precisão do braço Ajustado foi de 48,7\% segundo a avaliadora (IC de 38,2\% a 59,3\%) e de 30,0\% segundo o próprio autor (IC de 20,6\% a 40,6\%). Diante dos itens, o autor foi mais severo com as próprias marcações do que ela.
 \end{itemize}
 
-Duas características do julgamento pesam na sua leitura. A primeira é o ritmo: a resposta saiu, em mediana, dois segundos depois da anterior, e 59 vieram em menos de um segundo, todas ``não''; sem elas, a vantagem de precisão do Regra-todas passa a 7,1 pontos (IC de 1,1 a 12,7). A segunda é a deriva. A ordem dos itens é intercalada entre os estratos, e os três terços da lista deveriam ter proporções parecidas de ``sim''; o autor respondeu ``sim'' a 12 itens no primeiro terço, 26 no segundo e 31 no terceiro. O critério de um mesmo avaliador mudou ao longo de 35 minutos, o que é um exemplo, dentro do próprio trabalho, da arbitrariedade que o Capítulo 1 descreve. A vantagem de precisão do Regra-todas tem tamanho parecido nos três terços (6,0, 5,7 e 5,1 pontos), mas só no primeiro o intervalo fica acima de zero.
+\begin{table}[ht]
+  \caption{Precisão e \textit{recall} relativo em limiares entre o da regra e o do autor, nas sondas admitidas, segundo cada julgamento.}
+  \label{tab:intermediarios}
+  \centering
+  \begin{tabular}{lrrrr}
+    \hline
+     & \multicolumn{2}{c}{\bfseries Avaliadora} & \multicolumn{2}{c}{\bfseries Autor} \\
+    \bfseries Limiar & \bfseries Precisão (\%) & \bfseries \textit{Recall} (\%) & \bfseries Precisão (\%) & \bfseries \textit{Recall} (\%) \\
+    \hline
+    Da regra                & 30,5 & 22,8 & 15,3 & 26,8 \\
+    Um quarto do caminho    & 34,9 & 17,4 & 15,3 & 18,0 \\
+    Metade do caminho       & 36,3 & 11,3 & 17,2 & 12,5 \\
+    Três quartos do caminho & 47,2 & 7,5  & 27,0 & 10,0 \\
+    Do autor                & 48,7 & 5,6  & 30,0 & 8,1  \\
+    \hline
+  \end{tabular}
+  \legend{Elaborado pelo autor (2026)}
+\end{table}
 
-% TODO (Claude): quando a avaliadora devolver as respostas (auditoria_analisar.py),
-% reportar aqui precisão e recall relativo por braço, com IC 95%, para todas as
-% litotipos e para movimentados x demais; aplicar a regra de decisão da
-% sec:decisao_h1 a unico x regra_todas e dizer em uma frase se H1 foi
-% confirmada, refutada ou não confirmada; nas duas comparações aninhadas,
-% precisão ganha por ponto de recall perdido; a taxa de "não sei"; a
-% concordância entre os dois avaliadores (kappa); as análises secundárias
-% declaradas como exploratórias; e o par de figuras "critério único x
-% calibrado" sobre a mesma chapa da amostra (só depois de o Henrique julgar).
-% Figuras de exemplo (decisão do Henrique, 10/10/2026): o lado calibrado usa o
-% LIMIAR DE TRABALHO (braço Ajustado), a não ser que o joelho da
-% regra produza figura melhor. A legenda diz qual dos dois foi usado.
+% TODO (opcional): par de figuras "critério único x calibrado" sobre a mesma
+% chapa da amostra, com um caso de empate ou em que o calibrado piora (ver
+% docs/pendencias.md). Decisão do Henrique (10/10/2026): o lado calibrado usa o
+% LIMIAR DE TRABALHO (braço Ajustado), a não ser que o joelho da regra produza
+% figura melhor. A legenda diz qual dos dois foi usado.
