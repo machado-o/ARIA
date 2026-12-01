@@ -332,14 +332,6 @@ trabalho. A crítica principal, a hipótese sem teste com dados, é a que a audi
 
 ---
 
-## Organização do repositório
-
-- [ ] Renomear ou remover
-  `apresentações/Overleaf/artigo LatinoWare2026/Exemplo_do_IEEE_adaptado_para_o_Latin_Science_2026 (1)/`
-  (o " (1)" é marca de download repetido; é template de referência).
-
----
-
 ## Registro do que já foi resolvido
 
 Só os marcos, para orientar quem procura no git. Os fatos que importam estão nos documentos.
@@ -362,4 +354,5 @@ Só os marcos, para orientar quem procura no git. Os fatos que importam estão n
 | 24/11 | Epígrafe e banca (Everson e Igor) no `macros.tex` | `macros.tex` |
 | 25/11 | Regra de decisão da H1; `reflexao.md`; apêndice dividido; documentos reorganizados | D4 |
 | 26/11 | Revisão do TCC inteiro; regra da H1 na metodologia; 6 figuras novas e Apêndice B | `figuras_tcc.py` |
+| 01/12 | Repositório organizado: modelos sem uso apagados, material antigo em `apresentações/anteriores/` | git |
 | 01/12 | Auditoria da avaliadora analisada; H1 refutada | D4, seção 4.4 |

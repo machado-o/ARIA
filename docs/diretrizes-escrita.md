@@ -111,7 +111,7 @@ consultar lá antes de escrever.
 ## 4. Formato LaTeX
 
 4.1. **O alvo é a monografia** (`apresentações/Overleaf/TCC/`): `iftex.cls` + `macros.tex` e
-citações `abntex2-alf`. O artigo SBC de PD1 (`apresentações/Overleaf/artigo de PD1/`) foi entregue
+citações `abntex2-alf`. O artigo SBC de PD1 (`apresentações/anteriores/artigo de PD1/`) foi entregue
 em junho de 2026 e é saída antiga (**D13**); se algum dia voltar a ser editado, lembrar que ele usa
 `sbc-template.sty` + `sbc.bst` e `\cite` — **nunca** `\citeonline` (é comando do `abntex2`; no SBC
 gera "Undefined control sequence"). Saída sempre em **LaTeX puro** pronto pro Overleaf — sem markdown, sem blocos

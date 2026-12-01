@@ -43,7 +43,6 @@ O ARIA está em andamento — 1 das 45 litologias calibrada, validação qualita
 ```
 LatinoWare2026/
 ├── README.md                                   ← este arquivo
-├── Exemplo_do_IEEE_adaptado_para_o_Latin_Science_2026 (1)/   ← template original baixado do site
 └── artigo/                                     ← a submissão
     ├── main.tex          # short paper, IEEEtran 10pt conference, versão CEGA
     ├── referencias.bib   # herdado de Overleaf/artigo/
