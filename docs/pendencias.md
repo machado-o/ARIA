@@ -363,3 +363,4 @@ Só os marcos, para orientar quem procura no git. Os fatos que importam estão n
 | 01/12     | Repositório organizado: modelos sem uso apagados, material antigo em `apresentações/anteriores/`      | git                                       |
 | 01/12     | Auditoria da avaliadora analisada; H1 refutada                                                             | D4, seção 4.4                           |
 | 02/12     | Leitura crítica externa: "não sustentada", três limitações novas, "regressão à média" corrigida        | D4, 3.9.3, 3.10, 4.4, 5.1, 5.2          |
+| 02/12     | Bootstrap por chapa (exploratório): H1 não muda; ganho do ajuste do autor e vantagem do julgamento do autor ficam no limite | `auditoria_bootstrap_chapas.py`, 5.2 |

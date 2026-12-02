@@ -98,6 +98,7 @@ figuras_tcc.py                 # figuras da monografia (joelho, regra × autor, 
 auditoria_analisar.py          # precisão e recall relativo por braço, IC 95%, kappa
 auditoria_secundarias.py <respostas.json>  # análises exploratórias de um avaliador
 auditoria_concordancia.py      # kappa por grupo, discordâncias, ordem dos braços (os dois avaliadores)
+auditoria_bootstrap_chapas.py  # robustez: ICs sorteando chapas (Rao-Wu) e em dois estágios; exploratória
 auditoria_preparar.py --atualizar-app   # só troca o aplicativo do pacote e refaz o .zip
 ```
 
