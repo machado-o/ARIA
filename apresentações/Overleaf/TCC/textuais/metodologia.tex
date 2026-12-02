@@ -13,7 +13,7 @@ O conjunto de imagens é público, obtido na plataforma Kaggle \cite{dataset_ara
 
 São 34.630 imagens de chapas polidas, de 45 litotipos, com cerca de 1.360 por 830 \textit{pixels}, tamanho que varia de imagem para imagem. O conjunto já vem particionado, nas proporções de 70\%, 15\% e 15\% em todas as classes, com 24.263 imagens de treinamento, 5.214 de validação e 5.153 de teste. Este trabalho adota as partições originais sem alteração. A atribuição das imagens às partições, porém, não é aleatória por imagem: a numeração dos arquivos segue a sequência de corte das chapas, de modo que imagens consecutivas são chapas vizinhas do mesmo bloco, e em ao menos um litotipo a partição de teste aparenta vir de um bloco ausente do treinamento (Seção \ref{sec:res_classificador}).
 
-Uma única alteração foi feita sobre o conjunto original: a pasta de um litotipo, grafada \textit{whte\_liberdade} na fonte, foi renomeada para \textit{white\_liberdade}. A correção tem efeito prático: o índice de classe é a posição do nome na ordem alfabética, e a grafia original deslocava sete classes; quem reproduzir o trabalho a partir da fonte pública precisa repetir a renomeação.
+Uma única alteração foi feita sobre o conjunto original: a pasta de um litotipo, grafada \textit{whte\_liberdade} na fonte, foi renomeada para \textit{white\_liberdade}. A correção tem efeito prático: o índice de classe é a posição do nome na ordem alfabética, e a grafia original deslocava sete classes. Quem reproduzir o trabalho a partir da fonte pública precisa repetir a renomeação.
 
 A distribuição entre litotipos é fortemente desbalanceada, variando de 106 a 4.588 imagens. Em vez de equalizar artificialmente essa distribuição, o trabalho agrupa os litotipos em quatro faixas de volume, conforme o Quadro \ref{quad:faixas}, que definem a ordem de trabalho.
 
@@ -34,18 +34,18 @@ A distribuição entre litotipos é fortemente desbalanceada, variando de 106 a 
   \legend{Elaborado pelo autor (2026)}
 \end{quadro}
 
-A calibração e a avaliação seguem as faixas, da maior para a menor, e cada faixa constitui um marco completo: ela é calibrada, avaliada e redigida antes que a seguinte comece. Assim, há um resultado reportável em qualquer ponto em que o trabalho seja interrompido. Este trabalho cobre a faixa A, que reúne 11 litotipos e 24.128 imagens; as demais faixas são a continuação direta (Seção \ref{sec:futuros}).
+A calibração e a avaliação seguem as faixas, da maior para a menor, e cada faixa constitui um marco completo: ela é calibrada, avaliada e redigida antes que a seguinte comece. Assim, há um resultado reportável em qualquer ponto em que o trabalho seja interrompido. Este trabalho cobre a faixa A, que reúne 11 litotipos e 24.128 imagens, e as demais faixas são a continuação direta (Seção \ref{sec:futuros}).
 
 \subsection{Litotipos de padrão movimentado}
 \label{sec:movimentadas}
 
 Durante a seleção das imagens da faixa A, o autor identificou quatro litotipos de padrão movimentado (\textit{shadow\_white}, \textit{san\_francisco\_green}, \textit{white\_mirage} e \textit{golden\_storm}), em que é difícil distinguir o que é defeito do que é o próprio desenho da pedra: o padrão natural já contém manchas, veios e contrastes fortes, e uma mesma feição pode valorizar a chapa ou desqualificá-la. Eles formam um dos recortes do experimento, que reporta os resultados para os movimentados e para os demais (Seção \ref{sec:exp1}).
 
-O termo adotado é \textbf{movimentado}, em oposição a homogêneo. A classificação de Meyer (2003 apud CAMARGO; ARTUR; SILVEIRA, 2015, p.~920)\nocite{camargo_geociencias2015} separa os materiais pelo padrão textural e estrutural: os homogêneos têm estrutura isotrópica, sem orientação mineral definida; os movimentados apresentam estrutura ou textura definida pela concentração ou pela orientação preferencial de seus minerais, como bandamento ou foliação. O termo ``exótica'', que circula no setor, foi evitado por designar uma categoria comercial, ligada a raridade e preço, que não descreve a dificuldade observada.
+O termo adotado é \textbf{movimentado}, em oposição a homogêneo. A classificação de Meyer (2003 apud CAMARGO; ARTUR; SILVEIRA, 2015, p.~920)\nocite{camargo_geociencias2015} separa os materiais pelo padrão textural e estrutural: os homogêneos têm estrutura isotrópica, sem orientação mineral definida, e os movimentados apresentam estrutura ou textura definida pela concentração ou pela orientação preferencial de seus minerais, como bandamento ou foliação. O termo ``exótica'', que circula no setor, foi evitado por designar uma categoria comercial, ligada a raridade e preço, que não descreve a dificuldade observada.
 
 \section{Arquitetura do \textit{Pipeline}}
 
-O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. O primeiro identifica o litotipo da chapa e roteia; o segundo gera os polígonos de anomalia fora da linha de produção; o terceiro, previsto na arquitetura e deixado como trabalho futuro nesta versão, executa a inferência rápida em produção.
+O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. O primeiro identifica o litotipo da chapa e roteia. O segundo gera os polígonos de anomalia fora da linha de produção. O terceiro, previsto na arquitetura e deixado como trabalho futuro nesta versão, executa a inferência rápida em produção.
 
 \begin{quadro}[ht]
   \caption{Estágios do \textit{pipeline} ARIA.}
@@ -63,7 +63,7 @@ O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. 
   \legend{Elaborado pelo autor (2026)}
 \end{quadro}
 
-A separação entre Professor e Aluno torna o arranjo viável na indústria pelo motivo visto no Capítulo 2: o modelo de fundação roda uma vez, sobre o conjunto de treinamento, em vez de processar cada chapa inspecionada. A Figura \ref{fig:arquitetura} mostra o fluxo nas duas fases: fora da linha de produção, a seleção de imagens, a calibração e o Professor produzem o conjunto de treinamento do Aluno; em produção, o classificador identifica o litotipo e encaminha a chapa ao Aluno correspondente. Este trabalho implementa o classificador, o Professor e a calibração que o adapta a cada litotipo, e avalia as marcações que eles produzem; o treinamento do Aluno, que depende de o Professor processar o conjunto de dados inteiro sob o critério calibrado, é a continuação direta (Seção \ref{sec:futuros}).
+A separação entre Professor e Aluno torna o arranjo viável na indústria pelo motivo visto no Capítulo 2: o modelo de fundação roda uma vez, sobre o conjunto de treinamento, em vez de processar cada chapa inspecionada. A Figura \ref{fig:arquitetura} mostra o fluxo nas duas fases: fora da linha de produção, a seleção de imagens, a calibração e o Professor produzem o conjunto de treinamento do Aluno, e, em produção, o classificador identifica o litotipo e encaminha a chapa ao Aluno correspondente. Este trabalho implementa o classificador, o Professor e a calibração que o adapta a cada litotipo, e avalia as marcações que eles produzem. O treinamento do Aluno, que depende de o Professor processar o conjunto de dados inteiro sob o critério calibrado, é a continuação direta (Seção \ref{sec:futuros}).
 
 A versão prevista para o Aluno é o YOLO11-seg, a vigente quando o trabalho começou e a mesma empregada no FracStoneAI (Seção \ref{sec:relacionados}), o que facilita a comparação futura com aquele trabalho.
 
@@ -112,18 +112,18 @@ O classificador é avaliado uma única vez sobre a partição de teste, ao final
 
 O Professor é o SAM 3 \cite{sam3_carion2026}, na implementação da biblioteca de modelos Ultralytics, guiado por texto: recebe uma imagem e uma sonda, e devolve as máscaras das regiões que correspondem a ela, cada uma com a sua confiança (Seção \ref{sec:fundacao}). Como ele é adaptado a cada litotipo está na Seção \ref{sec:protocolo}.
 
-O Professor recebe as imagens com tamanho de entrada de 644 \textit{pixels} e roda em precisão de 32 bits, sem meia precisão. A configuração é a mesma na ferramenta de calibração, na verificação da equivalência, na preparação da auditoria e na geração das anotações. Para cada par de imagem e sonda, o Professor é executado uma única vez, com o limiar no piso de 0,001, e o material produzido (confianças e polígonos de cada detecção) é armazenado. Essa execução é chamada aqui de \textbf{captura}; os limiares são aplicados depois, como filtros desse material (Seção \ref{sec:varredura}). O SAM 3 devolve no máximo 200 detecções por imagem e sonda, e as capturas em geral chegam perto desse teto, mesmo em chapas limpas, com detecções de confiança muito baixa que os limiares depois descartam.
+O Professor recebe as imagens com tamanho de entrada de 644 \textit{pixels} e roda em precisão de 32 bits, sem meia precisão. A configuração é a mesma na ferramenta de calibração, na verificação da equivalência, na preparação da auditoria e na geração das anotações. Para cada par de imagem e sonda, o Professor é executado uma única vez, com o limiar no piso de 0,001, e o material produzido (confianças e polígonos de cada detecção) é armazenado. Essa execução é chamada aqui de \textbf{captura}, e os limiares são aplicados depois, como filtros desse material (Seção \ref{sec:varredura}). O SAM 3 devolve no máximo 200 detecções por imagem e sonda, e as capturas em geral chegam perto desse teto, mesmo em chapas limpas, com detecções de confiança muito baixa que os limiares depois descartam.
 
 \subsection{Varredura de limiares sobre a captura}
 \label{sec:varredura}
 
 Calibrar exige comparar muitos limiares. Feito de modo ingênuo (escolher um valor, executar o Professor, observar, ajustar e reexecutar), cada iteração custa minutos de processamento em GPU, o que inviabilizaria em tempo humano o protocolo de calibração (Seção \ref{sec:protocolo}).
 
-A inspeção do código da biblioteca de modelos mostra que o limiar de confiança é aplicado como \textbf{filtro posterior} à inferência. O modelo produz as máscaras e as confianças sem conhecimento do limiar; este apenas descarta as detecções cuja confiança não o ultrapassa. A supressão de não-máximos (NMS) ocorre depois do filtro, mas processa as detecções em ordem decrescente de confiança e só remove uma detecção usando outra de confiança maior, de onde se conclui que incluir detecções de confiança baixa não altera as decisões tomadas sobre as de confiança alta.
+A inspeção do código da biblioteca de modelos mostra que o limiar de confiança é aplicado como \textbf{filtro posterior} à inferência. O modelo produz as máscaras e as confianças sem conhecimento do limiar, o qual apenas descarta as detecções cuja confiança não o ultrapassa. A supressão de não-máximos (NMS) ocorre depois do filtro, mas processa as detecções em ordem decrescente de confiança e só remove uma detecção usando outra de confiança maior, de onde se conclui que incluir detecções de confiança baixa não altera as decisões tomadas sobre as de confiança alta.
 
 Segue-se que executar o Professor uma única vez com o limiar no piso, armazenar confianças e polígonos, e filtrar esse material posteriormente é exatamente equivalente, sem aproximação, a reexecutar o modelo em cada limiar. É como fotografar a chapa uma vez e decidir, sobre a foto, o que recortar, em vez de fotografá-la de novo a cada recorte. O ciclo de calibração passa de minutos por iteração a milissegundos, e é o que torna viável exibir simultaneamente o efeito de um mesmo limiar sobre as quatro imagens do litotipo.
 
-A equivalência é verificada por um procedimento automatizado: para um conjunto de sondas e uma amostra de limiares, compara-se o resultado de executar o Professor com aquele limiar ao resultado de filtrar o material armazenado no mesmo valor. A comparação é feita sobre o número de detecções, sobre as confianças e sobre os vértices dos polígonos, sem tolerância numérica. O procedimento é parte do repositório do trabalho e deve ser reexecutado sempre que a versão da biblioteca de modelos mudar, uma vez que a equivalência é propriedade da implementação e não do método. Ele foi executado nas duas versões usadas no trabalho (Seção \ref{sec:ambiente}), e o resultado de cada execução fica registrado no repositório junto da versão verificada; os números estão na Seção \ref{sec:res_d18}.
+A equivalência é verificada por um procedimento automatizado: para um conjunto de sondas e uma amostra de limiares, compara-se o resultado de executar o Professor com aquele limiar ao resultado de filtrar o material armazenado no mesmo valor. A comparação é feita sobre o número de detecções, sobre as confianças e sobre os vértices dos polígonos, sem tolerância numérica. O procedimento é parte do repositório do trabalho e deve ser reexecutado sempre que a versão da biblioteca de modelos mudar, uma vez que a equivalência é propriedade da implementação e não do método. Ele foi executado nas duas versões usadas no trabalho (Seção \ref{sec:ambiente}), e o resultado de cada execução fica registrado no repositório junto da versão verificada. Os números estão na Seção \ref{sec:res_d18}.
 
 \subsection{Do contorno ao polígono}
 \label{sec:poligonos}
@@ -168,7 +168,7 @@ O identificador de uma sonda é permanente, e sondas novas recebem o próximo n�
 \section{Protocolo de Calibração}
 \label{sec:protocolo}
 
-O Professor não é empregado como modelo pronto. O modelo de fundação responde a uma sonda textual sem treinamento no domínio, mas o que ele marca com cada sonda, e a partir de que confiança a marcação deixa de ser ruído, varia de um litotipo para outro. A calibração é, portanto, a \textbf{adaptação do Professor ao domínio}, feita sem alterar os pesos do modelo: por litotipo, escolhem-se as sondas e o limiar a partir de quatro imagens selecionadas manualmente. A capacidade \textit{zero-shot} é do modelo de fundação; o ARIA acrescenta a adaptação que o domínio exige, explícita e registrada.
+O Professor não é empregado como modelo pronto. O modelo de fundação responde a uma sonda textual sem treinamento no domínio, mas o que ele marca com cada sonda, e a partir de que confiança a marcação deixa de ser ruído, varia de um litotipo para outro. A calibração é, portanto, a \textbf{adaptação do Professor ao domínio}, feita sem alterar os pesos do modelo: por litotipo, escolhem-se as sondas e o limiar a partir de quatro imagens selecionadas manualmente. A capacidade \textit{zero-shot} é do modelo de fundação, e o ARIA acrescenta a adaptação que o domínio exige, explícita e registrada.
 
 Calibrar um litotipo significa responder a duas perguntas distintas: \textit{quais} sondas entram no conjunto, e com \textit{qual} limiar de confiança cada uma opera. As imagens ideais para responder a uma e a outra são opostas, e confundi-las é a origem de um viés concreto.
 
@@ -250,10 +250,10 @@ Formalmente, seja $V = \{\text{sutil}, \text{típica}, \text{forte}\}$ o conjunt
   \label{eq:joelho}
 \end{equation}
 
-A Figura \ref{fig:curva_joelho} mostra a regra aplicada à sonda \textit{vein} da \textit{siena\_white}. No painel (a), a curva cai devagar nos limiares mais baixos, despenca no meio e volta a cair devagar nos mais altos; o joelho fica onde a queda rápida termina. No painel (b), a mesma curva normalizada aparece com a corda que liga seus extremos, e o joelho é o ponto mais afastado dessa corda. O painel (a) mostra também o limiar adotado pelo autor nessa sonda, mais de duas vezes maior que o da regra, divergência que a Seção \ref{sec:res_calibracao} examina.
+A Figura \ref{fig:curva_joelho} mostra a regra aplicada à sonda \textit{vein} da \textit{siena\_white}. No painel (a), a curva cai devagar nos limiares mais baixos, despenca no meio e volta a cair devagar nos mais altos. O joelho fica onde a queda rápida termina. No painel (b), a mesma curva normalizada aparece com a corda que liga seus extremos, e o joelho é o ponto mais afastado dessa corda. O painel (a) mostra também o limiar adotado pelo autor nessa sonda, mais de duas vezes maior que o da regra, divergência que a Seção \ref{sec:res_calibracao} examina.
 
 \begin{figure}[ht]
-  \caption{A regra do joelho na sonda \textit{vein} da \textit{siena\_white}: (a) número de marcações somado nas três imagens de limiar, com o limiar da regra e o adotado pelo autor; (b) a curva normalizada, a corda e o joelho.}
+  \caption{A regra do joelho na sonda \textit{vein} da \textit{siena\_white}: (a) número de marcações somado nas três imagens de limiar, com o limiar da regra e o adotado pelo autor, e (b) a curva normalizada, a corda e o joelho.}
   \label{fig:curva_joelho}
   \centering
   \includegraphics[width=\textwidth]{curva_joelho.png}
@@ -269,7 +269,7 @@ A regra é aplicada mecanicamente, mas uma curva pode enganar em casos particula
 \section{Ferramentas de Seleção e Calibração}
 \label{sec:ferramentas}
 
-O protocolo das seções anteriores é executado com duas ferramentas desenvolvidas para este trabalho e mantidas no repositório. As responsabilidades são separadas: a ferramenta de seleção escolhe as quatro imagens de cada litotipo; a de calibração decide quais sondas entram e com que limiar; e somente o \textit{script} de inferência do Professor grava as anotações finais. Nenhuma das duas produz rótulo de treinamento. Uma terceira ferramenta, o aplicativo da auditoria cega, é descrita na Seção \ref{sec:referencia}.
+O protocolo das seções anteriores é executado com duas ferramentas desenvolvidas para este trabalho e mantidas no repositório. As responsabilidades são separadas: a ferramenta de seleção escolhe as quatro imagens de cada litotipo, a de calibração decide quais sondas entram e com que limiar, e somente o \textit{script} de inferência do Professor grava as anotações finais. Nenhuma das duas produz rótulo de treinamento. Uma terceira ferramenta, o aplicativo da auditoria cega, é descrita na Seção \ref{sec:referencia}.
 
 \subsection{Seleção das imagens}
 
@@ -283,13 +283,13 @@ A ferramenta de seleção exibe, no navegador, a grade de todas as imagens da pa
   \legend{Elaborado pelo autor (2026)}
 \end{figure}
 
-A ferramenta garante três propriedades do protocolo sem depender da disciplina de quem a opera. Somente imagens da partição de treinamento podem ser escolhidas; as das demais partições podem ser exibidas para estudo da variabilidade da rocha, mas aparecem bloqueadas e são recusadas. Os litotipos são oferecidos em ordem de volume de dados, da faixa A para a D, de modo que a ordem de trabalho é a própria prioridade do experimento. E cada escolha é copiada para um arquivo nomeado pelo papel da vaga, com a partição, o arquivo de origem e a data registrados nos metadados do litotipo.
+A ferramenta garante três propriedades do protocolo sem depender da disciplina de quem a opera. Somente imagens da partição de treinamento podem ser escolhidas. As das demais partições podem ser exibidas para estudo da variabilidade da rocha, mas aparecem bloqueadas e são recusadas. Os litotipos são oferecidos em ordem de volume de dados, da faixa A para a D, de modo que a ordem de trabalho é a própria prioridade do experimento. E cada escolha é copiada para um arquivo nomeado pelo papel da vaga, com a partição, o arquivo de origem e a data registrados nos metadados do litotipo.
 
 \subsection{Calibração}
 
 A ferramenta de calibração é uma aplicação web local organizada em três etapas, que correspondem às duas perguntas da Seção \ref{sec:protocolo} e ao registro da resposta. A única etapa que usa a GPU é a captura: o Professor é executado com o limiar no piso sobre cada par (imagem, sonda) ainda sem material armazenado. Tudo o que vem depois opera sobre esse material, pela equivalência da Seção \ref{sec:varredura}.
 
-Na etapa de \textbf{descoberta} (Figura \ref{fig:calib_descoberta}), cada sonda candidata é exibida sobre a imagem de descoberta, com o número de detecções e a faixa de confiança. O limiar usado nessa tela serve apenas para visualizar e não é gravado: a pergunta é se a sonda responde a algo que existe na rocha; onde cortá-la fica para a etapa seguinte. O autor marca as sondas que entram no conjunto; sondas exploratórias ainda não registradas podem ser vistas, mas não marcadas.
+Na etapa de \textbf{descoberta} (Figura \ref{fig:calib_descoberta}), cada sonda candidata é exibida sobre a imagem de descoberta, com o número de detecções e a faixa de confiança. O limiar usado nessa tela serve apenas para visualizar e não é gravado: a pergunta é se a sonda responde a algo que existe na rocha, e onde cortá-la fica para a etapa seguinte. O autor marca as sondas que entram no conjunto. Sondas exploratórias ainda não registradas podem ser vistas, mas não marcadas.
 
 \begin{figure}[ht]
   \caption{Calibração, etapa de descoberta: as sondas candidatas sobre a imagem de descoberta.}
@@ -360,7 +360,7 @@ Toda métrica de acerto exige uma referência externa ao modelo. Usar a saída d
 
 \subsection{Procedimento}
 
-O experimento (Seção \ref{sec:exp1}) compara quatro configurações do Professor, chamadas \textbf{braços}, que diferem nas sondas usadas e na forma de obter o limiar; a auditoria descrita aqui é a medida comum aos quatro. A amostra de avaliação reúne três chapas por litotipo da faixa A, sorteadas com semente fixa da partição de teste: 33 chapas que nenhuma etapa da calibração viu. O Professor é executado uma única vez sobre cada uma, com todas as sondas e o limiar no piso, e os quatro braços do experimento são aplicados como filtros desse material. O \textbf{conjunto reunido} é formado por toda detecção que ao menos um braço marcaria.
+O experimento (Seção \ref{sec:exp1}) compara quatro configurações do Professor, chamadas \textbf{braços}, que diferem nas sondas usadas e na forma de obter o limiar, e a auditoria descrita aqui é a medida comum aos quatro. A amostra de avaliação reúne três chapas por litotipo da faixa A, sorteadas com semente fixa da partição de teste: 33 chapas que nenhuma etapa da calibração viu. O Professor é executado uma única vez sobre cada uma, com todas as sondas e o limiar no piso, e os quatro braços do experimento são aplicados como filtros desse material. O \textbf{conjunto reunido} é formado por toda detecção que ao menos um braço marcaria.
 
 As detecções são apresentadas ao avaliador uma a uma, em um aplicativo desenvolvido para este fim (Figura \ref{fig:auditoria_app}), que exibe a região contornada, ampliada, ao lado da chapa inteira, e faz sempre a mesma pergunta: \textit{numa inspeção de qualidade, você marcaria esta região como defeito?} As respostas possíveis são sim, não e não sei. O aplicativo não informa de que braço, de que sonda ou de que litotipo vem cada marcação, nem a sua confiança. Como os braços são filtros do mesmo material, uma detecção pertence em geral a vários deles, e o julgamento de cada detecção vale para todos os braços que a contêm. A auditoria, assim, é cega quanto ao braço por construção.
 
@@ -372,7 +372,7 @@ As detecções são apresentadas ao avaliador uma a uma, em um aplicativo desenv
   \legend{Elaborado pelo autor (2026), sobre imagem de \citeonline{dataset_araujo2023}}
 \end{figure}
 
-O conjunto reunido é grande demais para ser julgado por inteiro, e por isso é amostrado. As detecções são agrupadas em \textbf{estratos}, definidos pelo padrão de pertencimento aos quatro braços (por exemplo, ``marcada pelos braços Regra-todas e Regra-autor e não pelos demais''). Cada estrato contribui com o mesmo número de itens, o que garante julgamentos suficientes também para os braços que marcam pouco; um estrato menor que essa cota entra inteiro, e a sobra é redistribuída entre os demais. Sem essa precaução, o braço Ajustado, que marca uma pequena fração do que marca o braço Único, quase não apareceria numa amostra sorteada ao acaso. A amostra tem 420 itens, sorteados uma única vez, com semente fixa, antes de qualquer julgamento. Os itens são apresentados em ordem intercalada entre estratos, de modo que qualquer trecho inicial da lista já constitui uma amostra estratificada, e a avaliação pode ser interrompida e retomada sem perda.
+O conjunto reunido é grande demais para ser julgado por inteiro, e por isso é amostrado. As detecções são agrupadas em \textbf{estratos}, definidos pelo padrão de pertencimento aos quatro braços (por exemplo, ``marcada pelos braços Regra-todas e Regra-autor e não pelos demais''). Cada estrato contribui com o mesmo número de itens, o que garante julgamentos suficientes também para os braços que marcam pouco. Um estrato menor que essa cota entra inteiro, e a sobra é redistribuída entre os demais. Sem essa precaução, o braço Ajustado, que marca uma pequena fração do que marca o braço Único, quase não apareceria numa amostra sorteada ao acaso. A amostra tem 420 itens, sorteados uma única vez, com semente fixa, antes de qualquer julgamento. Os itens são apresentados em ordem intercalada entre estratos, de modo que qualquer trecho inicial da lista já constitui uma amostra estratificada, e a avaliação pode ser interrompida e retomada sem perda.
 
 \subsection{Métricas}
 
@@ -396,7 +396,7 @@ Uma anomalia que nenhum braço marcou fica fora do denominador de todos eles, de
 
 \subsection{Avaliadores e concordância}
 
-A avaliação principal é feita por uma estudante de Engenharia de Minas, que não participou da calibração e não conhece a configuração de nenhum braço; o julgamento dela é a referência da H1. Ela não é independente do autor em tudo: foi marcando chapas ao lado dela que o autor aprendeu a reconhecer parte dos defeitos, ameaça à validade discutida na Seção \ref{sec:limitacoes}. O autor julga a mesma amostra, separadamente, sem acesso às respostas dela e sem consultar o arquivo que liga cada item ao seu braço, e o seu julgamento é reportado à parte. A concordância entre os dois é medida pelo kappa de Cohen (Equação \ref{eq:kappa}), calculado sobre os itens que os dois julgaram com sim ou não.
+A avaliação principal é feita por uma estudante de Engenharia de Minas, que não participou da calibração e não conhece a configuração de nenhum braço, e o julgamento dela é a referência da H1. Ela não é independente do autor em tudo: foi marcando chapas ao lado dela que o autor aprendeu a reconhecer parte dos defeitos, ameaça à validade discutida na Seção \ref{sec:limitacoes}. O autor julga a mesma amostra, separadamente, sem acesso às respostas dela e sem consultar o arquivo que liga cada item ao seu braço, e o seu julgamento é reportado à parte. A concordância entre os dois é medida pelo kappa de Cohen (Equação \ref{eq:kappa}), calculado sobre os itens que os dois julgaram com sim ou não.
 
 A concordância tem papel próprio no trabalho: ela mede, entre duas pessoas e sobre as mesmas marcações, a arbitrariedade do critério de marcação que o Capítulo 1 descreve.
 
@@ -407,7 +407,7 @@ O experimento avalia H1 e não envolve treinamento algum: compara configuraçõe
 
 O desenho depende de como se define o braço de controle. Uma configuração única escolhida arbitrariamente tornaria a comparação vazia, pois o resultado dependeria dessa escolha. Por isso, o controle é derivado por regra: aplica-se a \textbf{mesma regra} da Seção \ref{sec:regra}, alterando-se apenas o escopo do material sobre o qual ela é calculada. Sonda por sonda, reúnem-se as confianças das detecções nas três imagens de limiar de todos os litotipos calibrados (nesta versão, os onze da faixa A) em um único conjunto, aplica-se a regra e obtém-se um limiar global por sonda.
 
-Comparar esse controle diretamente à configuração calibrada, contudo, alteraria duas coisas ao mesmo tempo. O controle usa todas as sondas cadastradas, enquanto a configuração calibrada usa apenas as que a imagem de descoberta admitiu naquele litotipo; um ganho de \textit{recall} do controle não seria atribuível nem ao limiar nem à seleção de sondas. O experimento tem, por isso, quatro braços, cada um diferente do anterior em um único fator, conforme o Quadro \ref{quad:bracos_exp1}.
+Comparar esse controle diretamente à configuração calibrada, contudo, alteraria duas coisas ao mesmo tempo. O controle usa todas as sondas cadastradas, enquanto a configuração calibrada usa apenas as que a imagem de descoberta admitiu naquele litotipo, e um ganho de \textit{recall} do controle não seria atribuível nem ao limiar nem à seleção de sondas. O experimento tem, por isso, quatro braços, cada um diferente do anterior em um único fator, conforme o Quadro \ref{quad:bracos_exp1}.
 
 \begin{quadro}[ht]
   \caption{Braços do experimento. Cada braço difere do anterior em um único fator.}
@@ -437,10 +437,10 @@ Os quatro braços são avaliados pela auditoria cega da Seção \ref{sec:referen
 \subsection{Como a hipótese é decidida}
 \label{sec:decisao_h1}
 
-Precisão e \textit{recall} relativo podem apontar em sentidos opostos, e no teste de H1 esse é o caso mais provável. A contagem de marcações por braço, feita na preparação da auditoria e que não depende de julgamento algum, já mostra que o braço Único marca muito mais do que o Regra-todas (Tabela \ref{tab:exp1_volume}); marcando mais, ele tende a ganhar em \textit{recall} e a perder em precisão. Um experimento que não diz de antemão o que fazer nesse caso deixa a conclusão para depois de ver os números, quando qualquer escolha fica sob suspeita. A regra abaixo foi fixada e registrada antes de o material ser enviado à avaliadora e de qualquer julgamento, inclusive o do autor.
+Precisão e \textit{recall} relativo podem apontar em sentidos opostos, e no teste de H1 esse é o caso mais provável. A contagem de marcações por braço, feita na preparação da auditoria e que não depende de julgamento algum, já mostra que o braço Único marca muito mais do que o Regra-todas (Tabela \ref{tab:exp1_volume}). Marcando mais, ele tende a ganhar em \textit{recall} e a perder em precisão. Um experimento que não diz de antemão o que fazer nesse caso deixa a conclusão para depois de ver os números, quando qualquer escolha fica sob suspeita. A regra abaixo foi fixada e registrada antes de o material ser enviado à avaliadora e de qualquer julgamento, inclusive o do autor.
 
 \begin{enumerate}
-  \item A comparação que decide H1 é a do braço Único com o Regra-todas. A referência é o julgamento da avaliadora; o do autor entra na medida de concordância.
+  \item A comparação que decide H1 é a do braço Único com o Regra-todas. A referência é o julgamento da avaliadora, e o do autor entra na medida de concordância.
   \item \textbf{Dominância.} Um braço vence se for melhor numa medida, com o intervalo de confiança de 95\% da diferença inteiramente acima de zero, e não for pior na outra, isto é, se o intervalo da diferença nessa outra medida não ficar inteiramente abaixo de zero.
   \item \textbf{Troca.} Se cada braço for melhor numa medida, a precisão desempata: H1 é confirmada se o Regra-todas tiver a maior precisão, e refutada se for o Único. A troca é reportada em números, nos dois sentidos.
   \item \textbf{Empate.} Se não houver diferença em nenhuma das duas medidas, H1 não é confirmada nesta amostra, e o texto reporta o intervalo de confiança, que indica o maior efeito compatível com os dados.
@@ -465,7 +465,7 @@ Foram declaradas também, antes dos julgamentos, sete análises secundárias, de
 \section{Ambiente Experimental e Reprodutibilidade}
 \label{sec:ambiente}
 
-O trabalho foi executado em duas máquinas, com equipamento e versões de bibliotecas diferentes, descritas no Quadro \ref{quad:ambiente}. A diferença não foi uniformizada, porque a validade dos resultados depende da versão da biblioteca de modelos, que cada registro de calibração grava. Os onze registros da faixa A foram gravados com a versão 8.4.61, e o treino e a avaliação do classificador foram executados na Máquina 1; a Máquina 2 serviu à verificação da varredura em uma segunda versão da biblioteca e à preparação da auditoria do experimento (Seção \ref{sec:res_exp1}).
+O trabalho foi executado em duas máquinas, com equipamento e versões de bibliotecas diferentes, descritas no Quadro \ref{quad:ambiente}. A diferença não foi uniformizada, porque a validade dos resultados depende da versão da biblioteca de modelos, que cada registro de calibração grava. Os onze registros da faixa A foram gravados com a versão 8.4.61, e o treino e a avaliação do classificador foram executados na Máquina 1, e a Máquina 2 serviu à verificação da varredura em uma segunda versão da biblioteca e à preparação da auditoria do experimento (Seção \ref{sec:res_exp1}).
 
 \begin{quadro}[ht]
   \caption{Ambientes de execução.}
