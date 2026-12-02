@@ -4,7 +4,7 @@ Este capítulo descreve os dados e a arquitetura, os dois estágios implementado
 
 \section{Caracterização da Pesquisa}
 
-O trabalho classifica-se como pesquisa aplicada, de natureza experimental e abordagem predominantemente quantitativa. É aplicada porque endereça um problema concreto da indústria de rochas ornamentais. É experimental porque manipula variáveis controladas (o escopo sobre o qual a regra de calibração é aplicada, a seleção de sondas e o ajuste humano do limiar) e observa seu efeito sobre a precisão e o \textit{recall} relativo das marcações, julgadas por avaliadores humanos.
+O trabalho classifica-se como pesquisa aplicada, de natureza experimental e abordagem predominantemente quantitativa. É aplicada porque trata de um problema concreto da indústria de rochas ornamentais. É experimental porque manipula variáveis controladas (o escopo sobre o qual a regra de calibração é aplicada, a seleção de sondas e o ajuste humano do limiar) e observa seu efeito sobre a precisão e o \textit{recall} relativo das marcações, julgadas por avaliadores humanos.
 
 \section{Conjunto de Dados}
 \label{sec:dados}
@@ -45,7 +45,7 @@ O termo adotado é \textbf{movimentado}, em oposição a homogêneo. A classific
 
 \section{Arquitetura do \textit{Pipeline}}
 
-O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. O primeiro identifica o litotipo da chapa e roteia. O segundo gera os polígonos de anomalia fora da linha de produção. O terceiro, previsto na arquitetura e deixado como trabalho futuro nesta versão, executa a inferência rápida em produção.
+O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. O primeiro identifica o litotipo da chapa e a encaminha, o segundo gera os polígonos de anomalia fora da linha de produção e o terceiro, previsto na arquitetura e deixado como trabalho futuro nesta versão, executa a inferência rápida em produção.
 
 \begin{quadro}[ht]
   \caption{Estágios do \textit{pipeline} ARIA.}
@@ -55,7 +55,7 @@ O ARIA organiza-se em três estágios, descritos no Quadro \ref{quad:estagios}. 
     \hline
     \bfseries Estágio & \bfseries Modelo & \bfseries Papel \\
     \hline
-    1 --- Classificador & Xception (reprodução do DeepStoneAI) & Identifica o litotipo e seleciona a configuração de sondas e o modelo Aluno correspondente \\
+    1 --- Classificador & Xception (reprodução do DeepStoneAI) & Identifica o litotipo e seleciona a configuração de sondas e o modelo Aluno correspondente (seleção prevista) \\
     2 --- Professor & Modelo de fundação guiado por texto & Gera polígonos de anomalia sem anotação humana, processando o conjunto fora da linha de produção \\
     3 --- Aluno & YOLO11-seg (previsto) & Executa a inferência em produção, treinado sobre os polígonos do Professor (trabalho futuro) \\
     \hline
@@ -123,7 +123,7 @@ A inspeção do código da biblioteca de modelos mostra que o limiar de confian�
 
 Segue-se que executar o Professor uma única vez com o limiar no piso, armazenar confianças e polígonos, e filtrar esse material posteriormente é exatamente equivalente, sem aproximação, a reexecutar o modelo em cada limiar. É como fotografar a chapa uma vez e decidir, sobre a foto, o que recortar, em vez de fotografá-la de novo a cada recorte. O ciclo de calibração passa de minutos por iteração a milissegundos, e é o que torna viável exibir simultaneamente o efeito de um mesmo limiar sobre as quatro imagens do litotipo.
 
-A equivalência é verificada por um procedimento automatizado: para um conjunto de sondas e uma amostra de limiares, compara-se o resultado de executar o Professor com aquele limiar ao resultado de filtrar o material armazenado no mesmo valor. A comparação é feita sobre o número de detecções, sobre as confianças e sobre os vértices dos polígonos, sem tolerância numérica. O procedimento é parte do repositório do trabalho e deve ser reexecutado sempre que a versão da biblioteca de modelos mudar, uma vez que a equivalência é propriedade da implementação e não do método. Ele foi executado nas duas versões usadas no trabalho (Seção \ref{sec:ambiente}), e o resultado de cada execução fica registrado no repositório junto da versão verificada. Os números estão na Seção \ref{sec:res_d18}.
+A equivalência é verificada por um procedimento automatizado: para um conjunto de sondas e uma amostra de limiares, compara-se o resultado de executar o Professor com aquele limiar ao resultado de filtrar o material armazenado no mesmo valor. A comparação é feita sobre o número de detecções, sobre as confianças e sobre os vértices dos polígonos, sem tolerância numérica. O procedimento é parte do repositório do trabalho e deve ser reexecutado sempre que a versão da biblioteca de modelos mudar, uma vez que a equivalência é propriedade da implementação e não do método. Ele foi executado nas duas versões usadas no trabalho (Seção \ref{sec:ambiente}), e o resultado de cada execução fica registrado no repositório junto da versão verificada, com os números na Seção \ref{sec:res_d18}.
 
 \subsection{Do contorno ao polígono}
 \label{sec:poligonos}
@@ -201,11 +201,11 @@ O protocolo adotado separa as duas tarefas em quatro imagens por litotipo, descr
   \legend{Elaborado pelo autor (2026), sobre imagens de \citeonline{dataset_araujo2023}}
 \end{figure}
 
-A imagem típica merece um esclarecimento, porque é a mais fácil de escolher errado. Ela é a chapa mais comum do litotipo, sem relação com uma quantidade ``média'' de defeitos: se o litotipo costuma produzir chapas limpas, a típica é limpa. Na varredura das imagens de treinamento da faixa A, o autor observou que a maior parte das chapas tem a matriz limpa. Essa imagem impede o limiar de descer demais: um limiar que começa a marcar a matriz limpa da chapa típica está marcando o desenho da pedra. Durante a seleção dos primeiros litotipos, antes de calibrá-los, uma imagem típica escolhida pelo critério de defeito médio foi trocada por esse motivo.
+A imagem típica é a mais fácil de escolher errado. Ela é a chapa mais comum do litotipo, sem relação com uma quantidade ``média'' de defeitos: se o litotipo costuma produzir chapas limpas, a típica é limpa. Na varredura das imagens de treinamento da faixa A, o autor observou que a maior parte das chapas tem a matriz limpa. Essa imagem impede o limiar de descer demais: um limiar que começa a marcar a matriz limpa da chapa típica está marcando o desenho da pedra. Durante a seleção dos primeiros litotipos, antes de calibrá-los, uma imagem típica escolhida pelo critério de defeito médio foi trocada por esse motivo.
 
-As três imagens de limiar servem a um único limiar, submetido a três casos. Promediar três limiares não resolveria: o caso sutil pediria um valor baixo, o caso forte um valor alto, e a média seria um número nunca verificado em imagem alguma, possivelmente ruim nas duas pontas. A pergunta que o protocolo faz é qual limiar erra menos nas três.
+As três imagens de limiar servem a um único limiar, submetido a três casos. Tirar a média de três limiares não resolveria: o caso sutil pediria um valor baixo, o caso forte um valor alto, e a média seria um número nunca verificado em imagem alguma, possivelmente ruim nas duas pontas. A pergunta que o protocolo faz é qual limiar erra menos nas três.
 
-A seleção das quatro imagens é manual. Usar o próprio Professor para escolher as imagens de calibração seria raciocínio circular.
+A seleção das quatro imagens é manual, porque usar o próprio Professor para escolher as imagens de calibração seria raciocínio circular.
 
 As quatro imagens saem exclusivamente da partição de treinamento. As chapas da avaliação saem da partição de teste, e calibrar sobre uma imagem de teste equivaleria a ajustar o limiar sobre a própria prova. Como as partições não são sorteadas por imagem, um bloco que caiu inteiro na partição de teste não é visto durante a calibração, o que torna a avaliação mais exigente: ela mede a marcação inclusive em chapas que a calibração não teve como antecipar. Para os litotipos da faixa A, a partição de treinamento reúne de 808 a 3.212 imagens, e o que limita a cobertura na escolha das imagens de calibração é a varredura do autor, não o tamanho da partição.
 
@@ -262,7 +262,7 @@ A Figura \ref{fig:curva_joelho} mostra a regra aplicada à sonda \textit{vein} d
 
 A forma da regra foi escolhida entre duas alternativas. A outra fixaria o limiar como o maior valor que ainda marca uma fração mínima das feições anotadas nas imagens de limiar. Seria uma regra mais próxima do objetivo final, por medir acerto em vez de forma de curva, mas exigiria anotar manualmente as três imagens de limiar de cada litotipo (135 imagens com polígonos desenhados à mão) e ainda introduziria um parâmetro livre, a fração mínima. O joelho dispensa anotação e não tem parâmetro a ajustar por litotipo. Sua adequação é verificada sem custo adicional, pela mesma auditoria cega que avalia o experimento (Seção \ref{sec:referencia}).
 
-Dois aspectos da regra foram fixados deliberadamente. A imagem de descoberta não entra no cálculo: escolhida por ser a mais rica em feições, ela puxaria o limiar para cima, reintroduzindo o viés de seleção por visibilidade que o protocolo existe para evitar. O eixo do limiar é tomado em escala logarítmica, porque a confiança se concentra nos valores baixos e, em escala linear, o joelho cairia sistematicamente sobre o primeiro ponto da curva (Seção \ref{sec:res_escores}). A regra também não tem parâmetro ajustado por litotipo: as duas constantes da grade (os 80 limiares e o início em 0,9 vez a menor confiança) são as mesmas para todas as sondas e litotipos. Elas e a forma da regra foram fixadas antes da primeira calibração e não foram alteradas depois, o que afasta a possibilidade de ajustá-las para favorecer um resultado. O efeito dessas constantes sobre o limiar foi medido (Seção \ref{sec:res_divergencia}).
+Alguns aspectos da regra foram fixados deliberadamente. A imagem de descoberta não entra no cálculo: escolhida por ser a mais rica em feições, ela puxaria o limiar para cima, reintroduzindo o viés de seleção por visibilidade que o protocolo existe para evitar. O eixo do limiar é tomado em escala logarítmica, porque a confiança se concentra nos valores baixos e, em escala linear, o joelho cairia sistematicamente sobre o primeiro ponto da curva (Seção \ref{sec:res_escores}). A regra também não tem parâmetro ajustado por litotipo: as duas constantes da grade (os 80 limiares e o início em 0,9 vez a menor confiança) são as mesmas para todas as sondas e litotipos. Elas e a forma da regra foram fixadas antes da primeira calibração e não foram alteradas depois, o que afasta a possibilidade de ajustá-las para favorecer um resultado. O efeito dessas constantes sobre o limiar foi medido (Seção \ref{sec:res_divergencia}).
 
 A regra é aplicada mecanicamente, mas uma curva pode enganar em casos particulares, e o autor pode divergir do valor produzido. Para que essa divergência não se torne invisível, a ferramenta de calibração registra os dois valores, o produzido pela regra e o adotado pelo autor, junto de uma justificativa textual obrigatória. No litotipo \textit{siena\_white}, por exemplo, o critério registrado foi: ``Subi até o ponto em que a vaga típica para de marcar matriz limpa, aceitando perder feições mais fracas da vaga sutil; a vaga forte continua com todas as óbvias.'' A justificativa nomeia o que foi aceito perder, o que a torna auditável: outra pessoa pode discordar do limiar sabendo exatamente que troca foi feita. Os dois valores entram no experimento, cada um em braços próprios (Seção \ref{sec:exp1}). A taxa de concordância entre regra e autor é reportada como resultado à parte, e constitui evidência sobre a adequação da própria regra.
 
@@ -283,13 +283,13 @@ A ferramenta de seleção exibe, no navegador, a grade de todas as imagens da pa
   \legend{Elaborado pelo autor (2026)}
 \end{figure}
 
-A ferramenta garante três propriedades do protocolo sem depender da disciplina de quem a opera. Somente imagens da partição de treinamento podem ser escolhidas. As das demais partições podem ser exibidas para estudo da variabilidade da rocha, mas aparecem bloqueadas e são recusadas. Os litotipos são oferecidos em ordem de volume de dados, da faixa A para a D, de modo que a ordem de trabalho é a própria prioridade do experimento. E cada escolha é copiada para um arquivo nomeado pelo papel da vaga, com a partição, o arquivo de origem e a data registrados nos metadados do litotipo.
+A ferramenta garante três propriedades do protocolo sem depender da disciplina de quem a opera. Somente imagens da partição de treinamento podem ser escolhidas, e as das demais partições podem ser exibidas para estudo da variabilidade da rocha, mas aparecem bloqueadas e são recusadas. Os litotipos são oferecidos em ordem de volume de dados, da faixa A para a D, de modo que a ordem de trabalho é a própria prioridade do experimento. E cada escolha é copiada para um arquivo nomeado pelo papel da vaga, com a partição, o arquivo de origem e a data registrados nos metadados do litotipo.
 
 \subsection{Calibração}
 
 A ferramenta de calibração é uma aplicação web local organizada em três etapas, que correspondem às duas perguntas da Seção \ref{sec:protocolo} e ao registro da resposta. A única etapa que usa a GPU é a captura: o Professor é executado com o limiar no piso sobre cada par (imagem, sonda) ainda sem material armazenado. Tudo o que vem depois opera sobre esse material, pela equivalência da Seção \ref{sec:varredura}.
 
-Na etapa de \textbf{descoberta} (Figura \ref{fig:calib_descoberta}), cada sonda candidata é exibida sobre a imagem de descoberta, com o número de detecções e a faixa de confiança. O limiar usado nessa tela serve apenas para visualizar e não é gravado: a pergunta é se a sonda responde a algo que existe na rocha, e onde cortá-la fica para a etapa seguinte. O autor marca as sondas que entram no conjunto. Sondas exploratórias ainda não registradas podem ser vistas, mas não marcadas.
+Na etapa de \textbf{descoberta} (Figura \ref{fig:calib_descoberta}), cada sonda candidata é exibida sobre a imagem de descoberta, com o número de detecções e a faixa de confiança. O limiar usado nessa tela serve apenas para visualizar e não é gravado: a pergunta é se a sonda responde a algo que existe na rocha, e onde cortá-la fica para a etapa seguinte. O autor marca as sondas que entram no conjunto, e as sondas exploratórias ainda não registradas podem ser vistas, mas não marcadas.
 
 \begin{figure}[ht]
   \caption{Calibração, etapa de descoberta: as sondas candidatas sobre a imagem de descoberta.}
@@ -465,7 +465,7 @@ Foram declaradas também, antes dos julgamentos, sete análises secundárias, de
 \section{Ambiente Experimental e Reprodutibilidade}
 \label{sec:ambiente}
 
-O trabalho foi executado em duas máquinas, com equipamento e versões de bibliotecas diferentes, descritas no Quadro \ref{quad:ambiente}. A diferença não foi uniformizada, porque a validade dos resultados depende da versão da biblioteca de modelos, que cada registro de calibração grava. Os onze registros da faixa A foram gravados com a versão 8.4.61, e o treino e a avaliação do classificador foram executados na Máquina 1, e a Máquina 2 serviu à verificação da varredura em uma segunda versão da biblioteca e à preparação da auditoria do experimento (Seção \ref{sec:res_exp1}).
+O trabalho foi executado em duas máquinas, com equipamento e versões de bibliotecas diferentes, descritas no Quadro \ref{quad:ambiente}. A diferença não foi uniformizada, porque a validade dos resultados depende da versão da biblioteca de modelos, que cada registro de calibração grava. Os onze registros da faixa A foram gravados com a versão 8.4.61, na Máquina 1, onde também foram feitos o treino e a avaliação do classificador. A Máquina 2 serviu à verificação da varredura em uma segunda versão da biblioteca e à preparação da auditoria do experimento (Seção \ref{sec:res_exp1}).
 
 \begin{quadro}[ht]
   \caption{Ambientes de execução.}
@@ -485,4 +485,4 @@ O trabalho foi executado em duas máquinas, com equipamento e versões de biblio
   \legend{Elaborado pelo autor (2026)}
 \end{quadro}
 
-Todos os artefatos de configuração são versionados junto do código: o conjunto de sondas e limiares por litotipo, os metadados de origem das imagens de calibração, o registro de calibração com a justificativa textual e o sorteio da amostra da auditoria.
+Todos os arquivos de configuração são versionados junto do código: o conjunto de sondas e limiares por litotipo, os metadados de origem das imagens de calibração, o registro de calibração com a justificativa textual e o sorteio da amostra da auditoria.
