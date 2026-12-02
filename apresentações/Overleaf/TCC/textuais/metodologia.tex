@@ -396,7 +396,7 @@ Uma anomalia que nenhum braço marcou fica fora do denominador de todos eles, de
 
 \subsection{Avaliadores e concordância}
 
-A avaliação principal é feita por uma estudante de Engenharia de Minas, que não participou da calibração e não conhece a configuração de nenhum braço; o julgamento dela é a referência da H1. O autor julga a mesma amostra, separadamente, sem acesso às respostas dela e sem consultar o arquivo que liga cada item ao seu braço, e o seu julgamento é reportado à parte. A concordância entre os dois é medida pelo kappa de Cohen (Equação \ref{eq:kappa}), calculado sobre os itens que os dois julgaram com sim ou não.
+A avaliação principal é feita por uma estudante de Engenharia de Minas, que não participou da calibração e não conhece a configuração de nenhum braço; o julgamento dela é a referência da H1. Ela não é independente do autor em tudo: foi marcando chapas ao lado dela que o autor aprendeu a reconhecer parte dos defeitos, ameaça à validade discutida na Seção \ref{sec:limitacoes}. O autor julga a mesma amostra, separadamente, sem acesso às respostas dela e sem consultar o arquivo que liga cada item ao seu braço, e o seu julgamento é reportado à parte. A concordância entre os dois é medida pelo kappa de Cohen (Equação \ref{eq:kappa}), calculado sobre os itens que os dois julgaram com sim ou não.
 
 A concordância tem papel próprio no trabalho: ela mede, entre duas pessoas e sobre as mesmas marcações, a arbitrariedade do critério de marcação que o Capítulo 1 descreve.
 
@@ -430,7 +430,7 @@ A comparação entre os dois primeiros braços é o teste de H1. As duas seguint
 
 O braço que isola a seleção de sondas mede o tamanho de uma questão que o desenho não resolve: se uma única imagem de descoberta basta para escolher as sondas de um litotipo. Em litotipos cujas feições variam ao longo do bloco, uma chapa distante da escolhida pode apresentar anomalias que nenhuma das sondas admitidas cobre. Se a seleção custar \textit{recall} demais, a alternativa é admitir todas as sondas e calibrar apenas o limiar, decisão que depende do resultado medido e, por isso, não é antecipada.
 
-Uma alternativa que parece natural seria definir o braço Único pela mediana dos limiares calibrados. O resultado, nesse caso, seria quase aritmético: por construção, o valor ótimo de cada litotipo supera a mediana dos valores ótimos \textit{nos dados desse mesmo litotipo}, o que caracteriza regressão à média. Além disso, o controle passaria a ser função do tratamento. A regra aplicada ao material reunido responde à pergunta da H1: \textit{e se todos os litotipos tivessem sido tratados como um só?} O desenho admite resultado negativo, e por isso a hipótese é falseável.
+Uma alternativa que parece natural seria definir o braço Único pela mediana dos limiares calibrados. Nesse caso, o controle passaria a ser função do tratamento: ele só existiria depois de cada litotipo ser calibrado, e a comparação mediria os limiares por litotipo contra um resumo deles mesmos. A regra aplicada ao material reunido responde à pergunta da H1: \textit{e se todos os litotipos tivessem sido tratados como um só?} O desenho admite resultado negativo, e por isso a hipótese é falseável.
 
 Os quatro braços são avaliados pela auditoria cega da Seção \ref{sec:referencia}, reportando-se precisão e \textit{recall} relativo de cada um, para o conjunto dos litotipos e para os recortes de litotipos movimentados e demais (Seção \ref{sec:movimentadas}).
 

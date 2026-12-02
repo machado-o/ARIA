@@ -6,7 +6,7 @@
 > ⚠️ **A numeração foi refeita em 2026-08-23.** Referências a "D1…D10" em textos antigos
 > (dentro de `apresentações/`) apontam para a numeração velha e **não valem**.
 >
-> Última atualização: 2026-11-26
+> Última atualização: 2026-12-02
 >
 > **Como ler.** Cada decisão guarda o texto original e as emendas datadas, e nada é apagado: o
 > registro de *quando* cada coisa foi decidida é o que mostra que o desenho não foi ajustado depois
@@ -19,7 +19,7 @@
 | D1 | Escopo | O TCC é o ARIA, isolado de qualquer empresa ou produto |
 | D2 | Sondas | As palavras são instrumentos de busca, não rótulos; rótulo único (`class_id = 0`) |
 | D3 | Problema | A arbitrariedade não escrita do critério de marcação, não o falso positivo |
-| D4 | Hipótese | **Só a H1** (a H2 saiu em 23/11). Decidida por dominância, com a precisão desempatando (emenda de 25/11). **Refutada** pelo julgamento da avaliadora (resultado de 01/12) |
+| D4 | Hipótese | **Só a H1** (a H2 saiu em 23/11). Decidida por dominância, com a precisão desempatando (emenda de 25/11). **Não sustentada nesta amostra** pelo julgamento da avaliadora (redação de 02/12; a regra deu "refutada") (resultado de 01/12) |
 | D5 | Experimento | Quatro braços do Professor (`unico`, `regra_todas`, `regra_autor`, `autor`); o teste da H1 é `unico` × `regra_todas` |
 | D6 | Experimento 2 | **Trabalho futuro** desde 23/11, com a H2 |
 | D7 | Referência | Auditoria cega (emenda de 19/11): avaliadora externa como referência, o autor julga à parte, kappa entre os dois |
@@ -173,6 +173,13 @@ litologia precisa para que a especialização compense?* (ver D6).
 > desempate, é mais forte contra a H1 do que vencer na troca. O julgamento do autor, sozinho,
 > daria o contrário (+5,6 de precisão, IC 0,3 a 10,5), e não decide. Kappa entre os dois: 0,32
 > (IC 0,23 a 0,42). Números em `AI/SAM/auditoria/resultados.json`; texto na seção 4.4 do TCC.
+
+> **Emenda de 02/12/2026 (Henrique): como o resultado é escrito.** A decisão da regra não muda: o
+> `unico` vence por dominância. Muda só a palavra usada no texto do TCC, de "refutada" para "não
+> sustentada nesta amostra", porque (a) os ICs sorteiam marcações, não chapas (33 chapas, 3 por
+> litologia), (b) o kappa entre os avaliadores foi 0,32 e (c) o julgamento do autor, sozinho, daria
+> o contrário. A seção 3.10.1 continua com a regra como foi registrada; a 4.4 diz que o resultado é
+> o caso que a regra chama de refutação. Motivada por uma leitura crítica externa do PDF (02/12).
 
 ---
 

@@ -14,7 +14,8 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 ## Por onde retomar
 
 ➡️ **Próximo (desde 01/12/2026):** a Marcelli devolveu os 420 julgamentos (30/11) e o resultado
-está no texto: **H1 refutada** (D4, seção 4.4, 5.1, resumo e abstract). Falta o Henrique ler esses
+está no texto: **H1 não sustentada nesta amostra** (D4, seção 4.4, 5.1, resumo e abstract; a
+palavra "refutada" saiu em 02/12, ver emenda da D4). Falta o Henrique ler esses
 trechos, dar commit e push, puxar no Overleaf e entregar. Entrega em **02/12**.
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
@@ -361,3 +362,4 @@ Só os marcos, para orientar quem procura no git. Os fatos que importam estão n
 | 26/11     | Revisão do TCC inteiro; regra da H1 na metodologia; 6 figuras novas e Apêndice B                         | `figuras_tcc.py`                        |
 | 01/12     | Repositório organizado: modelos sem uso apagados, material antigo em `apresentações/anteriores/`      | git                                       |
 | 01/12     | Auditoria da avaliadora analisada; H1 refutada                                                             | D4, seção 4.4                           |
+| 02/12     | Leitura crítica externa: "não sustentada", três limitações novas, "regressão à média" corrigida        | D4, 3.9.3, 3.10, 4.4, 5.1, 5.2          |
