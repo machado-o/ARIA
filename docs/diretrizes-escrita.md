@@ -44,6 +44,12 @@ uma frase, sem tom de conversa e sem repetir imagem (duas de incêndio, por exem
 quatro: a foto (varredura, Cap. 3), o alarme (precisão desempata, Cap. 3), a prova e a lista
 (particionamento, Cap. 4) e o rádio (vocabulário, Cap. 4).
 
+1.9. **Pontuação e ritmo** (pedido do Henrique, 02/12/2026). **Sem ponto e vírgula na prosa**: ele
+não usa, e o excesso (eram 69) é um vício de texto de IA. Ficam só os fins de item de lista (ABNT),
+o separador de autores na citação e citação literal. Mas também **sem períodos curtos demais**: no
+lugar do ponto e vírgula, preferir vírgula com "e"/"mas", ou "o qual", a quebrar em frases curtas.
+Ponto final só quando as duas partes já são frases completas e não ficam secas.
+
 ---
 
 ## 2. Fidelidade aos fatos (inegociável)
