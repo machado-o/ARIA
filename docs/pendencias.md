@@ -7,16 +7,17 @@ Regra da casa: item fechado sai daqui. Se ele deixou um fato que precisa ser lem
 para o documento certo (decisão, dataset, arquitetura). O histórico completo está no git; a
 versão anterior a esta reorganização é a do commit `fb24729`.
 
-Última atualização: 01/12/2026
+Última atualização: 03/12/2026
 
 ---
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 01/12/2026):** a Marcelli devolveu os 420 julgamentos (30/11) e o resultado
-está no texto: **H1 não sustentada nesta amostra** (D4, seção 4.4, 5.1, resumo e abstract; a
-palavra "refutada" saiu em 02/12, ver emenda da D4). Falta o Henrique ler esses
-trechos, dar commit e push, puxar no Overleaf e entregar. Entrega em **02/12**.
+➡️ **Próximo (desde 03/12/2026):** últimas mudanças para o envio à banca, que o Rafael adiou para
+**03/12**. O texto já passou pelo humanizer nos cinco capítulos, por uma revisão de ritmo e pelo
+enxugamento do resumo (cabe numa página com o espaçamento do template), e foi conferido contra o
+template original (`9458ea9`). Falta o Henrique fazer as últimas mudanças, puxar no Overleaf e
+entregar. Depois, preparar a defesa (09/12).
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 
@@ -27,7 +28,7 @@ trechos, dar commit e push, puxar no Overleaf e entregar. Entrega em **02/12**.
 3. mandar uma versão ao Rafael, ainda sem os resultados da auditoria (ele não pediu nem deu data);
 4. o Henrique faz os julgamentos dele na auditoria.
 
-**Prazos (confirmados em 26/11/2026):** versão escrita para a banca em **02/12/2026**;
+**Prazos:** versão escrita para a banca em **03/12/2026** (o Rafael adiou de 02/12);
 defesa em **09/12/2026** (confirmada em 30/11). Publicação até fevereiro de 2027 (informada em
 19/11).
 
@@ -67,7 +68,7 @@ coisas como defeito do que ele. Não se confirmou: ela respondeu "sim" em 121, e
 
 - [X] **Resultado do experimento** (01/12): H1 refutada, com número no texto, no resumo, no
   abstract e na conclusão.
-- [X] **Data da defesa** (30/11): envio à banca em 02/12, defesa em **09/12/2026**. O `\approvaldate`
+- [X] **Data da defesa** (30/11): envio à banca em 03/12 (adiado de 02/12), defesa em **09/12/2026**. O `\approvaldate`
   já está em 09/12; a folha de aprovação segue comentada até a defesa.
 - [X] **Título definitivo** (30/11): o do `macros.tex`.
 - [X] **`white stain`**: sem frase no texto (30/11). Resposta do Henrique para a banca: ao testá-la
@@ -364,3 +365,5 @@ Só os marcos, para orientar quem procura no git. Os fatos que importam estão n
 | 01/12     | Auditoria da avaliadora analisada; H1 refutada                                                             | D4, seção 4.4                           |
 | 02/12     | Leitura crítica externa: "não sustentada", três limitações novas, "regressão à média" corrigida        | D4, 3.9.3, 3.10, 4.4, 5.1, 5.2          |
 | 02/12     | Bootstrap por chapa (exploratório): H1 não muda; ganho do ajuste do autor e vantagem do julgamento do autor ficam no limite | `auditoria_bootstrap_chapas.py`, 5.2 |
+| 02-03/12  | Humanizer nos cinco capítulos, sem ponto e vírgula na prosa, revisão de ritmo, dedicatória, resumo enxuto | TCC inteiro, `diretrizes-escrita.md` §1.9 |
+| 03/12     | Conferência com o template original (`9458ea9`): só a sigla IC faltava                                   | `siglas.tex`, `macros.tex`              |
