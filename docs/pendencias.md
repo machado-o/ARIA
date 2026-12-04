@@ -248,6 +248,27 @@ commit `452d538`.
     - Parâmetros da regra (29/11): o texto dizia "sem parâmetro livre"; agora diz "sem parâmetro
       ajustado por litotipo", e a 4.3.1 reporta a sensibilidade às constantes 80 e 0,9, medida por
       `AI/SAM/sensibilidade_regra.py`. Na defesa: com início em 0,5 a regra muda em 33 dos 45 pares.
+7. [X] **Leitura livre do Henrique** (03/12/2026, noite): 7 marcas dele sobre o `ARIA (9).pdf`,
+    parecer do Claude e edição depois do OK, com o humanizer. Mudou:
+    - 1.1: o inspetor "classifica a peça pela sua qualidade comercial" (saiu "segue para o cliente,
+      é reclassificada ou é descartada"); no parágrafo seguinte, "conteste a classificação de uma
+      chapa" e "classes diferentes".
+    - 1.1: o inspetor "se cansa ao longo do turno" e a atenção "diminui com as horas de tarefa", e o
+      critério depende também "da experiência que acumulou". Citação nova: See (2012), *Visual
+      Inspection: A Review of the Literature*, Sandia SAND2012-8590 (conferida no PDF: seções 3.2.4,
+      turno; 3.2.5, queda da vigilância; 3.3.7, experiência). A 2.1 ganhou uma frase com o mesmo
+      apoio: a decisão varia também dentro de um mesmo inspetor. No `.bib` entrou como `@book`,
+      porque o estilo trata `@techreport` como manual e não imprime a instituição.
+    - 1.1: "lote" virou *bundle*, com aposto ("as chapas serradas de um mesmo bloco e
+      vendidas juntas"). A "normalização em lote" da 3.3 é *batch normalization* e ficou. O resumo
+      não ganhou o termo (decisão: jargão sem explicação).
+    - 1.1: o FracStoneAI é dito "trabalho anterior do autor" também ali (a 2.8 já dizia).
+    - 1.3: a frase do julgamento humano foi reordenada (para cada marcação, a avaliadora responde...).
+    - 1.6: o protocolo é descrito em duas etapas, com "o limiar de cada sonda" (antes, "um único
+      valor" sugeria um limiar por litotipo).
+    - 2.3: "treinado de modo contrastivo" virou o que isso quer dizer (aproximar cada imagem da sua
+      legenda e afastá-la das outras).
+      Compilado: 89 páginas, sem erro nem referência indefinida.
 
 ### Melhorias aceitas ou a decidir
 
