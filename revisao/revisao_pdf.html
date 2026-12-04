@@ -19,7 +19,10 @@
          display: flex; flex-direction: column; overflow: hidden; }
   button { font: inherit; color: var(--texto); background: #232836; border: 1px solid var(--linha);
            border-radius: 7px; padding: 6px 11px; cursor: pointer; }
-  button:hover { border-color: var(--acento); }
+  @media (hover: hover) { button:hover { border-color: var(--acento); } }   /* no toque, o hover "gruda" depois do toque */
+  button { -webkit-tap-highlight-color: transparent; }
+  button:focus { outline: none; }
+  button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
   button.primario { background: var(--acento); color: #0b0d12; border-color: var(--acento); font-weight: 650; }
   button:disabled { opacity: .45; cursor: default; }
   kbd { font: 11px ui-monospace, Consolas, monospace; padding: 0 5px; border-radius: 4px;
@@ -36,14 +39,14 @@
 
   main { flex: 1; display: flex; min-height: 0; }
   #visor { flex: 1; overflow: auto; background: var(--fundo-pdf); position: relative; }
-  #paginas { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 12px 60px; }
+  #paginas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 12px 60px; }
   #vazio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
            flex-direction: column; gap: 12px; color: #c8ccd6; text-align: center; padding: 20px; }
   #vazio .caixa { border: 2px dashed #6b7280; border-radius: 14px; padding: 36px 44px; max-width: 520px; }
   #vazio h2 { margin: 0 0 6px; font-size: 18px; }
   #vazio.arrastando .caixa { border-color: var(--acento); background: rgba(122,162,255,.08); }
 
-  .pagina { position: relative; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.45); flex: none; }
+  .pagina { position: relative; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.45); flex: none; margin-inline: auto; }
   .pagina .canvasBox, .pagina .hl, .pagina .textLayer { position: absolute; inset: 0; }
   .pagina canvas { display: block; }
   .pagina .hl { z-index: 1; pointer-events: none; }
@@ -135,6 +138,55 @@
   .aviso { background: #3b2f12; color: #fde68a; border-bottom: 1px solid #6b5517; padding: 8px 14px;
            display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .aviso .spacer { flex: 1; }
+
+  /* ── celular ─────────────────────────────────────────────────────────────
+     Mesma ferramenta, mesmo formato de marcas. Na tela estreita os dois painéis
+     viram gavetas (botões "Cores" e "Trechos"), a barra de cores e o editor
+     ficam presos no rodapé, e o grifo vem da seleção por toque (selectionchange). */
+  .soCelular, #veu { display: none; }
+  .fechar { padding: 4px 10px; }
+  /* ✕ das gavetas: quadrado pequeno, com a borda dos outros botões, centrado na linha do título.
+     Sem "display" aqui: quem mostra/esconde é o .soCelular. */
+  .cabGaveta h3 { margin: 0; }
+  #esq .cabGaveta { margin-bottom: 10px; }
+  .cabGaveta .fechar { width: 30px; height: 30px; min-height: 0; padding: 0; line-height: 28px; text-align: center;
+                       font-size: 13px; color: var(--apagado); border-radius: 7px; }
+  @media (max-width: 820px) and (pointer: coarse) {
+    html, body { height: 100dvh; }
+    body { font-size: 15px; }
+    button { padding: 9px 12px; min-height: 40px; }
+    header { padding: 6px; gap: 4px; flex-wrap: nowrap; }
+    header button { flex: 1 1 0; padding: 8px 2px; font-size: 14px; white-space: nowrap; }
+    .titulo, #nomePdf, #status, .soPc, kbd, .dica.soPc { display: none !important; }
+    .soCelular { display: revert; }
+    .zoom { display: none !important; }
+    #btnAjuste.ativo { border-color: var(--acento); color: var(--acento); }
+    #visor.travadoX { overflow-x: hidden; }
+    #visor { touch-action: pan-x pan-y; }   /* a pinça no PDF é nossa: só estica, e o rodapé fica no lugar */
+    #paginas { transform-origin: 0 0; }
+    header .spacer { display: none; }
+    #paginas { padding: 10px 4px 120px; gap: 10px; }
+    .pagina .numPag { right: 4px; top: 4px; background: rgba(0,0,0,.55); color: #fff;
+                      padding: 1px 6px; border-radius: 6px; z-index: 3; }
+    aside { position: fixed; top: 0; bottom: 0; z-index: 70; width: min(88vw, 380px) !important;
+            box-shadow: 0 0 30px rgba(0,0,0,.6); }
+    #esq { left: 0; transform: translateX(-105%); }
+    #dir { right: 0; transform: translateX(105%); }
+    #esq.aberto, #dir.aberto { transform: none; }
+    #veu { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 65; }
+    #veu.aberto { display: block; }
+    .cabGaveta { display: flex; align-items: center; justify-content: space-between; }
+    .item { padding: 11px 10px 11px 12px; }
+    .flutuante { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: auto !important;
+                 max-width: none !important; border-radius: 14px 14px 0 0;
+                 padding-bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+    #barra { padding: 10px; gap: 6px; }
+    #barra button { flex: 1 1 30%; justify-content: center; }
+    #barra .fechar { flex: 0 0 auto; }
+    #editor { padding: 12px; }
+    #editor textarea { font-size: 16px; min-height: 90px; }   /* 16px: o iPhone não dá zoom ao focar */
+    .modal textarea, .modal input[type=text] { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -142,8 +194,9 @@
 <header>
   <span class="titulo">Revisão do PDF</span>
   <span id="nomePdf">nenhum PDF aberto</span>
-  <button id="btnAbrir">Abrir PDF</button>
+  <button id="btnAbrir">Abrir<span class="soPc"> PDF</span></button>
   <input type="file" id="inPdf" accept="application/pdf,.pdf" hidden>
+  <button id="btnAjuste" class="soCelular" title="Tira o zoom: o texto volta a ocupar a largura da tela">Ajustar</button>
   <div class="zoom">
     <button id="zMenos" title="Diminuir (Ctrl −)">−</button>
     <span id="zVal">125%</span>
@@ -151,10 +204,12 @@
   </div>
   <span class="spacer"></span>
   <span id="status"></span>
-  <button id="btnImportar" title="Carregar trechos de um .json exportado (de outro PC, por exemplo)">Importar</button>
+  <button id="btnCores" class="soCelular">Cores</button>
+  <button id="btnTrechos" class="soCelular">Trechos</button>
+  <button id="btnImportar" class="soPc" title="Carregar trechos de um .json exportado (de outro PC, por exemplo)">Importar</button>
   <input type="file" id="inJson" accept=".json,application/json" hidden>
-  <button id="btnExportar">Exportar .json</button>
-  <button id="btnCopiar" class="primario" title="Copia os trechos como texto, pronto para colar na conversa">Copiar para o Claude</button>
+  <button id="btnExportar" class="soPc">Exportar .json</button>
+  <button id="btnCopiar" class="primario" title="Copia os trechos como texto, pronto para colar na conversa">Copiar<span class="soPc"> para o Claude</span></button>
 </header>
 <div id="avisoVersao" class="aviso" hidden>
   <span id="avisoTexto"></span><span class="spacer"></span>
@@ -165,29 +220,41 @@
 <main>
   <aside id="esq">
     <div class="secao" style="border-bottom:0">
-      <h3>Cores</h3>
+      <div class="cabGaveta"><h3>Cores</h3><button class="fechar soCelular" data-fecha>✕</button></div>
       <div id="legenda"></div>
-      <div class="dica">Clique numa cor para mostrar ou esconder os trechos dela.</div>
+      <div class="dica"><span class="soPc">Clique</span><span class="soCelular">Toque</span> numa cor para mostrar ou esconder os trechos dela.</div>
       <button id="btnNovaCat" style="margin-top:8px">+ cor nova</button>
       <div class="contagem" id="contagem"></div>
+      <div class="dica soCelular" id="statusCelular"></div>
+      <div class="soCelular">
+        <h3 style="margin-top:16px">Guardar e levar para o PC</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button id="btnExportar2">Exportar .json</button>
+          <button id="btnImportar2">Importar .json</button>
+        </div>
+        <div class="dica">Os grifos ficam guardados neste navegador do celular. "Copiar para o Claude" é o caminho principal: cole na conversa.</div>
+      </div>
     </div>
   </aside>
 
   <section id="visor">
     <div id="vazio">
       <div class="caixa">
-        <h2>Arraste o PDF para cá</h2>
-        <div>ou use <b>Abrir PDF</b>. Selecione um trecho e aperte <kbd>1</kbd>–<kbd>9</kbd> para grifar.</div>
+        <h2 class="soPc">Arraste o PDF para cá</h2>
+        <div class="soPc">ou use <b>Abrir PDF</b>. Selecione um trecho e aperte <kbd>1</kbd>–<kbd>9</kbd> para grifar.</div>
+        <h2 class="soCelular">Toque em Abrir PDF</h2>
+        <div class="soCelular">Segure o dedo sobre uma palavra, ajuste a seleção e escolha a cor no rodapé. Toque num grifo para escrever a nota.</div>
       </div>
     </div>
     <div id="paginas"></div>
   </section>
 
   <aside id="dir">
-    <div class="secao" style="padding-bottom:6px"><h3 id="tituloLista">Trechos</h3></div>
+    <div class="secao cabGaveta" style="padding-bottom:6px"><h3 id="tituloLista">Trechos</h3><button class="fechar soCelular" data-fecha>✕</button></div>
     <div id="lista"></div>
   </aside>
 </main>
+<div id="veu"></div>
 
 <div id="barra" class="flutuante" hidden></div>
 
@@ -196,7 +263,7 @@
   <div class="citacao" id="editorCitacao"></div>
   <textarea id="editorNota" placeholder="Nota (opcional): o que mudar, por quê, como deveria ficar…"></textarea>
   <div class="acoes">
-    <span class="dica" style="margin:0"><kbd>Enter</kbd> salva · <kbd>Shift</kbd>+<kbd>Enter</kbd> quebra linha</span>
+    <span class="dica soPc" style="margin:0"><kbd>Enter</kbd> salva · <kbd>Shift</kbd>+<kbd>Enter</kbd> quebra linha</span>
     <span class="spacer"></span>
     <button id="btnApagar">Apagar</button>
     <button id="btnPronto" class="primario">Pronto</button>
@@ -267,13 +334,20 @@ function salvarCats() { gravar("cats", S.cats); }
 S.cats = ler("cats", null) || [];
 // Cor padrão que ainda não está na lista guardada (ex.: uma acrescentada numa versão nova) entra no fim.
 for (const c of CATS_PADRAO) if (!S.cats.some((x) => x.id === c.id)) S.cats.push({ ...c });
-S.escala = Number(ler("zoom", 2)) || 2;
+// Celular: tela estreita (layout de gavetas) e toque (grifo por selectionchange).
+const mqCelular = matchMedia("(max-width: 820px) and (pointer: coarse)"), mqToque = matchMedia("(pointer: coarse)");
+const celular = () => mqCelular.matches;
+const chaveZoom = () => (celular() ? "zoom-celular" : "zoom");
+S.escala = Number(ler(chaveZoom(), 0)) || 2;
+S.zoom = 1;   // celular: zoom da pinça, só visual (CSS), por cima do ajuste à largura do texto
+S.margem = null;
 const catDe = (id) => S.cats.find((c) => c.id === id) || { id, nome: id, cor: "#9ca3af", descricao: "" };
 
 function atualizarStatus(ok = true) {
   const n = S.marcas.length;
   $("status").textContent = !S.pdf ? "" :
     `${n} trecho${n === 1 ? "" : "s"} · ` + (ok ? "salvo neste navegador" : "não deu para salvar aqui: exporte o .json");
+  $("statusCelular").textContent = !S.pdf ? "" : (ok ? "Salvo neste navegador." : "Não deu para salvar aqui: exporte o .json.");
 }
 
 // ── abrir o PDF ──────────────────────────────────────────────────────────────
@@ -328,12 +402,49 @@ async function montarPaginas() {
     S.paginas.push(p);
     observador.observe(div);
   }
+  // No celular, a página abre com o texto na largura da tela.
+  if (celular() && S.paginas.length) {
+    S.margem = await medirMargens();
+    aplicarZoomPinca(1); aplicarAjuste(true); return;
+  }
   aplicarEscala();
+}
+
+// Onde o texto começa e termina na horizontal (em pontos do PDF), medido em
+// páginas do miolo. Percentis, para uma linha fora da margem não puxar a conta.
+async function medirMargens() {
+  const n = S.paginas.length, xs0 = [], xs1 = [];
+  const ini = n >= 24 ? 15 : 1, fim = Math.min(n, ini + 9);
+  for (let i = ini; i <= fim; i++) {
+    const tc = await S.paginas[i - 1].page.getTextContent();
+    for (const it of tc.items) {
+      if (!it.str || !it.str.trim() || !(it.width > 0)) continue;
+      xs0.push(it.transform[4]); xs1.push(it.transform[4] + it.width);
+    }
+  }
+  if (xs0.length < 20) return null;
+  xs0.sort((a, b) => a - b); xs1.sort((a, b) => a - b);
+  const q = (a, p) => a[Math.floor(p * (a.length - 1))];
+  const m = { x0: q(xs0, 0.02), x1: q(xs1, 0.98) };
+  return m.x1 - m.x0 > S.paginas[0].w * 0.3 ? m : null;
+}
+
+const FOLGA = 8;   // pontos de PDF de respiro em cada lado do texto
+// Texto na largura da tela. Só redesenha o PDF se a escala mudou (abrir, girar o celular).
+function aplicarAjuste(forcar) {
+  if (!S.pdf || !S.paginas.length) return;
+  const visor = $("visor"), rel = visor.scrollTop / Math.max(1, visor.scrollHeight);
+  const texto = !!S.margem;
+  const larg = texto ? S.margem.x1 - S.margem.x0 + 2 * FOLGA : S.paginas[0].w;
+  const nova = Math.max(0.5, Math.floor((visor.clientWidth - (texto ? 0 : 8)) / larg * 100) / 100);
+  if (forcar || nova !== S.escala) { S.escala = nova; aplicarEscala(); visor.scrollTop = rel * visor.scrollHeight; }
+  visor.classList.toggle("travadoX", texto);   // sem arrastar para o lado por engano
+  visor.scrollLeft = texto ? S.paginas[0].div.offsetLeft + (S.margem.x0 - FOLGA) * S.escala : 0;
 }
 
 function aplicarEscala() {
   $("zVal").textContent = `${Math.round(S.escala * 100)}%`;
-  gravar("zoom", S.escala);
+  if (S.pdf) gravar(chaveZoom(), S.escala);
   for (const p of S.paginas) {
     liberar(p);
     // Tamanho inteiro em pixels CSS: com tamanho fracionário o navegador reescala
@@ -403,6 +514,48 @@ function mudarZoom(fator) {
   S.escala = Math.min(4, Math.max(0.5, Math.round(S.escala * fator * 100) / 100));
   aplicarEscala();
   visor.scrollTop = rel * visor.scrollHeight;
+}
+
+// ── pinça no celular ─────────────────────────────────────────────────────────
+// Dentro do link do Claude a página roda numa moldura e não enxerga a pinça do
+// navegador, que ainda empurraria o rodapé para fora da tela. Então a pinça sobre
+// o PDF é tratada aqui, só esticando o conteúdo por CSS: nada é redesenhado ao
+// soltar os dedos. O botão "Ajustar" tira o zoom. Os grifos continuam certos porque
+// as posições são medidas na tela (getBoundingClientRect já inclui o zoom).
+const P = { ativa: false };
+function distToques(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+function aplicarZoomPinca(z) {
+  S.zoom = z;
+  $("paginas").style.transform = z === 1 ? "" : `scale(${z})`;
+  $("visor").classList.toggle("travadoX", z === 1 && !!S.margem);   // com zoom, dá para ir para o lado
+  $("btnAjuste").classList.toggle("ativo", z !== 1);
+}
+$("visor").addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 2 || !S.pdf || !celular()) return;
+  const visor = $("visor"), b = visor.getBoundingClientRect();
+  P.ativa = true; P.d0 = distToques(e.touches); P.z0 = S.zoom;
+  P.zMin = Math.min(1, (visor.clientWidth - 8) / S.paginas[0].div.offsetWidth);   // afastar até a página inteira caber
+  P.mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - b.left;
+  P.my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - b.top;
+  P.ux = (visor.scrollLeft + P.mx) / S.zoom; P.uy = (visor.scrollTop + P.my) / S.zoom;   // ponto sob os dedos, sem zoom
+  esconder($("barra"));
+}, { passive: true });
+$("visor").addEventListener("touchmove", (e) => {
+  if (!P.ativa || e.touches.length !== 2) return;
+  e.preventDefault();
+  const visor = $("visor");
+  aplicarZoomPinca(Math.min(4, Math.max(P.zMin, P.z0 * distToques(e.touches) / P.d0)));
+  visor.scrollLeft = S.zoom <= P.zMin + 0.001 ? 0 : P.ux * S.zoom - P.mx;   // página inteira: encosta na esquerda
+  visor.scrollTop = P.uy * S.zoom - P.my;
+}, { passive: false });
+$("visor").addEventListener("touchend", (e) => { if (e.touches.length < 2) P.ativa = false; });
+$("visor").addEventListener("touchcancel", () => { P.ativa = false; });
+
+function tirarZoom() {
+  const visor = $("visor"), topo = visor.scrollTop / S.zoom;
+  aplicarZoomPinca(1);
+  visor.scrollTop = topo;
+  aplicarAjuste();
 }
 
 // ── seleção → marca ──────────────────────────────────────────────────────────
@@ -486,6 +639,12 @@ function mostrarBarra(x, y) {
     b.addEventListener("click", () => criarMarca(c.id));
     return b;
   }));
+  if (celular()) {
+    const x = document.createElement("button");
+    x.className = "fechar"; x.textContent = "✕"; x.title = "Cancelar";
+    x.addEventListener("click", () => { S.pendente = null; esconder(barra); window.getSelection().removeAllRanges(); });
+    barra.append(x);
+  }
   barra.hidden = false;
   posicionar(barra, x, y + 14);
 }
@@ -538,7 +697,7 @@ function abrirEditor(m) {
   const r = m.rects[m.rects.length - 1], p = S.paginas[r.p - 1];
   const b = p.div.getBoundingClientRect();
   posicionar(ed, b.left + (r.x + r.w) * b.width - 200, b.top + (r.y + r.h) * b.height + 10);
-  setTimeout(() => $("editorNota").focus(), 0);
+  if (!celular()) setTimeout(() => $("editorNota").focus(), 0);   // no celular, o teclado só sobe se ele tocar na nota
 }
 function fecharEditor() {
   const m = S.editando;
@@ -624,8 +783,9 @@ function desenharLista() {
 
 function irPara(m) {
   const r = m.rects[0], p = S.paginas[r.p - 1]; if (!p) return;
+  fecharGavetas();
   const visor = $("visor");
-  visor.scrollTop = p.div.offsetTop + r.y * p.div.offsetHeight - visor.clientHeight / 3;
+  visor.scrollTop = (p.div.offsetTop + r.y * p.div.offsetHeight) * S.zoom - visor.clientHeight / 3;   // offsetTop ignora o zoom da pinça
   requestAnimationFrame(() => {
     for (const d of document.querySelectorAll(`.hlr[data-id="${m.id}"]`)) {
       d.classList.remove("piscar"); void d.offsetWidth; d.classList.add("piscar");
@@ -656,8 +816,8 @@ async function copiar() {
   const t = textoParaClaude();
   try {
     await navigator.clipboard.writeText(t);
-    const b = $("btnCopiar"), antes = b.textContent;
-    b.textContent = "Copiado ✓"; setTimeout(() => (b.textContent = antes), 1600);
+    const b = $("btnCopiar"), antes = b.innerHTML;
+    b.textContent = "Copiado ✓"; setTimeout(() => (b.innerHTML = antes), 1600);
   } catch (e) {
     mostrarTexto("Copie este texto (Ctrl+C)", t);
   }
@@ -667,6 +827,14 @@ function exportar() {
   if (!S.pdf) return;
   const dados = { formato: "aria-revisao/1", pdf: S.nome, impressao: S.impressao,
                   exportado_em: new Date().toISOString(), categorias: S.cats, marcas: ordenadas() };
+  // Dentro do link do Claude (moldura), download é bloqueado: copia o .json e mostra o texto.
+  if (window.self !== window.top) {
+    const t = JSON.stringify(dados);
+    navigator.clipboard.writeText(t).catch(() => {});
+    mostrarTexto("JSON copiado (o download não funciona aqui)",
+      t + "\n\n— Cole num arquivo .json para importar no PC, ou cole direto na conversa.");
+    return;
+  }
   const blob = new Blob([JSON.stringify(dados, null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   const dia = new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-");
@@ -737,8 +905,59 @@ $("catSalvar").onclick = () => {
 };
 
 $("editorNota").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); fecharEditor(); }
+  if (e.key === "Enter" && !e.shiftKey && !celular()) { e.preventDefault(); fecharEditor(); }
   if (e.key === "Escape") { e.preventDefault(); fecharEditor(); }
+});
+
+// ── celular: gavetas e grifo por toque ───────────────────────────────────────
+function abrirGaveta(id) {
+  esconderFlutuantes();
+  for (const a of document.querySelectorAll("aside")) a.classList.toggle("aberto", a.id === id);
+  $("veu").classList.add("aberto");
+}
+function fecharGavetas() {
+  for (const a of document.querySelectorAll("aside")) a.classList.remove("aberto");
+  $("veu").classList.remove("aberto");
+}
+$("btnCores").onclick = () => abrirGaveta("esq");
+$("btnTrechos").onclick = () => abrirGaveta("dir");
+$("veu").onclick = fecharGavetas;
+for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = fecharGavetas;
+$("btnExportar2").onclick = exportar;
+$("btnImportar2").onclick = () => $("inJson").click();
+$("btnAjuste").onclick = tirarZoom;
+// Girar o celular muda a largura: tira o zoom e refaz o ajuste.
+// Só a largura conta: o teclado subindo para escrever a nota muda a altura e não deve redesenhar.
+let esperaGiro = null, larguraAntes = innerWidth;
+window.addEventListener("resize", () => {
+  clearTimeout(esperaGiro);
+  esperaGiro = setTimeout(() => {
+    if (innerWidth === larguraAntes) return;
+    larguraAntes = innerWidth;
+    if (celular() && S.pdf) tirarZoom();
+  }, 250);
+});
+
+// No toque não há mouseup ao fim da seleção: o grifo nasce do selectionchange,
+// quando a seleção para de mudar. Seleção que some não fecha a barra (o toque no
+// botão de cor pode apagá-la antes do clique); ela fecha no ✕, num toque fora ou ao grifar.
+let esperaSel = null;
+document.addEventListener("selectionchange", () => {
+  if (!mqToque.matches || !S.pdf) return;
+  clearTimeout(esperaSel);
+  esperaSel = setTimeout(() => {
+    const sel = window.getSelection();
+    const texto = sel && !sel.isCollapsed ? sel.toString() : "";
+    if (!texto.trim() || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if (!$("paginas").contains(range.commonAncestorContainer)) return;
+    const rects = rectsDaSelecao(range);
+    if (!rects.length) return;
+    S.pendente = { texto: limparTexto(texto), rects };
+    if (S.editando) fecharEditor();
+    const r = range.getBoundingClientRect();
+    mostrarBarra(r.left, r.bottom);
+  }, 350);
 });
 
 document.addEventListener("mouseup", aoSoltar);
@@ -771,7 +990,7 @@ window.addEventListener("drop", (e) => {
   const f = e.dataTransfer.files[0]; if (!f) return;
   if (/\.json$/i.test(f.name)) importar(f); else abrirPdf(f);
 });
-$("visor").addEventListener("scroll", () => { esconder($("barra")); }, { passive: true });
+$("visor").addEventListener("scroll", () => { if (!celular()) esconder($("barra")); }, { passive: true });
 
 desenharLegenda(); desenharLista(); atualizarStatus();
 </script>

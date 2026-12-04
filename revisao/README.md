@@ -73,7 +73,7 @@ data, depois de perguntada com alternativas prontas.
 
 | Arquivo | Para quê |
 |---|---|
-| `revisao_pdf.html` | O Henrique abre no navegador, carrega o PDF, grifa por cor e escreve notas |
+| `revisao_pdf.html` | O Henrique abre no navegador, carrega o PDF, grifa por cor e escreve notas. Em tela estreita vira versão de celular (gavetas, grifo por toque). Para o celular: link privado do Claude (artifact "Revisão do PDF", slug `efd50db3-f4aa-4e66-ae17-c5f4e34e7cfb`); mudou o arquivo, republicar. Lá o download não funciona: o export copia o .json |
 | `marcar.py` | Você: achados (`.json` com trecho + nota) → marcas com posição no PDF |
 | `mapear.py` | Marca → `arquivo.tex:linha`, mesmo que o texto tenha mudado depois |
 | `marcas/` | As marcas de cada sessão, nomeadas `claude_<sessão>_<data>.json`. Apagada em 01/12/2026 (as antigas estão no commit `452d538`): criar a pasta antes de rodar o `marcar.py` |
