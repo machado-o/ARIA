@@ -19,7 +19,7 @@ Os dois números descrevem cenários de uso distintos. O de 99,92\% corresponde 
 \section{Verificações do Professor}
 \label{sec:res_verificacoes}
 
-Antes de calibrar, três propriedades do Professor foram verificadas: que capturar uma vez e filtrar depois equivale a reexecutá-lo em cada limiar, como a confiança se distribui, o que orienta a escala da regra, e o que a conversão das máscaras em polígonos faz com as detecções.
+Antes de calibrar, três propriedades do Professor foram verificadas: se capturar uma vez e filtrar depois equivale a reexecutá-lo em cada limiar; como a confiança se distribui, o que orienta a escala da regra; e o que a conversão das máscaras em polígonos faz com as detecções.
 
 \subsection{Equivalência da varredura sobre a captura}
 \label{sec:res_d18}
@@ -28,7 +28,7 @@ Todo o protocolo de calibração depende da equivalência afirmada na Seção \r
 
 O procedimento fixou uma imagem e, para cada uma de quatro sondas (\textit{crack}, \textit{vein}, \textit{stain} e \textit{dark patches}), comparou dois resultados em oito limiares distribuídos entre 0,005 e 0,50: o de executar o Professor com aquele limiar e o de filtrar, naquele mesmo valor, o material capturado com o limiar no piso de 0,001. A comparação abrangeu o número de detecções, as confianças e os vértices dos polígonos, sem tolerância numérica.
 
-A verificação foi executada três vezes: a primeira sobre a imagem de descoberta da \textit{siena\_white}, primeiro litotipo selecionado, antes do início da calibração, e as outras duas sobre a imagem de descoberta da \textit{golden\_storm}, uma em cada versão da biblioteca de modelos do Quadro \ref{quad:ambiente}. Essas duas são as registradas no repositório, e a segunda delas já incorpora a mudança no tratamento dos contornos descrita na Seção \ref{sec:res_contornos}. Nas três, as 32 comparações deram resultado idêntico nas três grandezas, sem divergência em nenhum limiar, no número de detecções ou em qualquer coordenada de polígono. A Tabela \ref{tab:d18} resume o número de detecções sobreviventes em cada configuração na primeira execução e, como o valor é idêntico nos dois métodos, cada célula traz um número só.
+A verificação foi executada três vezes. A primeira, antes de a calibração começar, usou a imagem de descoberta da \textit{siena\_white}, o primeiro litotipo selecionado. As outras duas usaram a imagem de descoberta da \textit{golden\_storm}, uma em cada versão da biblioteca de modelos do Quadro \ref{quad:ambiente}. Essas duas são as registradas no repositório, e a segunda delas já incorpora a mudança no tratamento dos contornos descrita na Seção \ref{sec:res_contornos}. Nas três, as 32 comparações deram resultado idêntico nas três grandezas, sem divergência em nenhum limiar, no número de detecções ou em qualquer coordenada de polígono. A Tabela \ref{tab:d18} resume o número de detecções sobreviventes em cada configuração na primeira execução e, como o valor é idêntico nos dois métodos, cada célula traz um número só.
 
 \begin{table}[ht]
   \caption{Detecções sobreviventes por limiar na imagem de descoberta da \textit{siena\_white}, idênticas entre execução real e varredura sobre a captura.}

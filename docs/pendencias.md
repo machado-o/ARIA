@@ -269,6 +269,11 @@ commit `452d538`.
     - 2.3: "treinado de modo contrastivo" virou o que isso quer dizer (aproximar cada imagem da sua
       legenda e afastá-la das outras).
       Compilado: 89 páginas, sem erro nem referência indefinida.
+    - **Leitura final do Claude** (03/12, noite), com o olhar das marcas acima, nos Caps. 3 a 5:
+      9 marcas em `revisao/marcas/claude_leitura-final_2026-12-03.json`, todas aceitas e aplicadas.
+      "Submetido a três casos" saiu da 3.6 e da 3.8.2 (um limiar só por sonda, conferido nas
+      imagens); NMS explicada na 3.5.1; frases reordenadas na 3.5.2, na 3.9.3, na 4.2, na 4.2.1 e na
+      5.1; o parágrafo longo da H1 na 5.1 virou dois. Compilado: 89 páginas, sem erro.
 
 ### Melhorias aceitas ou a decidir
 
