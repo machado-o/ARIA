@@ -158,17 +158,19 @@ def piso_x_limiar(rocha: str = "siena_white", vaga: str = "descoberta") -> None:
 
 
 def white_superiore() -> None:
-    """Três chapas do treino, três da validação e três do teste, lado a lado."""
-    linhas = []
+    """Três chapas do treino, três da validação e três do teste, uma imagem por chapa.
+
+    Separadas, e não num mosaico: o slide monta a grade e o vão entre elas é o fundo do slide, que
+    acompanha o tema. A proporção de cada foto é mantida; o recorte uniforme fica com o CSS."""
     for part in ("train", "val", "test"):
         arqs = sorted((DATASET / part / "white_superiore").glob("*.JPG"), key=lambda f: int(f.stem))
         escolha = [arqs[round(k * (len(arqs) - 1) / 2)] for k in range(3)]
-        ims = [cv2.resize(abrir(f), (420, 260), interpolation=cv2.INTER_AREA) for f in escolha]
-        sep = np.full((260, 12, 3), 0x1C, np.uint8)
-        linhas.append(np.hstack([ims[0], sep, ims[1], sep, ims[2]]))
+        for k, f in enumerate(escolha):
+            img = abrir(f)
+            larg = 640
+            alt = round(img.shape[0] * larg / img.shape[1])
+            gravar(MIDIA / "white_superiore" / f"{part}_{k}.jpg", cv2.resize(img, (larg, alt), interpolation=cv2.INTER_AREA))
         print(f"white_superiore {part}: {[f.name for f in escolha]}")
-    sep = np.full((12, linhas[0].shape[1], 3), 0x1C, np.uint8)
-    gravar(MIDIA / "white_superiore.jpg", np.vstack([linhas[0], sep, linhas[1], sep, linhas[2]]))
 
 
 def contornos(rocha: str = "siena_white", vaga: str = "descoberta", sonda: str = "crack", conf: float = 0.08) -> None:
