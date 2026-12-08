@@ -4,15 +4,25 @@
 <meta charset="utf-8">
 <title>ARIA · defesa do TCC</title>
 <link rel="stylesheet" href="fontes/fontes.css">
+<script>try { document.documentElement.dataset.tema = localStorage.getItem("aria-tema") || "escuro"; } catch (e) {}</script>
 <style>
   :root{
     --bg:#15181C; --bg2:#1C2026; --bg3:#232830; --tx:#ECECE7; --tx2:#A7ADB3; --tx3:#6f767d;
     --linha:rgba(255,255,255,.13); --trilho:rgba(255,255,255,.07);
     --teal:#34D6C8; --amber:#E0913A; --verde:#6FCF7F; --cinza:#8A949E;
+    --borda:#3a4048; --eixo:rgba(255,255,255,.25); --moldura:#000; --sombra:0 10px 40px rgba(0,0,0,.45);
     --f-tit:"Newsreader",Georgia,serif; --f-txt:"Public Sans",system-ui,sans-serif;
   }
+  /* tema claro: mesmo grafite frio, invertido; os acentos escurecem para manter o contraste do texto */
+  :root[data-tema="claro"]{
+    --bg:#F2F3F4; --bg2:#E6E8EB; --bg3:#D9DDE1; --tx:#15181C; --tx2:#454C54; --tx3:#6B727A;
+    --linha:rgba(21,24,28,.16); --trilho:rgba(21,24,28,.06);
+    --teal:#0B7A70; --amber:#A85A12; --verde:#2B7A3D; --cinza:#6E7882;
+    --borda:#B9BFC5; --eixo:rgba(21,24,28,.35); --moldura:#CDD2D7; --sombra:0 6px 24px rgba(21,24,28,.18);
+  }
+  [data-tema="claro"] .legenda span::before{box-shadow:0 0 0 1px rgba(21,24,28,.3)}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:#000;overflow:hidden}
+  html,body{height:100%;background:var(--moldura);overflow:hidden}
   #palco{position:fixed;inset:0}
   .slide{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;
     background:var(--bg);color:var(--tx);font-family:var(--f-txt);padding:76px 104px 90px;display:none;overflow:hidden}
@@ -66,11 +76,10 @@
   .capa .quem b{display:block;font-size:24px}
   .capa .banca{margin-top:64px;font-size:16px;color:var(--tx3)}
   .capa .banca span{display:block;font-size:20px;color:var(--tx2)}
-  .botoes button{background:none;border:1px solid #3a4048;color:var(--tx2);font:inherit;font-size:16px;padding:5px 13px;margin:12px 8px 0 0;border-radius:4px;cursor:pointer}
+  .botoes button{background:none;border:1px solid var(--borda);color:var(--tx2);font:inherit;font-size:16px;padding:5px 13px;margin:12px 8px 0 0;border-radius:4px;cursor:pointer}
   .botoes button.on{border-color:var(--teal);color:var(--teal)}
   #tab-contraste tr[data-k]{cursor:pointer} #tab-contraste tr.on td{color:var(--teal)}
-  .capa .data{position:absolute;left:150px;bottom:56px;font-size:17px;color:var(--tx3)}
-  /* diagrama de fluxo */
+  .capa .data{position:absolute;left:150px;bottom:56px;font-size:17px;color:var(--tx3)}  /* diagrama de fluxo */
   .fluxo{display:flex;align-items:stretch;gap:0}
   .no{flex:1;border:1.5px solid var(--linha);border-radius:8px;padding:18px 16px;background:var(--bg2);text-align:center}
   .no h4{font-family:var(--f-tit);font-weight:600;font-size:25px;margin-bottom:8px;color:var(--tx)}
@@ -111,8 +120,7 @@
     <div><b>Prof. Dr. Rafael Silva Guimarães</b>Orientador</div>
     <div class="banca">Banca<span>Prof. Dr. Everson Scherrer Borges</span><span>Prof. Dr. Igor Henrique Beloti Pizetta</span></div>
   </div>
-  <p class="data">9 de dezembro de 2026</p>
-</section>
+  <p class="data">9 de dezembro de 2026</p></section>
 
 <section class="slide" id="s2">
   <h2>Cada inspetor carrega um critério que ninguém consegue consultar</h2>
@@ -300,14 +308,14 @@
 
 <section class="slide" id="s11">
   <h2>Escolher as imagens: a ferramenta de seleção</h2>
-  <video src="midia/rock_viewer.mp4" muted playsinline preload="auto" style="display:block;height:620px;margin:0 auto;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+  <video src="midia/rock_viewer.mp4" muted playsinline preload="auto" style="display:block;height:620px;margin:0 auto;border-radius:6px;box-shadow:var(--sombra)"></video>
   <div class="rodape"><span>Demonstração com a interface e as escolhas reais. Seção 3.8.1</span><span class="n">11</span></div>
 </section>
 
 <section class="slide" id="s12">
   <h2>Calibrar: o mesmo limiar, nas quatro imagens ao mesmo tempo</h2>
   <div style="display:grid;grid-template-columns:1000px 1fr;gap:40px;align-items:start">
-    <video src="midia/calibrador.mp4" muted playsinline preload="auto" poster="midia/calib_limiar.png" style="width:100%;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+    <video src="midia/calibrador.mp4" muted playsinline preload="auto" poster="midia/calib_limiar.png" style="width:100%;display:block;border-radius:6px;box-shadow:var(--sombra)"></video>
     <div>
       <p style="margin-bottom:16px;font-size:22px">O calibrador abre o limiar no valor da regra. O autor move, olha as quatro imagens e decide.</p>
       <p style="margin-bottom:16px;font-size:22px">Para salvar, é obrigatório <b>escrever o critério</b>. Na siena_white:</p>
@@ -426,7 +434,7 @@
 <section class="slide" id="s19">
   <h2>A auditoria cega: uma marcação por vez, sem saber o braço</h2>
   <div style="display:grid;grid-template-columns:900px 1fr;gap:40px;align-items:start">
-    <video src="midia/auditoria.mp4" muted playsinline preload="auto" poster="midia/auditoria_app.png" style="width:100%;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+    <video src="midia/auditoria.mp4" muted playsinline preload="auto" poster="midia/auditoria_app.png" style="width:100%;display:block;border-radius:6px;box-shadow:var(--sombra)"></video>
     <div>
       <p class="pergunta" style="font-size:24px;margin-bottom:14px">"Você marcaria esta região como defeito?"</p>
       <p style="margin-bottom:14px;font-size:20px">sim · não · não sei. 33 chapas do teste (3 por litotipo), 420 marcações sorteadas. Um julgamento vale para todos os braços que contêm a marcação.</p>
@@ -784,7 +792,7 @@
 </section>
 
 </div>
-<div id="ajuda">← → · F tela cheia</div>
+<div id="ajuda">← → · F tela cheia · T tema</div>
 <script src="midia/joelho.js"></script>
 <script src="midia/bracos.js"></script>
 <script src="midia/piso.js"></script>
@@ -840,7 +848,14 @@
     else if (e.key === "Home") mostrar(principais[0], false);
     else if (e.key === "End") mostrar(principais[principais.length - 1], false);
     else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key === "t" || e.key === "T") trocarTema();
   });
+  // tema: tecla T; a escolha fica guardada no navegador
+  function trocarTema(){
+    const novo = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
+    document.documentElement.dataset.tema = novo;
+    try { localStorage.setItem("aria-tema", novo); } catch (e) {}
+  }
   addEventListener("click", e => {
     const a = e.target.closest("a[href^='#']");
     if (a) { e.preventDefault(); irPara(a.getAttribute("href").slice(1)); return; }
@@ -861,28 +876,29 @@
   document.getElementById("n-autor").textContent = br(PISO.n_autor);
   document.getElementById("n-pedacos").textContent = CONTORNOS.pedacos;
   const NS = "http://www.w3.org/2000/svg";
-  const el = (pai, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; pai.appendChild(e); return e; };
+  // cor em var(--...) vai como estilo: atributo de SVG não resolve variável CSS, e assim o tema troca a cor
+  const el = (pai, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) String(at[k]).startsWith("var(") ? e.style.setProperty(k, at[k]) : e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; pai.appendChild(e); return e; };
 
   // slide 13: a curva normalizada, a corda e o joelho, em passos
   const J = JOELHO, sv = document.getElementById("svg-joelho");
   const X = v => 80 + v * 640, Y = v => 540 - v * 500;
-  const eixos = el(sv, "g", {stroke: "rgba(255,255,255,.25)", "stroke-width": 1.5});
+  const eixos = el(sv, "g", {stroke: "var(--eixo)", "stroke-width": 1.5});
   el(eixos, "line", {x1: 80, y1: 540, x2: 730, y2: 540}); el(eixos, "line", {x1: 80, y1: 540, x2: 80, y2: 30});
-  const tx = {fill: "#A7ADB3", "font-size": 19, "font-family": "Public Sans"};
+  const tx = {fill: "var(--tx2)", "font-size": 19, "font-family": "Public Sans"};
   el(sv, "text", {...tx, x: 405, y: 585, "text-anchor": "middle"}, "limiar de confiança (escala log, normalizado)");
   el(sv, "text", {...tx, x: 22, y: 285, transform: "rotate(-90 22 285)", "text-anchor": "middle"}, "marcações (normalizado)");
-  el(sv, "polyline", {points: J.xn.map((x, k) => X(x) + "," + Y(J.yn[k])).join(" "), fill: "none", stroke: "#ECECE7", "stroke-width": 3.5});
-  const g2 = el(sv, "g", {"data-passo": 2}); el(g2, "line", {x1: X(0), y1: Y(1), x2: X(1), y2: Y(0), stroke: "#A7ADB3", "stroke-width": 2, "stroke-dasharray": "7 6"});
+  el(sv, "polyline", {points: J.xn.map((x, k) => X(x) + "," + Y(J.yn[k])).join(" "), fill: "none", stroke: "var(--tx)", "stroke-width": 3.5});
+  const g2 = el(sv, "g", {"data-passo": 2}); el(g2, "line", {x1: X(0), y1: Y(1), x2: X(1), y2: Y(0), stroke: "var(--tx2)", "stroke-width": 2, "stroke-dasharray": "7 6"});
   el(g2, "text", {...tx, x: X(.62), y: Y(.42)}, "corda");
   const xi = J.xn[J.i], yi = J.yn[J.i], d = (xi + yi - 1) / 2;
   const g3 = el(sv, "g", {"data-passo": 3});
-  el(g3, "line", {x1: X(xi), y1: Y(yi), x2: X(xi - d), y2: Y(yi - d), stroke: "#34D6C8", "stroke-width": 2.5});
-  el(g3, "circle", {cx: X(xi), cy: Y(yi), r: 9, fill: "#34D6C8"});
-  el(g3, "text", {x: X(xi) + 16, y: Y(yi) - 12, fill: "#34D6C8", "font-size": 22, "font-family": "Public Sans", "font-weight": 600}, "joelho: " + J.t_regra.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
+  el(g3, "line", {x1: X(xi), y1: Y(yi), x2: X(xi - d), y2: Y(yi - d), stroke: "var(--teal)", "stroke-width": 2.5});
+  el(g3, "circle", {cx: X(xi), cy: Y(yi), r: 9, fill: "var(--teal)"});
+  el(g3, "text", {x: X(xi) + 16, y: Y(yi) - 12, fill: "var(--teal)", "font-size": 22, "font-family": "Public Sans", "font-weight": 600}, "joelho: " + J.t_regra.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
   const lt = Math.log(J.t[0]), ln_ = Math.log(J.t[J.t.length - 1]), xa = (Math.log(J.t_autor) - lt) / (ln_ - lt);
   const g4 = el(sv, "g", {"data-passo": 4});
-  el(g4, "line", {x1: X(xa), y1: Y(0), x2: X(xa), y2: Y(1), stroke: "#E0913A", "stroke-width": 2});
-  el(g4, "text", {x: X(xa) + 10, y: Y(.95), fill: "#E0913A", "font-size": 20, "font-family": "Public Sans"}, "autor: " + J.t_autor.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
+  el(g4, "line", {x1: X(xa), y1: Y(0), x2: X(xa), y2: Y(1), stroke: "var(--amber)", "stroke-width": 2});
+  el(g4, "text", {x: X(xa) + 10, y: Y(.95), fill: "var(--amber)", "font-size": 20, "font-family": "Public Sans"}, "autor: " + J.t_autor.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
 
   // slide 18: círculos com área proporcional às marcações; a sobreposição Único ∩ Regra-todas é a real
   const B = BRACOS, sb = document.getElementById("svg-bracos");
@@ -897,15 +913,15 @@
   for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; lente(RU, RT, m) > alvo ? lo = m : hi = m; }
   const yc = 210, xu = 175, xt = xu + (lo + hi) / 2;
   const circ = (x, raio, cor, tracejado) => el(sb, "circle", {cx: x, cy: yc + RT - raio, r: raio, fill: cor, "fill-opacity": .12, stroke: cor, "stroke-width": 2.5, ...(tracejado ? {"stroke-dasharray": "8 6"} : {})});
-  el(sb, "circle", {cx: xu, cy: yc, r: RU, fill: "#8A949E", "fill-opacity": .10, stroke: "#8A949E", "stroke-width": 2.5, "stroke-dasharray": "8 6"});
-  circ(xt, RT, "#ECECE7"); circ(xt, r(B.regra_autor), "#A7ADB3"); circ(xt, r(B.autor), "#34D6C8");
-  const leg = [["Único", B.unico, "#8A949E"], ["Regra-todas", B.regra_todas, "#ECECE7"], ["Regra-autor", B.regra_autor, "#A7ADB3"], ["Ajustado", B.autor, "#34D6C8"]];
+  el(sb, "circle", {cx: xu, cy: yc, r: RU, fill: "var(--cinza)", "fill-opacity": .10, stroke: "var(--cinza)", "stroke-width": 2.5, "stroke-dasharray": "8 6"});
+  circ(xt, RT, "var(--tx)"); circ(xt, r(B.regra_autor), "var(--tx2)"); circ(xt, r(B.autor), "var(--teal)");
+  const leg = [["Único", B.unico, "var(--cinza)"], ["Regra-todas", B.regra_todas, "var(--tx)"], ["Regra-autor", B.regra_autor, "var(--tx2)"], ["Ajustado", B.autor, "var(--teal)"]];
   leg.forEach(([nome, n, cor], j) => {
     el(sb, "rect", {x: 540, y: 92 + j * 46, width: 16, height: 16, fill: cor});
-    el(sb, "text", {x: 566, y: 106 + j * 46, fill: "#ECECE7", "font-size": 19, "font-family": "Public Sans"}, nome);
-    el(sb, "text", {x: 790, y: 106 + j * 46, fill: "#A7ADB3", "font-size": 19, "font-family": "Public Sans", "text-anchor": "end"}, br(n));
+    el(sb, "text", {x: 566, y: 106 + j * 46, fill: "var(--tx)", "font-size": 19, "font-family": "Public Sans"}, nome);
+    el(sb, "text", {x: 790, y: 106 + j * 46, fill: "var(--tx2)", "font-size": 19, "font-family": "Public Sans", "text-anchor": "end"}, br(n));
   });
-  el(sb, "text", {x: 540, y: 300, fill: "#6f767d", "font-size": 15, "font-family": "Public Sans"}, "Único ∩ Regra-todas: " + br(B.unico_e_regra_todas));
+  el(sb, "text", {x: 540, y: 300, fill: "var(--tx3)", "font-size": 15, "font-family": "Public Sans"}, "Único ∩ Regra-todas: " + br(B.unico_e_regra_todas));
 })();
 
 // slide 22 e anexos das chapas (dados de figuras_defesa_qualitativas.py --deck)
