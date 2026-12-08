@@ -286,6 +286,8 @@ CONTRASTE = [   # (rocha, stem, o que a chapa mostra) — anexo "uma chapa não 
     ("golden_storm", "149", "O Único marca 37 vezes o Regra-todas (330 contra 9)."),
     ("san_francisco_green", "205", "Único e Regra-todas quase empatam (325 contra 299)."),
     ("ipanema_beige", "213", "Ao contrário: o Regra-todas marca mais que o Único (172 contra 97)."),
+    ("ubatuba_green", "372", "Aceitas 4 de 4, mas só pontinhos caíram no sorteio; as manchas que cobrem a chapa "
+                             "no Único e nos dois braços de regra ficaram de fora. O Ajustado é o único limpo."),
 ]
 
 
