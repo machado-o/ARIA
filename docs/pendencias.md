@@ -7,17 +7,17 @@ Regra da casa: item fechado sai daqui. Se ele deixou um fato que precisa ser lem
 para o documento certo (decisão, dataset, arquitetura). O histórico completo está no git; a
 versão anterior a esta reorganização é a do commit `fb24729`.
 
-Última atualização: 03/12/2026
+Última atualização: 07/12/2026
 
 ---
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 03/12/2026):** últimas mudanças para o envio à banca, que o Rafael adiou para
-**03/12**. O texto já passou pelo humanizer nos cinco capítulos, por uma revisão de ritmo e pelo
-enxugamento do resumo (cabe numa página com o espaçamento do template), e foi conferido contra o
-template original (`9458ea9`). Falta o Henrique fazer as últimas mudanças, puxar no Overleaf e
-entregar. Depois, preparar a defesa (09/12).
+➡️ **Próximo (desde 07/12/2026): preparar a defesa, em 09/12/2026 às 15h.** O texto foi
+entregue à banca (confirmado pelo Henrique em 07/12). Edições no texto ficam
+para depois da defesa (decisão do Henrique, 07/12): as melhorias abertas abaixo esperam até lá.
+Para a defesa, rever a *Leitura de banca* (item 6 da revisão em sessões) e preparar a resposta
+sobre a Marcelli e o critério compartilhado (mesmo item).
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 
@@ -29,7 +29,7 @@ entregar. Depois, preparar a defesa (09/12).
 4. o Henrique faz os julgamentos dele na auditoria.
 
 **Prazos:** versão escrita para a banca em **03/12/2026** (o Rafael adiou de 02/12);
-defesa em **09/12/2026** (confirmada em 30/11). Publicação até fevereiro de 2027 (informada em
+defesa em **09/12/2026, às 15h** (confirmada em 30/11). Publicação até fevereiro de 2027 (informada em
 19/11).
 
 **Ideias e análises da sessão de 25/11:** ver [`reflexao.md`](reflexao.md), seção 12 (próximos
