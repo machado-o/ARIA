@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Defesa ARIA · quatro estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Public Sans",system-ui,sans-serif;background:#d9dad7;color:#1c2024;padding:40px 48px 80px}
+  .intro{max-width:880px;margin-bottom:36px}
+  .intro h1{font-size:28px;font-weight:600;margin-bottom:8px}
+  .intro p{font-size:16px;line-height:1.55;color:#3c4248}
+  section.estilo{margin-bottom:64px}
+  .cab{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .cab .letra{font-size:34px;font-weight:700;width:40px}
+  .cab h2{font-size:22px;font-weight:600}
+  .porque{max-width:900px;font-size:15px;line-height:1.55;color:#3c4248;margin:0 0 16px 56px}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-left:56px}
+  /* cada slide é 1600x900 desenhado e escalado */
+  .moldura{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  .slide{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0}
+  .slide img{display:block}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- A: Grafite ---------- */
+  .A .slide{background:#15181C;color:#ECECE7;font-family:"IBM Plex Sans",sans-serif;padding:80px 96px}
+  .A h3{font-family:Archivo,sans-serif;font-weight:800;font-size:58px;line-height:1.05;letter-spacing:-.015em;max-width:1250px;margin-bottom:22px}
+  .A .sub{font-size:24px;color:#A7ADB3;max-width:1100px;line-height:1.45;margin-bottom:40px}
+  .A .foto{border:1px solid rgba(255,255,255,.13);width:1408px}
+  .A .rodape{position:absolute;left:96px;bottom:40px;font-size:17px;color:#6f767d}
+  .A.claro .slide{background:#F2F2EE;color:#1A1D21}
+  .A.claro .sub{color:#5B616A}
+  .A .bars{display:grid;grid-template-columns:230px 1fr 1fr;gap:20px 36px;align-items:center;margin-top:10px}
+  .A .bars .h{font-size:18px;color:#5B616A;font-weight:600}
+  .A .bars .nome{font-family:Archivo;font-weight:700;font-size:28px}
+  .A .barra{height:38px;background:#DCDBD3;position:relative}
+  .A .barra i{position:absolute;left:0;top:0;bottom:0;background:#0C8C84}
+  .A .barra.r i{background:#CF7A22}
+  .A .barra b{position:absolute;left:calc(var(--w) + 12px);top:4px;font-size:22px;font-weight:600}
+
+  /* ---------- B: Lâmina clara ---------- */
+  .B .slide{background:#F4F5F4;color:#1C2430;font-family:"Public Sans",sans-serif;padding:84px 110px}
+  .B h3{font-family:Newsreader,serif;font-weight:600;font-size:60px;line-height:1.08;max-width:1200px;margin-bottom:20px}
+  .B .sub{font-size:24px;line-height:1.5;color:#4A5566;max-width:1050px;margin-bottom:38px}
+  .B .foto{width:1380px;outline:1px solid #C9CED6}
+  .B .rodape{position:absolute;left:110px;right:110px;bottom:42px;border-top:1px solid #C9CED6;padding-top:14px;font-size:17px;color:#6B7585;display:flex;justify-content:space-between}
+  .B table{border-collapse:collapse;font-size:27px;width:1180px}
+  .B th{font-weight:500;font-size:19px;color:#6B7585;text-align:right;padding:0 0 14px}
+  .B th:first-child{text-align:left}
+  .B td{padding:16px 0;border-top:1px solid #D5D9DF;text-align:right}
+  .B td:first-child{text-align:left;font-family:Newsreader,serif;font-size:31px}
+  .B tr.hl td{color:#2B4C7E;font-weight:600}
+  .B tr.hl td:first-child{font-weight:600}
+  .B .nota{font-size:21px;color:#4A5566;margin-top:30px;max-width:1100px;line-height:1.5}
+
+  /* ---------- C: Mesa de inspeção ---------- */
+  .C .slide{background:#1E2329;color:#E6E8EA;font-family:"Instrument Sans",sans-serif;padding:76px 92px;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+  .C h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:74px;line-height:1.02;max-width:1300px;margin-bottom:18px}
+  .C .sub{font-size:24px;color:#9AA3AD;max-width:1100px;line-height:1.45;margin-bottom:34px}
+  .C .foto{width:1416px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  .C .legenda{display:flex;gap:30px;margin-top:22px;font-size:20px;color:#C4CAD0}
+  .C .legenda span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:9px;vertical-align:-2px;background:var(--c)}
+  .C .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
+  .C .cel{border-top:3px solid var(--c);padding-top:18px}
+  .C .cel .n{font-family:"Instrument Serif";font-size:30px;margin-bottom:22px}
+  .C .cel .p{font-size:78px;font-weight:600;line-height:1;letter-spacing:-.02em}
+  .C .cel .l{font-size:19px;color:#9AA3AD;margin:6px 0 22px}
+  .C .cel .r{font-size:40px;font-weight:500;color:#C4CAD0}
+  .C .cel.dest .p{color:var(--c)}
+
+  /* ---------- D: Chapa em primeiro plano ---------- */
+  .D .slide{background:#fff;color:#141414;font-family:"Bricolage Grotesque",sans-serif}
+  .D .full{position:absolute;inset:0;width:1600px;height:900px;object-fit:cover}
+  .D .banda{position:absolute;left:0;bottom:0;width:1600px;background:#fff;padding:44px 96px 50px}
+  .D h3{font-weight:800;font-size:62px;line-height:1.02;letter-spacing:-.02em;max-width:1300px;margin-bottom:14px}
+  .D .sub{font-size:24px;line-height:1.45;color:#4b4b4b;max-width:1150px}
+  .D .canto{position:absolute;top:36px;left:96px;background:#fff;padding:8px 14px;font-size:19px;font-weight:600}
+  .D .dados{padding:80px 96px}
+  .D .linha{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:28px;margin-bottom:26px}
+  .D .linha .nome{font-size:32px;font-weight:600}
+  .D .pontos{display:flex;flex-wrap:wrap;gap:5px}
+  .D .pontos i{width:13px;height:13px;border-radius:50%;background:#cfcfcf}
+  .D .pontos i.s{background:#141414}
+  .D .linha .tx{font-size:20px;color:#4b4b4b;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Quatro estilos para a defesa</h1>
+  <p>Cada estilo mostra os mesmos dois slides com conteúdo real: um com imagem (regra × autor na ipanema_beige) e um com números (o resultado da H1 pela avaliadora). Olhe o conjunto e diga no terminal qual prefere, ou o que pegaria de cada um. Os gráficos aqui são rascunho: o formato definitivo de cada um a gente decide slide a slide.</p>
+</div>
+
+<!-- ================= A ================= -->
+<section class="estilo">
+  <div class="cab"><span class="letra">A</span><h2>Grafite, a continuação da Jacitec</h2></div>
+  <p class="porque">O mesmo sistema da prévia que correu bem: fundo grafite, verde-azulado e âmbar, títulos em forma de frase. Slides de imagem no escuro (a chapa se destaca), slides de dados no claro. A banca do Rafael já viu essa cara; para os outros dois é novo.</p>
+  <div class="par">
+    <div class="moldura A"><div class="slide">
+      <h3>A regra marca o que é óbvio e o que não é. O autor fica só com o risco</h3>
+      <p class="sub">Mesma chapa, mesmas palavras. Só o limiar muda: 23 marcações na regra, 4 no autor.</p>
+      <img class="foto" src="../../Overleaf/TCC/figuras/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige: original, regra e autor">
+      <div class="rodape">ipanema_beige · imagem forte · train/109.JPG</div>
+    </div></div>
+    <div class="moldura A claro"><div class="slide">
+      <h3>O Único vence por volume, não por acerto</h3>
+      <p class="sub">Julgamento da avaliadora, 420 marcações sorteadas.</p>
+      <div class="bars">
+        <span></span><span class="h">Precisão</span><span class="h">Recall relativo</span>
+        <span class="nome">Único</span><div class="barra" style="--w:28.3%"><i style="width:28.3%"></i><b>28,3%</b></div><div class="barra r" style="--w:81.7%"><i style="width:81.7%"></i><b>81,7%</b></div>
+        <span class="nome">Regra-todas</span><div class="barra" style="--w:28.6%"><i style="width:28.6%"></i><b>28,6%</b></div><div class="barra r" style="--w:50.3%"><i style="width:50.3%"></i><b>50,3%</b></div>
+        <span class="nome">Regra-autor</span><div class="barra" style="--w:30.5%"><i style="width:30.5%"></i><b>30,5%</b></div><div class="barra r" style="--w:22.8%"><i style="width:22.8%"></i><b>22,8%</b></div>
+        <span class="nome">Ajustado</span><div class="barra" style="--w:48.7%"><i style="width:48.7%"></i><b>48,7%</b></div><div class="barra r" style="--w:5.6%"><i style="width:5.6%"></i><b>5,6%</b></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="estilo">
+  <div class="cab"><span class="letra">B</span><h2>Lâmina clara, acadêmico</h2></div>
+  <p class="porque">Cara de defesa: fundo claro e frio, título com serifa, um azul-escuro só para o que importa, tabela no lugar do gráfico. Projeta bem em sala clara e em projetor fraco. É o mais sóbrio, e o que menos chama atenção para si.</p>
+  <div class="par">
+    <div class="moldura B"><div class="slide">
+      <h3>A regra marca o que é óbvio e o que não é. O autor fica só com o risco</h3>
+      <p class="sub">Mesma chapa, mesmas palavras. Só o limiar muda: 23 marcações na regra, 4 no autor.</p>
+      <img class="foto" src="../../Overleaf/TCC/figuras/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige: original, regra e autor">
+      <div class="rodape"><span>ipanema_beige, imagem forte (train/109.JPG)</span><span>13</span></div>
+    </div></div>
+    <div class="moldura B"><div class="slide">
+      <h3>O Único vence por volume, não por acerto</h3>
+      <table class="num">
+        <tr><th>Braço</th><th>Marcações</th><th>Precisão</th><th>Recall relativo</th></tr>
+        <tr><td>Único</td><td>11.964</td><td>28,3%</td><td>81,7%</td></tr>
+        <tr><td>Regra-todas</td><td>7.289</td><td>28,6%</td><td>50,3%</td></tr>
+        <tr><td>Regra-autor</td><td>3.086</td><td>30,5%</td><td>22,8%</td></tr>
+        <tr class="hl"><td>Ajustado</td><td>474</td><td>48,7%</td><td>5,6%</td></tr>
+      </table>
+      <p class="nota">Mesma precisão entre Único e Regra-todas; o recall maior vem de marcar 64% mais. O ajuste humano é o que move a precisão.</p>
+      <div class="rodape"><span>Julgamento da avaliadora, 420 marcações sorteadas</span><span>21</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="estilo">
+  <div class="cab"><span class="letra">C</span><h2>Mesa de inspeção</h2></div>
+  <p class="porque">Fundo de ardósia com uma grade discreta, como uma mesa de medir. As cores das sondas (crack, stain, dark patches, scratch) viram as cores da apresentação inteira, então a legenda das figuras e o resto do slide falam a mesma língua. Título com serifa fina e números grandes.</p>
+  <div class="par">
+    <div class="moldura C"><div class="slide">
+      <h3>A regra marca o que é óbvio e o que não é. O autor fica só com o risco</h3>
+      <p class="sub">Mesma chapa, mesmas palavras. Só o limiar muda: 23 marcações na regra, 4 no autor.</p>
+      <img class="foto" src="../../Overleaf/TCC/figuras/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige: original, regra e autor">
+      <div class="legenda"><span style="--c:#F2552C">crack</span><span style="--c:#F5A623">stain</span><span style="--c:#C23AC9">dark patches</span><span style="--c:#58D068">scratch</span></div>
+    </div></div>
+    <div class="moldura C"><div class="slide">
+      <h3>O Único vence por volume, não por acerto</h3>
+      <p class="sub">Precisão grande, recall relativo embaixo. Julgamento da avaliadora.</p>
+      <div class="grid4 num">
+        <div class="cel" style="--c:#8A949E"><div class="n">Único</div><div class="p">28%</div><div class="l">precisão</div><div class="r">82%</div><div class="l">recall relativo</div></div>
+        <div class="cel" style="--c:#8A949E"><div class="n">Regra-todas</div><div class="p">29%</div><div class="l">precisão</div><div class="r">50%</div><div class="l">recall relativo</div></div>
+        <div class="cel" style="--c:#8A949E"><div class="n">Regra-autor</div><div class="p">31%</div><div class="l">precisão</div><div class="r">23%</div><div class="l">recall relativo</div></div>
+        <div class="cel dest" style="--c:#58D068"><div class="n">Ajustado</div><div class="p">49%</div><div class="l">precisão</div><div class="r">6%</div><div class="l">recall relativo</div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= D ================= -->
+<section class="estilo">
+  <div class="cab"><span class="letra">D</span><h2>A chapa em primeiro plano</h2></div>
+  <p class="porque">A pedra ocupa o slide inteiro e o texto fica numa faixa branca embaixo. Branco e preto, sem cor de destaque: quem dá a cor são as próprias rochas e as máscaras. Nos dados, cada ponto é uma marcação julgada, e o preenchido é um "sim", para a banca contar com os olhos.</p>
+  <div class="par">
+    <div class="moldura D"><div class="slide">
+      <img class="full" src="../../Overleaf/TCC/figuras/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige: original, regra e autor" style="object-position:50% 20%">
+      <div class="canto">ipanema_beige · original | regra | autor</div>
+      <div class="banda">
+        <h3>A regra marca o que é óbvio e o que não é. O autor fica só com o risco</h3>
+        <p class="sub">Mesma chapa, mesmas palavras. Só o limiar muda: 23 marcações na regra, 4 no autor.</p>
+      </div>
+    </div></div>
+    <div class="moldura D"><div class="slide"><div class="dados">
+      <h3>O Único vence por volume, não por acerto</h3>
+      <p class="sub" style="margin-bottom:40px">De cada 40 marcações de cada braço, quantas a avaliadora disse que são defeito.</p>
+      <div class="linha"><span class="nome">Único</span><div><div class="pontos" id="p1"></div><div class="tx">11 em 40 · e é quem mais marca</div></div></div>
+      <div class="linha"><span class="nome">Regra-todas</span><div><div class="pontos" id="p2"></div><div class="tx">11 em 40</div></div></div>
+      <div class="linha"><span class="nome">Regra-autor</span><div><div class="pontos" id="p3"></div><div class="tx">12 em 40</div></div></div>
+      <div class="linha"><span class="nome">Ajustado</span><div><div class="pontos" id="p4"></div><div class="tx">19 em 40 · e é quem menos marca</div></div></div>
+    </div></div></div>
+  </div>
+</section>
+
+<script>
+  // pontos do estilo D: 40 por braço, "sim" proporcional à precisão
+  [["p1",11],["p2",11],["p3",12],["p4",19]].forEach(([id,s])=>{
+    const el=document.getElementById(id);
+    for(let i=0;i<40;i++){const d=document.createElement("i");if(i<s)d.className="s";el.appendChild(d)}
+  });
+  // escala cada slide 1600x900 para a largura da moldura
+  function escalar(){document.querySelectorAll(".moldura").forEach(m=>{
+    const s=m.querySelector(".slide");s.style.transform=`scale(${m.clientWidth/1600})`})}
+  addEventListener("resize",escalar);escalar();
+</script>
+</body>
+</html>

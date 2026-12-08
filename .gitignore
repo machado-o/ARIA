@@ -35,3 +35,10 @@ AI/SAM/**/_cache/
 # respostas vão para o git.
 AI/SAM/auditoria/pacote/
 AI/SAM/auditoria/*.zip
+
+# --- Apresentação da defesa ---
+# Rascunhos de escolha (282 imagens, ~35 MB): refazer com
+# AI/SAM/figuras_defesa_qualitativas.py, na máquina que tem o cache da auditoria.
+apresentações/defesa/rascunhos/qualitativas/
+# Registro de execução do plano (scratch do Claude)
+.superpowers/

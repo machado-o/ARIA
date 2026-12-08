@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Defesa ARIA · estilos escuros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Public Sans",system-ui,sans-serif;background:#0e0f11;color:#d8dade;padding:40px 48px 80px}
+  .intro{max-width:900px;margin-bottom:36px}
+  .intro h1{font-size:28px;font-weight:600;margin-bottom:8px;color:#f0f1f3}
+  .intro p{font-size:16px;line-height:1.55;color:#a3a8b0}
+  section.estilo{margin-bottom:64px}
+  .cab{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .cab .letra{font-size:34px;font-weight:700;width:52px;color:#f0f1f3}
+  .cab h2{font-size:22px;font-weight:600;color:#f0f1f3}
+  .porque{max-width:920px;font-size:15px;line-height:1.55;color:#a3a8b0;margin:0 0 16px 68px}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-left:68px}
+  .moldura{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;outline:1px solid #2a2d31}
+  .slide{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;padding:80px 96px}
+  .slide img{display:block}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* base comum a todos: título-frase, subtítulo, foto, rodapé, barras */
+  .slide h3{font-family:var(--f-tit);font-weight:var(--w-tit);font-size:58px;line-height:1.06;letter-spacing:var(--ls-tit);max-width:1250px;margin-bottom:22px;color:var(--tx)}
+  .slide .sub{font-family:var(--f-txt);font-size:24px;color:var(--tx2);max-width:1100px;line-height:1.45;margin-bottom:40px}
+  .slide .foto{width:1408px;outline:1px solid var(--linha)}
+  .slide .rodape{position:absolute;left:96px;right:96px;bottom:40px;font-family:var(--f-txt);font-size:17px;color:var(--tx3);display:flex;justify-content:space-between}
+  .slide{background:var(--bg);color:var(--tx);font-family:var(--f-txt)}
+  .bars{display:grid;grid-template-columns:230px 1fr 1fr;gap:22px 36px;align-items:center;margin-top:6px}
+  .bars .h{font-size:18px;color:var(--tx3);font-weight:600}
+  .bars .nome{font-family:var(--f-tit);font-weight:var(--w-tit);font-size:28px}
+  .barra{height:38px;background:var(--trilho);position:relative}
+  .barra i{position:absolute;left:0;top:0;bottom:0;background:var(--a1)}
+  .barra.r i{background:var(--a2)}
+  .barra b{position:absolute;left:calc(var(--w) + 12px);top:4px;font-size:22px;font-weight:600;color:var(--tx)}
+  .nota{font-size:21px;color:var(--tx2);margin-top:34px;max-width:1150px;line-height:1.5}
+  table{border-collapse:collapse;font-size:27px;width:1180px}
+  th{font-weight:500;font-size:19px;color:var(--tx3);text-align:right;padding:0 0 14px}
+  th:first-child{text-align:left}
+  td{padding:16px 0;border-top:1px solid var(--linha);text-align:right}
+  td:first-child{text-align:left;font-family:var(--f-tit);font-size:31px}
+  tr.hl td{color:var(--a1);font-weight:600}
+
+  /* A1 — grafite da Jacitec, tudo escuro */
+  .A1{--bg:#15181C;--tx:#ECECE7;--tx2:#A7ADB3;--tx3:#6f767d;--linha:rgba(255,255,255,.13);--trilho:rgba(255,255,255,.07);
+      --a1:#34D6C8;--a2:#CF7A22;--f-tit:Archivo,sans-serif;--w-tit:800;--ls-tit:-.015em;--f-txt:"IBM Plex Sans",sans-serif}
+  /* A2 — ardósia azulada, contraste mais baixo */
+  .A2{--bg:#1A2029;--tx:#E3E7EC;--tx2:#9BA6B4;--tx3:#6A7584;--linha:rgba(255,255,255,.11);--trilho:rgba(255,255,255,.06);
+      --a1:#5FC9BE;--a2:#D9A05B;--f-tit:Archivo,sans-serif;--w-tit:700;--ls-tit:-.01em;--f-txt:"IBM Plex Sans",sans-serif}
+  /* A3 — granito quente (cinza-marrom de pedra escura) */
+  .A3{--bg:#1D1B19;--tx:#ECE8E2;--tx2:#ADA59B;--tx3:#7A736A;--linha:rgba(255,240,220,.12);--trilho:rgba(255,240,220,.07);
+      --a1:#3FBFB3;--a2:#D98B3A;--f-tit:Archivo,sans-serif;--w-tit:800;--ls-tit:-.015em;--f-txt:"IBM Plex Sans",sans-serif}
+  /* B-escuro — o acadêmico do B, no escuro: serifa e tabela */
+  .Bx{--bg:#171B21;--tx:#E6E9ED;--tx2:#A0A9B5;--tx3:#6E7886;--linha:rgba(255,255,255,.12);--trilho:rgba(255,255,255,.07);
+      --a1:#7FB2F0;--a2:#7FB2F0;--f-tit:Newsreader,serif;--w-tit:600;--ls-tit:0;--f-txt:"Public Sans",sans-serif}
+  .Bx h3{font-size:62px}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Só escuros: quatro tons</h1>
+  <p>Os mesmos dois slides, agora todos escuros, para não clarear a sala. Muda o tom do fundo, a cor de destaque e, no último, a letra. Diga no terminal qual prefere ou o que misturaria.</p>
+</div>
+
+<template id="t-foto">
+  <h3>A regra marca o que é óbvio e o que não é. O autor fica só com o risco</h3>
+  <p class="sub">Mesma chapa, mesmas palavras. Só o limiar muda: 23 marcações na regra, 4 no autor.</p>
+  <img class="foto" src="../../Overleaf/TCC/figuras/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige: original, regra e autor">
+  <div class="rodape"><span>ipanema_beige, imagem forte (train/109.JPG)</span><span>13</span></div>
+</template>
+
+<template id="t-barras">
+  <h3>O Único vence por volume, não por acerto</h3>
+  <p class="sub">Julgamento da avaliadora, 420 marcações sorteadas.</p>
+  <div class="bars">
+    <span></span><span class="h">Precisão</span><span class="h">Recall relativo</span>
+    <span class="nome">Único</span><div class="barra" style="--w:28.3%"><i style="width:28.3%"></i><b>28,3%</b></div><div class="barra r" style="--w:81.7%"><i style="width:81.7%"></i><b>81,7%</b></div>
+    <span class="nome">Regra-todas</span><div class="barra" style="--w:28.6%"><i style="width:28.6%"></i><b>28,6%</b></div><div class="barra r" style="--w:50.3%"><i style="width:50.3%"></i><b>50,3%</b></div>
+    <span class="nome">Regra-autor</span><div class="barra" style="--w:30.5%"><i style="width:30.5%"></i><b>30,5%</b></div><div class="barra r" style="--w:22.8%"><i style="width:22.8%"></i><b>22,8%</b></div>
+    <span class="nome">Ajustado</span><div class="barra" style="--w:48.7%"><i style="width:48.7%"></i><b>48,7%</b></div><div class="barra r" style="--w:5.6%"><i style="width:5.6%"></i><b>5,6%</b></div>
+  </div>
+  <div class="rodape"><span>Julgamento da avaliadora</span><span>21</span></div>
+</template>
+
+<template id="t-tabela">
+  <h3>O Único vence por volume, não por acerto</h3>
+  <table class="num">
+    <tr><th>Braço</th><th>Marcações</th><th>Precisão</th><th>Recall relativo</th></tr>
+    <tr><td>Único</td><td>11.964</td><td>28,3%</td><td>81,7%</td></tr>
+    <tr><td>Regra-todas</td><td>7.289</td><td>28,6%</td><td>50,3%</td></tr>
+    <tr><td>Regra-autor</td><td>3.086</td><td>30,5%</td><td>22,8%</td></tr>
+    <tr class="hl"><td>Ajustado</td><td>474</td><td>48,7%</td><td>5,6%</td></tr>
+  </table>
+  <p class="nota">Mesma precisão entre Único e Regra-todas; o recall maior vem de marcar 64% mais. O ajuste humano é o que move a precisão.</p>
+  <div class="rodape"><span>Julgamento da avaliadora, 420 marcações sorteadas</span><span>21</span></div>
+</template>
+
+<section class="estilo" data-tema="A1" data-dados="t-barras">
+  <div class="cab"><span class="letra">A1</span><h2>Grafite da Jacitec, agora sem slide claro</h2></div>
+  <p class="porque">O A de antes, com os slides de dados também no escuro. Verde-azulado claro para precisão, âmbar para recall. É o de maior contraste dos quatro.</p>
+</section>
+<section class="estilo" data-tema="A2" data-dados="t-barras">
+  <div class="cab"><span class="letra">A2</span><h2>Ardósia azulada, mais suave</h2></div>
+  <p class="porque">Fundo um pouco mais claro e azulado, texto menos branco, cores menos saturadas. Cansa menos o olho em 25 minutos de sala escura, e ainda não clareia o ambiente.</p>
+</section>
+<section class="estilo" data-tema="A3" data-dados="t-barras">
+  <div class="cab"><span class="letra">A3</span><h2>Granito quente</h2></div>
+  <p class="porque">O fundo puxa para o cinza-marrom de uma pedra escura polida, em vez do cinza frio de tela. Conversa com o assunto e combina com as fotos das chapas, que são em geral bege e cinza.</p>
+</section>
+<section class="estilo" data-tema="Bx" data-dados="t-tabela">
+  <div class="cab"><span class="letra">B</span><h2>O acadêmico, no escuro</h2></div>
+  <p class="porque">A letra com serifa e a tabela do B, num fundo azul-escuro. Um só destaque, azul-claro, para o que importa. É o mais sóbrio.</p>
+</section>
+
+<script>
+  document.querySelectorAll("section.estilo").forEach(sec=>{
+    const par=document.createElement("div");par.className="par";
+    ["t-foto",sec.dataset.dados].forEach(id=>{
+      const m=document.createElement("div");m.className="moldura "+sec.dataset.tema;
+      const s=document.createElement("div");s.className="slide";
+      s.appendChild(document.getElementById(id).content.cloneNode(true));
+      m.appendChild(s);par.appendChild(m);
+    });
+    sec.appendChild(par);
+  });
+  function escalar(){document.querySelectorAll(".moldura").forEach(m=>{
+    m.querySelector(".slide").style.transform=`scale(${m.clientWidth/1600})`})}
+  addEventListener("resize",escalar);escalar();
+</script>
+</body>
+</html>

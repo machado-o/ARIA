@@ -18,6 +18,11 @@ entregue à banca (confirmado pelo Henrique em 07/12). Edições no texto ficam
 para depois da defesa (decisão do Henrique, 07/12): as melhorias abertas abaixo esperam até lá.
 Para a defesa, rever a *Leitura de banca* (item 6 da revisão em sessões) e preparar a resposta
 sobre a Marcelli e o critério compartilhado (mesmo item).
+A apresentação está em `apresentações/defesa/index.html` (abrir no navegador; **F** tela cheia,
+setas para navegar), com o roteiro em `apresentações/defesa/roteiro.md`. Figuras e vídeos saem de
+`AI/SAM/figuras_defesa.py`, `figuras_defesa_qualitativas.py` e `videos_defesa.py`; os números do
+slide se conferem com `AI/SAM/verificar_fatos.py`. Em aberto (08/12): decidir se o vídeo da
+auditoria (slide 19) fica ou volta para a figura; revisão final dos slides.
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 

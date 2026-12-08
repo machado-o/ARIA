@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ARIA · defesa do TCC</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<style>
+  :root{
+    --bg:#15181C; --bg2:#1C2026; --bg3:#232830; --tx:#ECECE7; --tx2:#A7ADB3; --tx3:#6f767d;
+    --linha:rgba(255,255,255,.13); --trilho:rgba(255,255,255,.07);
+    --teal:#34D6C8; --amber:#E0913A; --verde:#6FCF7F; --cinza:#8A949E;
+    --f-tit:"Newsreader",Georgia,serif; --f-txt:"Public Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  #palco{position:fixed;inset:0}
+  .slide{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;
+    background:var(--bg);color:var(--tx);font-family:var(--f-txt);padding:76px 104px 90px;display:none;overflow:hidden}
+  .slide.ativo{display:block}
+  .num,table{font-variant-numeric:tabular-nums}
+  h1{font-family:var(--f-tit);font-weight:600;font-size:132px;line-height:1;letter-spacing:-.01em}
+  h2{font-family:var(--f-tit);font-weight:600;font-size:56px;line-height:1.08;max-width:1300px;margin-bottom:22px}
+  h3{font-family:var(--f-tit);font-weight:600;font-size:34px;margin-bottom:12px}
+  p,li{font-size:25px;line-height:1.5;color:var(--tx2)}
+  b,strong{color:var(--tx);font-weight:600}
+  .sub{font-size:25px;color:var(--tx2);max-width:1200px;line-height:1.5;margin-bottom:34px}
+  .p{color:var(--teal)} .r{color:var(--amber)}
+  em{font-style:italic}
+  code{font-family:Consolas,monospace;font-size:.85em;color:var(--tx);background:var(--trilho);padding:1px 7px;border-radius:4px}
+  .rodape{position:absolute;left:104px;right:104px;bottom:34px;font-size:16px;color:var(--tx3);display:flex;justify-content:space-between;gap:30px}
+  .rodape .n{font-variant-numeric:tabular-nums}
+  img.foto{display:block;max-width:100%;outline:1px solid var(--linha)}
+  .inverte{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.95)}
+  .col2{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .col2.larga{grid-template-columns:1.25fr 1fr}
+  .lista{list-style:none;display:grid;gap:18px}
+  .lista li{padding-left:28px;position:relative}
+  .lista li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--teal)}
+  .caixa{background:var(--bg2);border:1px solid var(--linha);border-radius:6px;padding:26px 30px}
+  .caixa.destaque{border-color:var(--teal)}
+  .frase{font-family:var(--f-tit);font-style:italic;font-size:44px;line-height:1.28;color:var(--tx);border-left:4px solid var(--teal);padding-left:34px;max-width:1250px}
+  .fazer{border:2px dashed var(--amber);color:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;
+    text-align:center;font-size:22px;padding:30px;min-height:200px}
+  /* tabelas */
+  table{border-collapse:collapse;font-size:27px;width:100%}
+  th{font-weight:500;font-size:18px;color:var(--tx3);text-align:right;padding:0 0 12px 18px;vertical-align:bottom}
+  th:first-child{text-align:left;padding-left:0}
+  td{padding:14px 0 14px 18px;border-top:1px solid var(--linha);text-align:right;color:var(--tx)}
+  td:first-child{text-align:left;padding-left:0;font-family:var(--f-tit);font-size:30px}
+  table.texto td{text-align:left;font-size:23px;color:var(--tx2);vertical-align:top}
+  table.texto td:first-child{font-size:27px;color:var(--tx);white-space:nowrap}
+  table.texto th{text-align:left}
+  tr.hl td:first-child{font-weight:600}
+  #tab-a td{padding-top:3px!important;padding-bottom:3px!important}
+  table.mini{font-size:19px} table.mini td{padding:6px 0 6px 14px} table.mini td:first-child{font-size:20px} table.mini th{font-size:15px;padding-bottom:6px}
+  /* passos: aparecem a cada avanço */
+  [data-passo]{transition:opacity .45s ease}
+  [data-passo].oculto{opacity:0;pointer-events:none}
+  [data-passo].sai{opacity:0} [data-passo].sai.oculto{opacity:1}
+  /* capa */
+  .capa{flex-direction:column;justify-content:center;padding-left:150px}
+  .capa.ativo{display:flex}
+  .capa .faixa{position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(var(--teal),var(--teal) 62%,var(--amber) 62%)}
+  .capa .tit{font-family:var(--f-tit);font-style:italic;font-size:34px;color:var(--tx2);margin:24px 0 56px;max-width:1220px;line-height:1.3}
+  .capa .quem{display:grid;grid-template-columns:auto auto;gap:6px 70px;font-size:21px;color:var(--tx2);line-height:1.5;justify-content:start}
+  .capa .quem b{display:block;font-size:24px}
+  .capa .banca{margin-top:64px;font-size:16px;color:var(--tx3)}
+  .capa .banca span{display:block;font-size:20px;color:var(--tx2)}
+  .botoes button{background:none;border:1px solid #3a4048;color:var(--tx2);font:inherit;font-size:16px;padding:5px 13px;margin:12px 8px 0 0;border-radius:4px;cursor:pointer}
+  .botoes button.on{border-color:var(--teal);color:var(--teal)}
+  #tab-contraste tr[data-k]{cursor:pointer} #tab-contraste tr.on td{color:var(--teal)}
+  .capa .data{position:absolute;left:150px;bottom:56px;font-size:17px;color:var(--tx3)}
+  /* diagrama de fluxo */
+  .fluxo{display:flex;align-items:stretch;gap:0}
+  .no{flex:1;border:1.5px solid var(--linha);border-radius:8px;padding:18px 16px;background:var(--bg2);text-align:center}
+  .no h4{font-family:var(--f-tit);font-weight:600;font-size:25px;margin-bottom:8px;color:var(--tx)}
+  .no p{font-size:17px;line-height:1.4}
+  .no .est{font-size:15px;margin-top:10px;font-weight:600}
+  .no.pronto{border-color:var(--verde)} .no.pronto .est{color:var(--verde)}
+  .no.futuro{border-style:dashed;opacity:.75} .no.futuro .est{color:var(--tx3)}
+  .no.prof{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+  .seta{width:42px;display:flex;align-items:center;justify-content:center;color:var(--tx3);font-size:26px}
+  .rot{font-size:17px;color:var(--tx3);margin:0 0 12px;font-weight:600}
+  /* galeria e índices */
+  .indice{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .indice a{display:block;text-decoration:none;color:var(--tx);background:var(--bg2);border:1px solid var(--linha);border-radius:6px;padding:18px 22px;font-size:21px;line-height:1.35}
+  .indice a:hover,.indice a:focus-visible{border-color:var(--teal);outline:none}
+  .indice a small{display:block;color:var(--tx3);font-size:15px;margin-top:6px}
+  .voltar{position:absolute;right:104px;top:34px;font-size:17px;color:var(--tx3);text-decoration:none;border:1px solid var(--linha);border-radius:5px;padding:6px 14px}
+  .voltar:hover{color:var(--tx);border-color:var(--teal)}
+  .pergunta{font-family:var(--f-tit);font-style:italic;font-size:30px;color:var(--tx2);margin-bottom:18px}
+  .braco{display:inline-block;padding:2px 10px;border-radius:4px;background:var(--trilho);color:var(--tx);font-size:.92em}
+  .tripla{display:grid;grid-template-columns:repeat(3,1fr);font-size:18px;color:var(--tx2);margin-bottom:8px}
+  .tripla span b{color:var(--tx)}
+  .legenda{display:flex;gap:24px;font-size:16px;color:var(--tx2);margin-top:10px}
+  .legenda span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+  #ajuda{position:fixed;right:14px;bottom:10px;font:12px "Public Sans",sans-serif;color:#444}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- ================================================================ ABERTURA -->
+
+<section class="slide capa" id="s1">
+  <div class="faixa"></div>
+  <h1>ARIA</h1>
+  <p class="tit">Pipeline hierárquico de visão computacional para marcação automatizada de anomalias por pseudo-rotulagem em chapas de rochas ornamentais com critério parametrizado por litotipo</p>
+  <div class="quem">
+    <div><b>Henrique Machado de Oliveira</b>Bacharelado em Sistemas de Informação, Ifes Cachoeiro de Itapemirim</div>
+    <div><b>Prof. Dr. Rafael Silva Guimarães</b>Orientador</div>
+    <div class="banca">Banca<span>Prof. Dr. Everson Scherrer Borges</span><span>Prof. Dr. Igor Henrique Beloti Pizetta</span></div>
+  </div>
+  <p class="data">9 de dezembro de 2026</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Cada inspetor carrega um critério que ninguém consegue consultar</h2>
+  <div class="col2 larga">
+    <div>
+      <p class="sub" style="margin-bottom:22px">No fim do beneficiamento, cada chapa polida é inspecionada a olho nu e classificada pela qualidade comercial. A classificação define o preço.</p>
+      <h3>O que muda a decisão</h3>
+      <ul class="lista">
+        <li>o turno e a iluminação</li>
+        <li>o cansaço mental e físico ao longo do dia</li>
+        <li>a experiência de quem inspeciona</li>
+        <li>o comércio local e o cliente</li>
+      </ul>
+      <p style="margin-top:30px"><b>E não há como comparar nem auditar:</b> duas chapas equivalentes podem receber classes diferentes sem que se saiba qual regra decidiu cada uma.</p>
+    </div>
+    <img class="foto" src="midia/chapa_siena_white.jpg" alt="Chapa de siena_white" style="width:100%;height:560px;object-fit:cover">
+  </div>
+  <div class="rodape"><span>See (2012); Vidal (2013). Imagem: siena_white, partição de treinamento (Araujo, 2023)</span><span class="n">2</span></div>
+</section>
+
+<section class="slide" id="s3">
+  <h2>Defeito ou desenho? Depende da rocha</h2>
+  <p class="sub">Uma linha escura cortando a chapa.</p>
+  <div class="col2" style="gap:28px">
+    <img class="foto" src="midia/paineis/mesma_feicao_0.jpg" alt="ipanema_beige" style="width:100%;height:420px;object-fit:cover">
+    <img class="foto" data-passo="1" src="midia/paineis/mesma_feicao_1.jpg" alt="white_olympus" style="width:100%;height:420px;object-fit:cover">
+  </div>
+  <div class="col2" style="margin-top:20px;gap:28px">
+    <p><b>ipanema_beige:</b> a linha interrompe a textura uniforme. Foi marcada.</p>
+    <p data-passo="1"><b>white_olympus:</b> as linhas são o desenho da pedra. Nenhuma foi marcada.</p>
+  </div>
+  <div class="rodape"><span>Limiares adotados pelo autor na calibração. Imagens: Araujo (2023)</span><span class="n">3</span></div>
+</section>
+
+<section class="slide" id="s4">
+  <h2>A pergunta tem duas partes</h2>
+  <div class="col2" style="margin-top:20px">
+    <div class="caixa">
+      <h3>1. Dá para escrever o critério?</h3>
+      <p>É possível materializar o critério de marcação como um conjunto de parâmetros <b>explícito, versionável e específico por litotipo</b>?</p>
+    </div>
+    <div class="caixa">
+      <h3>2. Ele marca melhor?</h3>
+      <p>Esse critério parametrizado produz marcações mais alinhadas ao julgamento humano do que <b>um critério único</b> aplicado a todas as rochas?</p>
+    </div>
+  </div>
+  <div class="caixa destaque" style="margin-top:44px">
+    <p class="rot" style="color:var(--teal)">Hipótese H1</p>
+    <p style="font-family:var(--f-tit);font-size:32px;line-height:1.35;color:var(--tx)">Um critério de marcação parametrizado por litotipo produz marcações mais alinhadas ao julgamento humano, medido em auditoria cega, do que um critério único e global.</p>
+  </div>
+  <div class="rodape"><span>Seções 1.2 e 1.3</span><span class="n">4</span></div>
+</section>
+
+<section class="slide" id="s5">
+  <h2>O ARIA parte de dois trabalhos do mesmo grupo, e de um terceiro no método</h2>
+  <table class="texto" style="margin-top:14px">
+    <tr><th style="width:300px">Trabalho</th><th>O que fez</th><th style="width:470px">O que o ARIA leva dele</th></tr>
+    <tr><td>DeepStoneAI</td><td>Classificador Xception dos 45 litotipos, sobre o mesmo conjunto público</td><td>O estágio 1, reproduzido em PyTorch</td></tr>
+    <tr><td>FracStoneAI</td><td>Trabalho anterior do autor: 1.088 imagens anotadas à mão, YOLO11-seg, quatro classes de defeito</td><td>Dois achados: a anotação carrega o critério de quem anotou, e o modelo de todos os litotipos perdeu para três deles isolados</td></tr>
+    <tr><td>Boxes2Pixels</td><td>Máscaras de um modelo de fundação como pseudo-rótulos para um segmentador de defeitos industriais</td><td>O arranjo Professor–Aluno</td></tr>
+  </table>
+  <p style="margin-top:34px"><b>O que é novo aqui:</b> o Professor é guiado por um critério <b>por litotipo</b>, e esse critério fica <b>escrito num arquivo</b>, em vez de guardado na cabeça de quem marca.</p>
+  <div class="rodape"><span>Seção 2.8</span><span class="n">5</span></div>
+</section>
+
+<!-- ================================================================ COMO FUNCIONA -->
+
+<section class="slide" id="s6">
+  <h2>O ARIA não troca o YOLO pelo SAM3. Troca quem desenha os exemplos</h2>
+  <p class="rot">Fora da linha de produção: uma vez, gera o conjunto de treino</p>
+  <div class="fluxo">
+    <div class="no pronto"><h4>Dataset público</h4><p>34.630 imagens<br>45 litotipos</p></div><div class="seta">→</div>
+    <div class="no pronto"><h4>Seleção</h4><p>4 imagens por litotipo, só do treino</p></div><div class="seta">→</div>
+    <div class="no pronto"><h4>Calibração</h4><p>sondas e limiar por litotipo</p></div><div class="seta">→</div>
+    <div class="no prof"><h4>Professor SAM3</h4><p>marca as anomalias com o critério calibrado</p></div><div class="seta">→</div>
+    <div class="no futuro"><h4>Rótulos</h4><p>polígonos, uma classe só</p><p class="est">futuro</p></div><div class="seta">→</div>
+    <div class="no futuro"><h4>Treino do Aluno</h4><p>YOLO11-seg</p><p class="est">futuro</p></div>
+  </div>
+  <p class="rot" style="margin-top:46px">Em produção: por chapa</p>
+  <div class="fluxo">
+    <div class="no"><h4>Chapa</h4><p>imagem da linha</p></div><div class="seta">→</div>
+    <div class="no pronto"><h4>Classificador</h4><p>Xception identifica o litotipo</p></div><div class="seta">→</div>
+    <div class="no futuro" style="flex:2"><h4>Aluno do litotipo</h4><p>YOLO11-seg, inferência rápida → polígonos de anomalia</p><p class="est">futuro</p></div>
+  </div>
+  <p style="margin-top:40px;max-width:1350px">O Professor é um especialista caro que prepara as provas uma vez. O Aluno aprende com elas e trabalha todo dia, rápido. O que este TCC avalia é a <b>qualidade das provas</b>.</p>
+  <div class="rodape"><span>Seção 3.3. Contorno verde: pronto; tracejado: trabalho futuro</span><span class="n">6</span></div>
+</section>
+
+<section class="slide" id="s7">
+  <h2>Muito mais fotos de umas rochas que de outras</h2>
+  <div class="col2 larga">
+    <div>
+      <p class="sub">34.630 fotos públicas de chapas polidas, de 45 litotipos, já separadas em treino, validação e teste (70/15/15). De 106 a 4.588 fotos por litotipo.</p>
+      <table>
+        <tr><th>Faixa</th><th>Fotos por litotipo</th><th>Litotipos</th></tr>
+        <tr class="hl"><td class="p">A</td><td class="p">≥ 1.000</td><td class="p">11</td></tr>
+        <tr><td>B</td><td>500 a 999</td><td>6</td></tr>
+        <tr><td>C</td><td>200 a 499</td><td>14</td></tr>
+        <tr><td>D</td><td>&lt; 200</td><td>14</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="caixa destaque" style="margin-bottom:26px"><p><b>Faixa A:</b> 11 litotipos e 24.128 fotos. É o que esta versão calibra e avalia. Cada faixa é um marco completo.</p></div>
+      <p style="margin-bottom:18px"><b>Movimentados:</b> 4 dos 11 têm padrão em que é difícil separar defeito de desenho (shadow_white, san_francisco_green, white_mirage, golden_storm).</p>
+      <p><b>Uma correção no conjunto:</b> a pasta <code>whte_liberdade</code> virou <code>white_liberdade</code>. A grafia original deslocava sete classes.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seção 3.2. Araujo (2023), Kaggle</span><span class="n">7</span></div>
+</section>
+
+<section class="slide" id="s8">
+  <h2>O classificador acerta 96,72%, e a diferença para o original vem da divisão dos dados</h2>
+  <div class="col2">
+    <div>
+      <table class="mini" style="margin-bottom:26px">
+        <tr><th>Aspecto</th><th style="text-align:left">DeepStoneAI</th><th style="text-align:left">ARIA</th></tr>
+        <tr><td>Arcabouço</td><td style="text-align:left">Keras/TensorFlow</td><td style="text-align:left">PyTorch, mesmos pesos iniciais</td></tr>
+        <tr><td>Partições</td><td style="text-align:left">sorteadas de novo por imagem</td><td style="text-align:left">as originais do conjunto</td></tr>
+        <tr><td>Resolução</td><td style="text-align:left">480, ampliada a 1.080</td><td style="text-align:left">480 × 480</td></tr>
+        <tr><td>Normalização</td><td style="text-align:left">[0, 1]</td><td style="text-align:left">[−1, 1], a do ImageNet</td></tr>
+      </table>
+      <table>
+        <tr><th>Cenário</th><th>Acurácia</th></tr>
+        <tr><td>Partições originais</td><td><b>96,72%</b></td></tr>
+        <tr><td>Sorteio por imagem</td><td>99,92%</td></tr>
+        <tr><td>DeepStoneAI (original)</td><td>99,21%</td></tr>
+      </table>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:8px 12px;align-items:center">
+        <span class="rot" style="margin:0">treino</span><img src="midia/white_superiore.jpg" alt="" style="width:100%;height:118px;object-fit:cover;object-position:0 0">
+        <span class="rot" style="margin:0">validação</span><img src="midia/white_superiore.jpg" alt="" style="width:100%;height:118px;object-fit:cover;object-position:0 50%">
+        <span class="rot" style="margin:0;color:var(--amber)">teste</span><img src="midia/white_superiore.jpg" alt="" style="width:100%;height:118px;object-fit:cover;object-position:0 100%">
+      </div>
+      <p style="font-size:19px;margin-top:10px">white_superiore: o modelo acertou 35 de 37 na validação e <b>0 de 36</b> no teste. As de teste parecem de outro bloco.</p>
+      <p style="margin-top:14px">No sorteio por imagem, chapas <b>vizinhas, do mesmo bloco</b>, caem no treino e no teste. É uma prova com questões quase iguais às da lista de exercícios.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seções 3.4 e 4.1. Acurácia balanceada 92,32%, F1 macro 0,924</span><span class="n">8</span></div>
+</section>
+
+<section class="slide" id="s9">
+  <h2>O SAM3 procura por palavras, e cada palavra é uma isca</h2>
+  <div class="col2 larga">
+    <div>
+      <table class="texto mini" style="font-size:21px">
+        <tr><th>Sonda</th><th>id</th><th>O que costuma ativar</th></tr>
+        <tr><td>vein</td><td>0</td><td>estrias e faixas contrastantes</td></tr>
+        <tr><td>crack</td><td>1</td><td>descontinuidades lineares finas e escuras</td></tr>
+        <tr><td>stain</td><td>2</td><td>variação de cor em mancha difusa</td></tr>
+        <tr><td>dark patches</td><td>3</td><td>regiões escuras sobre fundo claro</td></tr>
+        <tr><td>light spot</td><td>4</td><td>regiões claras sobre fundo escuro</td></tr>
+        <tr><td>scratch</td><td>5</td><td>riscos superficiais finos</td></tr>
+        <tr><td>white stain</td><td>6</td><td>manchas brancas que light spot não pega</td></tr>
+      </table>
+      <p style="margin-top:22px">Para cada detecção, o SAM3 devolve uma <b>confiança</b>. O limiar decide a partir de qual confiança a detecção vira marcação.</p>
+    </div>
+    <div>
+      <div class="col2" style="gap:14px">
+        <figure><img class="foto" src="midia/piso.jpg" alt="Todas as detecções no piso" style="width:100%"><figcaption class="rot" style="margin-top:6px">no piso: <b id="n-piso"></b> detecções</figcaption></figure>
+        <figure><img class="foto" src="midia/limiar_autor.jpg" alt="Detecções no limiar do autor" style="width:100%"><figcaption class="rot" style="margin-top:6px">no limiar do autor: <b id="n-autor"></b></figcaption></figure>
+      </div>
+      <p style="margin-top:16px"><b>Sondas de recall, não rótulos:</b> a palavra <code>crack</code> faz o modelo achar candidatos. Dizer que o que ela marca <em>é</em> uma fissura exigiria validar isso. Por isso o rótulo é uma classe só.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seção 3.5.3. Chapa: descoberta da siena_white, sondas vein, stain e dark patches. A white stain entrou na calibração da san_francisco_green</span><span class="n">9</span></div>
+</section>
+
+<!-- ================================================================ CALIBRAÇÃO -->
+
+<section class="slide" id="s10">
+  <h2>Quatro imagens por rocha, para duas perguntas diferentes</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px">
+    <figure><img class="foto" src="midia/paineis/vagas_siena_white_0.jpg" alt="descoberta" style="width:100%;height:230px;object-fit:cover"><figcaption class="rot" style="margin-top:8px">descoberta · train/1107</figcaption></figure>
+    <figure><img class="foto" src="midia/paineis/vagas_siena_white_1.jpg" alt="sutil" style="width:100%;height:230px;object-fit:cover"><figcaption class="rot" style="margin-top:8px">sutil · train/1036</figcaption></figure>
+    <figure><img class="foto" src="midia/paineis/vagas_siena_white_2.jpg" alt="típica" style="width:100%;height:230px;object-fit:cover"><figcaption class="rot" style="margin-top:8px">típica · train/1088</figcaption></figure>
+    <figure><img class="foto" src="midia/paineis/vagas_siena_white_3.jpg" alt="forte" style="width:100%;height:230px;object-fit:cover"><figcaption class="rot" style="margin-top:8px">forte · train/200</figcaption></figure>
+  </div>
+  <div class="col2">
+    <p><b>Descoberta</b> (a mais rica em feições): decide <b>quais sondas</b> entram. <b>Sutil, típica e forte:</b> decidem <b>o limiar</b>, um só por sonda, que precisa funcionar nas três.</p>
+    <p>A <b>típica</b> é a chapa comum, e a chapa comum costuma ser limpa: se o limiar marca a matriz limpa, está marcando o desenho da pedra. Só imagens de treino, escolhidas à mão: usar o SAM para escolher seria circular.</p>
+  </div>
+  <div class="rodape"><span>Seção 3.6. siena_white, partição de treinamento</span><span class="n">10</span></div>
+</section>
+
+<section class="slide" id="s11">
+  <h2>Escolher as imagens: a ferramenta de seleção</h2>
+  <video src="midia/rock_viewer.mp4" muted playsinline preload="auto" style="display:block;height:620px;margin:0 auto;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+  <div class="rodape"><span>Demonstração com a interface e as escolhas reais. Seção 3.8.1</span><span class="n">11</span></div>
+</section>
+
+<section class="slide" id="s12">
+  <h2>Calibrar: o mesmo limiar, nas quatro imagens ao mesmo tempo</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:40px;align-items:start">
+    <video src="midia/calibrador.mp4" muted playsinline preload="auto" poster="midia/calib_limiar.png" style="width:100%;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+    <div>
+      <p style="margin-bottom:16px;font-size:22px">O calibrador abre o limiar no valor da regra. O autor move, olha as quatro imagens e decide.</p>
+      <p style="margin-bottom:16px;font-size:22px">Para salvar, é obrigatório <b>escrever o critério</b>. Na siena_white:</p>
+      <p class="pergunta" style="font-size:21px;margin-bottom:16px">"Subi até o ponto em que a vaga típica para de marcar matriz limpa, aceitando perder feições mais fracas da vaga sutil; a vaga forte continua com todas as óbvias."</p>
+      <p style="font-size:22px">Tudo vai para o <code>calibracao.json</code>: limiar da regra, limiar do autor, contagens e critério.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seções 3.8.2 e 3.8.3</span><span class="n">12</span></div>
+</section>
+
+<section class="slide" id="s13">
+  <h2>A regra do joelho: onde a queda rápida termina</h2>
+  <div class="col2 larga">
+    <div>
+      <svg id="svg-joelho" viewBox="0 0 760 600" style="width:100%;display:block" aria-label="Curva do joelho da sonda vein na siena_white"></svg>
+      <p style="font-size:19px;margin-top:6px">Sonda vein da siena_white: curva real, somando as três imagens de limiar.</p>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <p><b>1.</b> Para cada limiar <em>t</em>, contar as detecções que passam, somando sutil, típica e forte: <b>N(t)</b>.</p>
+      <p data-passo="1"><b>2.</b> Normalizar os dois eixos em [0, 1], o do limiar em <b>escala log</b>: a confiança se concentra nos valores baixos.</p>
+      <p data-passo="2"><b>3.</b> Traçar a corda que liga as duas pontas da curva.</p>
+      <p data-passo="3"><b>4.</b> O <b class="p">joelho</b> é o ponto mais distante da corda: <span style="font-family:var(--f-tit);color:var(--tx)">argmax |x + y − 1| / √2</span>.</p>
+      <p data-passo="4" style="font-size:21px;border-top:1px solid var(--linha);padding-top:14px">Fixo para os 45 litotipos, antes da primeira calibração: 80 limiares em progressão geométrica, a partir de 0,9 vez a menor confiança. A imagem de descoberta fica fora da conta.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seção 3.7; Satopää et al. (2011)</span><span class="n">13</span></div>
+</section>
+
+<section class="slide" id="s14">
+  <h2>Rodar o SAM uma vez e filtrar depois dá exatamente o mesmo resultado</h2>
+  <div class="col2">
+    <div>
+      <p style="margin-bottom:20px">No código da biblioteca, o limiar é um <b>filtro aplicado depois</b> da inferência. E a supressão de repetidas (NMS) só apaga uma detecção por causa de outra mais confiante.</p>
+      <p style="margin-bottom:20px">Então: capturar uma vez no piso (0,001), guardar, e filtrar em cada limiar = rodar o modelo de novo em cada limiar. <b>Sem aproximação.</b></p>
+      <p>É como fotografar a chapa uma vez e decidir o recorte na foto, em vez de fotografar de novo a cada recorte. O ciclo de calibração passa de <b>minutos para milissegundos</b>.</p>
+    </div>
+    <div>
+      <table class="mini">
+        <tr><th>Sonda</th><th>0,005</th><th>0,02</th><th>0,05</th><th>0,08</th><th>0,12</th><th>0,20</th><th>0,35</th><th>0,50</th></tr>
+        <tr><td>crack</td><td>168</td><td>165</td><td>118</td><td>76</td><td>41</td><td>20</td><td>9</td><td>4</td></tr>
+        <tr><td>vein</td><td>164</td><td>149</td><td>71</td><td>34</td><td>21</td><td>11</td><td>7</td><td>4</td></tr>
+        <tr><td>stain</td><td>195</td><td>186</td><td>132</td><td>94</td><td>74</td><td>48</td><td>15</td><td>7</td></tr>
+        <tr><td>dark patches</td><td>194</td><td>175</td><td>120</td><td>73</td><td>52</td><td>25</td><td>9</td><td>6</td></tr>
+      </table>
+      <p style="font-size:20px;margin-top:16px">Detecções que sobrevivem a cada limiar na siena_white, <b>idênticas</b> nos dois métodos. Comparados contagem, confianças e cada vértice, sem tolerância, em duas versões da biblioteca: 32 de 32 idênticas.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seções 3.5.1 e 4.2.1 (D18)</span><span class="n">14</span></div>
+</section>
+
+<section class="slide" id="s15">
+  <h2>Uma detecção, vários pedaços: cada pedaço vira um polígono</h2>
+  <div class="col2 larga">
+    <div>
+      <div class="col2" style="gap:14px">
+        <figure><img class="foto" src="midia/contornos_antes.jpg" alt="Pedaços ligados por retas" style="width:100%"><figcaption class="rot" style="margin-top:6px">antes: uma poligonal só, com pontes</figcaption></figure>
+        <figure><img class="foto" src="midia/contornos_depois.jpg" alt="Um polígono por pedaço" style="width:100%"><figcaption class="rot" style="margin-top:6px">depois: um polígono por pedaço</figcaption></figure>
+      </div>
+      <p style="font-size:17px;color:var(--tx3);margin-top:8px">Uma detecção de crack da siena_white com <span id="n-pedacos"></span> pedaços. À esquerda, os pedaços ligados em ordem, como a fusão fazia.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:18px">A biblioteca juntava os contornos soltos de uma detecção numa poligonal só, ligada por <b>pontes de ida e volta</b>.</p>
+      <p style="margin-bottom:18px">Na siena_white (crack, 0,08): 45 de 76 detecções tinham mais de um contorno. No agregado, o efeito é pequeno (IoU 0,928). No caso isolado, não: uma detecção de 18 contornos ficou com <b>2,5 vezes</b> a área da máscara.</p>
+      <p>Agora cada contorno é um polígono. A <b>marcação</b> continua sendo a detecção: os pedaços entram e saem juntos no limiar.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Seções 3.5.2 e 4.2.3 (D21)</span><span class="n">15</span></div>
+</section>
+
+<section class="slide" id="s16">
+  <h2>O autor ficou acima da regra nos 45 de 45 pares, e os dois andam juntos</h2>
+  <div class="tripla"><span>original</span><span>regra: <b>23 marcações</b></span><span>autor: <b>4 marcações</b></span></div>
+  <img class="foto" src="midia/exemplos/exemplo_ipanema_beige_forte.jpg" alt="ipanema_beige forte: original, regra e autor" style="width:1392px">
+  <div class="legenda" style="margin-bottom:22px"><span style="--c:#285AFF">vein</span><span style="--c:#FF4628">crack</span><span style="--c:#FFAA00">stain</span><span style="--c:#C828C8">dark patches</span><span style="--c:#F0E63C">light spot</span><span style="--c:#5AFF78">scratch</span><span style="--c:#00D2E6">white stain</span></div>
+  <div class="col2">
+    <p>Mesma chapa, mesmas palavras, só o limiar muda: <b>23 marcações</b> na regra, <b>4</b> no autor. Nos 45 pares de litotipo e sonda, o limiar do autor ficou em torno de <b>3 vezes</b> o da regra.</p>
+    <p>Como Celsius e Fahrenheit: números diferentes, mas concordam sobre qual dia foi mais quente. Correlação de <b>0,71</b> entre os logaritmos. A regra acha a posição de cada sonda; o humano define o nível.</p>
+  </div>
+  <div class="rodape"><span>Seção 4.3.1 e Apêndice A. ipanema_beige, imagem forte, partição de treinamento</span><span class="n">16</span></div>
+</section>
+
+<section class="slide" id="s17">
+  <h2>Nas rochas movimentadas, faltou palavra, não limiar</h2>
+  <div class="tripla"><span>original</span><span>limiar da regra</span><span>limiar do autor: <b>9 marcações</b></span></div>
+  <img class="foto" src="midia/exemplos/exemplo_white_mirage_forte.jpg" alt="white_mirage forte: original, regra e autor" style="width:1392px;max-height:330px;object-fit:cover;object-position:top">
+  <div class="legenda" style="margin-bottom:18px"><span style="--c:#285AFF">vein</span><span style="--c:#FF4628">crack</span><span style="--c:#FFAA00">stain</span><span style="--c:#C828C8">dark patches</span><span style="--c:#F0E63C">light spot</span><span style="--c:#5AFF78">scratch</span><span style="--c:#00D2E6">white stain</span></div>
+  <div class="col2">
+    <table class="mini">
+      <tr><th></th><th>Autor / regra (mediana)</th><th>"Sondas insuficientes"</th></tr>
+      <tr><td>Movimentadas</td><td>3,15</td><td>3 de 4</td></tr>
+      <tr><td>Demais</td><td>3,58</td><td>1 de 7</td></tr>
+    </table>
+    <p>O <b>quanto</b> marcar seguiu o mesmo padrão. O que mudou foi <b>o que</b> marcar. Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza.</p>
+  </div>
+  <div class="rodape"><span>Seção 4.3.2. white_mirage, imagem forte: no limiar da regra a chapa fica quase toda coberta</span><span class="n">17</span></div>
+</section>
+
+<!-- ================================================================ EXPERIMENTO -->
+
+<section class="slide" id="s18">
+  <h2>Quatro braços, cada um mudando uma coisa só</h2>
+  <div class="col2 larga">
+    <table class="texto mini" style="font-size:20px">
+      <tr><th>Braço</th><th>Sondas</th><th>Limiar</th><th>Mede</th></tr>
+      <tr><td>Único</td><td>todas</td><td>regra sobre as 11 rochas reunidas</td><td>—</td></tr>
+      <tr><td>Regra-todas</td><td>todas</td><td>regra por litotipo</td><td><b class="p">o teste da H1</b></td></tr>
+      <tr><td>Regra-autor</td><td>admitidas na descoberta</td><td>regra por litotipo</td><td>a seleção de sondas</td></tr>
+      <tr><td>Ajustado</td><td>admitidas na descoberta</td><td>o do autor</td><td>o ajuste humano</td></tr>
+    </table>
+    <svg id="svg-bracos" viewBox="0 0 800 420" style="width:100%;display:block" aria-label="Braços encaixados, área proporcional ao número de marcações"></svg>
+  </div>
+  <p style="margin-top:28px">O controle não é um número escolhido: é a <b>mesma regra</b>, aplicada como se as 11 rochas fossem uma só. Por isso o resultado pode sair negativo, e a hipótese é falseável.</p>
+  <div class="rodape"><span>Seção 3.10. Área dos círculos proporcional às marcações nas 33 chapas</span><span class="n">18</span></div>
+</section>
+
+<section class="slide" id="s19">
+  <h2>A auditoria cega: uma marcação por vez, sem saber o braço</h2>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:40px;align-items:start">
+    <video src="midia/auditoria.mp4" muted playsinline preload="auto" poster="midia/auditoria_app.png" style="width:100%;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45)"></video>
+    <div>
+      <p class="pergunta" style="font-size:24px;margin-bottom:14px">"Você marcaria esta região como defeito?"</p>
+      <p style="margin-bottom:14px;font-size:20px">sim · não · não sei. 33 chapas do teste (3 por litotipo), 420 marcações sorteadas. Um julgamento vale para todos os braços que contêm a marcação.</p>
+      <p style="margin-bottom:8px;font-size:20px"><b class="p">Precisão:</b> do que o braço marcou, quanto foi aceito.</p>
+      <p style="margin-bottom:14px;font-size:20px"><b class="r">Recall relativo:</b> do que algum braço marcou e foi aceito, quanto este braço também marcou.</p>
+      <p style="font-size:18px;color:var(--tx3)"><b>Não mede</b> o defeito que nenhum braço achou, nem a qualidade da borda. <b>Avaliadora</b> (referência, sem contato com a calibração) e <b>autor</b> julgaram separados.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Demonstração com o aplicativo enviado e as respostas reais da avaliadora nas cinco primeiras. Seção 3.9. Pooling, como em recuperação de informação</span><span class="n">19</span></div>
+</section>
+
+<section class="slide" id="s20">
+  <h2>A regra de decisão foi escrita antes de qualquer julgamento</h2>
+  <table class="texto" style="margin-top:6px">
+    <tr><td>Dominância</td><td>Um braço vence se for melhor numa medida (IC 95% da diferença todo acima de zero) e não pior na outra.</td></tr>
+    <tr><td>Troca</td><td>Cada braço melhor numa medida: <b class="p">a precisão desempata</b>.</td></tr>
+    <tr><td>Empate</td><td>Sem diferença nas duas: a H1 não é confirmada, e o IC diz o maior efeito compatível.</td></tr>
+  </table>
+  <div class="col2" style="margin-top:34px">
+    <p><b>Por que a precisão desempata:</b> as marcações do Professor viram rótulo de treino, e rótulo errado é aprendido pela rede. E defeito é raro: a maioria das chapas chega limpa, e quem marca muito erra quase sempre.</p>
+    <p class="pergunta" style="font-size:27px">Um alarme de incêndio que dispara toda semana não deixa passar nenhum incêndio, mas ninguém mais leva a sério.</p>
+  </div>
+  <div class="rodape"><span>Seções 2.6 e 3.10.1. Registrada em 25/11/2026, antes do envio à avaliadora</span><span class="n">20</span></div>
+</section>
+
+<section class="slide" id="s21">
+  <h2>O Único vence por volume, não por acerto</h2>
+  <table>
+    <tr><th>Braço</th><th>Marcações</th><th>Precisão</th><th>Recall relativo</th></tr>
+    <tr><td>Único</td><td>11.964</td><td class="p">28,3%</td><td class="r">81,7%</td></tr>
+    <tr><td>Regra-todas</td><td>7.289</td><td class="p">28,6%</td><td class="r">50,3%</td></tr>
+    <tr><td>Regra-autor</td><td>3.086</td><td class="p">30,5%</td><td class="r">22,8%</td></tr>
+    <tr class="hl"><td>Ajustado</td><td>474</td><td class="p">48,7%</td><td class="r">5,6%</td></tr>
+  </table>
+  <p style="margin-top:28px">Regra-todas menos Único: <b class="p">+0,3</b> ponto de precisão (IC −8,3 a 8,2) e <b class="r">−31,4</b> pontos de recall (IC −46,8 a −12,5).</p>
+  <div class="caixa destaque" style="margin-top:22px" data-passo="1"><p style="color:var(--tx);font-size:27px">Pela regra fixada antes, o Único vence por dominância: <b>a H1 não se sustenta nesta amostra.</b> O Único marca 1,64 vez mais e tem 1,62 vez o recall, com a mesma precisão.</p></div>
+  <div class="rodape"><span>Julgamento da avaliadora, 420 marcações sorteadas. Seção 4.4.1</span><span class="n">21</span></div>
+</section>
+
+<section class="slide" id="s22">
+  <h2>Os quatro braços sobre a mesma chapa</h2>
+  <div style="display:grid;grid-template-columns:640px 1fr;gap:22px;align-items:start">
+    <figure><img class="foto" src="midia/chapas/shadow_white_68_original.jpg" alt="Chapa original" style="width:100%"><figcaption class="rot" style="margin-top:6px">original · shadow_white, movimentado</figcaption></figure>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 14px">
+      <figure data-passo="1"><img class="foto" src="midia/chapas/shadow_white_68_unico.jpg" alt="" style="width:100%"><figcaption class="rot" style="margin-top:4px"><b>Único</b> · <span data-n="unico"></span> marcações</figcaption></figure>
+      <figure data-passo="1"><img class="foto" src="midia/chapas/shadow_white_68_regra_todas.jpg" alt="" style="width:100%"><figcaption class="rot" style="margin-top:4px"><b>Regra-todas</b> · <span data-n="regra_todas"></span></figcaption></figure>
+      <figure data-passo="1"><img class="foto" src="midia/chapas/shadow_white_68_regra_autor.jpg" alt="" style="width:100%"><figcaption class="rot" style="margin-top:4px"><b>Regra-autor</b> · <span data-n="regra_autor"></span></figcaption></figure>
+      <figure data-passo="1"><img class="foto" src="midia/chapas/shadow_white_68_autor.jpg" alt="" style="width:100%"><figcaption class="rot" style="margin-top:4px"><b>Ajustado</b> · <span data-n="autor"></span></figcaption></figure>
+    </div>
+  </div>
+  <p style="margin-top:22px;font-size:22px" data-passo="1">Uma chapa típica: a avaliadora aceitou <b>8 das 29</b> marcações sorteadas dela (28%; na amostra, 29%). O Único cobre mais da chapa, e é daí que vem o recall maior. <a href="#anexo-chapas" style="color:var(--tx3);font-size:18px">outras chapas</a></p>
+  <div class="rodape"><span>shadow_white, test/68.JPG, da amostra da auditoria</span><span class="n">22</span></div>
+</section>
+
+<section class="slide" id="s23">
+  <h2>Por que não se sustentou</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:8px">
+    <div class="caixa">
+      <h3>A regra não sabe o que é defeito</h3>
+      <p style="font-size:21px">Ela só conta quantas detecções sobrevivem a cada limiar. Calcular por litotipo muda <b>quanto</b> se marca, não <b>o que</b>. E as sondas são genéricas: precisão baixa em todos os braços.</p>
+    </div>
+    <div class="caixa">
+      <h3>O critério humano varia</h3>
+      <p style="font-size:21px">Kappa de <b>0,32</b> entre avaliadora e autor. Pelo julgamento do autor, o resultado seria o contrário (+5,6 de precisão). Ele julgou rápido: mediana de 2 s, contra 7,4 s dela.</p>
+    </div>
+    <div class="caixa">
+      <h3>Quem calibrou não é geólogo</h3>
+      <p style="font-size:21px">Na nevada_black, o autor calibrou <code>light spot</code> para marcar as partes brancas. A avaliadora recusou as 16: são <b>cristais de plagioclásio</b>, que dão valor à rocha.</p>
+    </div>
+  </div>
+  <p style="margin-top:30px">E a amostra é pequena: <b>33 chapas</b>, e o intervalo sorteia marcações, não chapas. A forma mais forte da H1, um critério escrito por <b>quem conhece cada rocha</b>, ficou sem teste.</p>
+  <div class="rodape"><span>Seções 4.4.2, 4.4.3, 5.1 e 5.2</span><span class="n">23</span></div>
+</section>
+
+<section class="slide" id="s24">
+  <h2>O que fica de pé</h2>
+  <div class="col2">
+    <div class="caixa">
+      <h3>O ajuste humano move a precisão</h3>
+      <p style="font-size:22px">Com as mesmas sondas, de <b class="p">30,5%</b> para <b class="p">48,7%</b>, ao custo do recall (de 22,8% para 5,6%). O ganho se repete no julgamento do autor (15,3% → 30,0%). <span style="color:var(--tx3)">O experimento não separa conhecer a rocha de simplesmente marcar menos.</span></p>
+    </div>
+    <div class="caixa">
+      <h3>As rochas são diferentes para o modelo</h3>
+      <p style="font-size:22px">Misturadas, o joelho de <code>crack</code> e <code>dark patches</code> desaba para perto do piso (0,0071 e 0,0167), e essas duas sondas fazem 77% das marcações do Único. Não depende de julgamento humano.</p>
+    </div>
+  </div>
+  <div class="caixa destaque" style="margin-top:30px">
+    <h3>O erro tem endereço</h3>
+    <p style="font-size:23px">O caso da nevada_black está escrito: uma sonda, um limiar e uma frase no <code>calibracao.json</code>. Quem conhece a rocha pode ler, contestar e corrigir, <b>sem retreinar nada</b>. Com o critério só na cabeça de quem marca, o mesmo erro se repetiria sem que se soubesse por quê.</p>
+  </div>
+  <div class="rodape"><span>Seções 1.5, 4.4 e 5.1</span><span class="n">24</span></div>
+</section>
+
+<section class="slide" id="s24b">
+  <h2>Quando a sonda conhece a rocha, a marcação já serve</h2>
+  <div class="col2" style="gap:24px">
+    <figure><img class="foto" src="midia/chapas/siena_white_414_original.jpg" alt="Chapa original" style="width:100%"><figcaption class="rot" style="margin-top:6px">original</figcaption></figure>
+    <figure><img class="foto" src="midia/chapas/siena_white_414_julgadas.jpg" alt="Marcações julgadas pela avaliadora" style="width:100%"><figcaption class="rot" style="margin-top:6px"><span style="color:var(--verde)">aceita</span> · <span style="color:#FF5A5A">recusada</span> pela avaliadora</figcaption></figure>
+  </div>
+  <p style="margin-top:24px">A avaliadora aceitou <b>17 das 19</b> marcações sorteadas desta chapa. É o <b>melhor caso</b> entre as chapas com mais de dez marcações julgadas, não o típico: no geral, 29%. Mostra até onde o método chega quando a palavra acerta o que a rocha tem.</p>
+  <div class="rodape"><span>siena_white, test/414.JPG, da amostra da auditoria. Julgamento da avaliadora</span><span class="n">25</span></div>
+</section>
+
+<section class="slide" id="s25">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 160px">
+    <p class="frase" style="font-size:64px;border-left-width:6px">O limiar resolve o quanto.<br>A palavra limita o quê.</p>
+    <p style="margin-top:44px;margin-left:40px;max-width:1100px">Ajustar o corte não faz uma sonda marcar o que ela não reconhece. O passo seguinte é o vocabulário, e quem conhece as rochas.</p>
+  </div>
+  <div class="rodape"><span></span><span class="n">26</span></div>
+</section>
+
+<!-- ================================================================ FECHAMENTO -->
+
+<section class="slide" id="s26">
+  <h2>Cinco contribuições que não dependem do resultado</h2>
+  <ul class="lista" style="margin-top:10px;max-width:1350px">
+    <li>Um <b>protocolo de calibração</b> em duas etapas: as sondas pela imagem de descoberta; o limiar de cada sonda conferido em três imagens.</li>
+    <li>Uma <b>regra de limiar</b> igual para todos os litotipos, com o registro escrito de cada divergência do autor.</li>
+    <li>A <b>prova</b> de que filtrar a captura é exatamente igual a reexecutar o modelo: de minutos para milissegundos.</li>
+    <li>Um <b>experimento de quatro braços</b>, cada um mudando um fator, avaliado às cegas com a decisão fixada antes.</li>
+    <li><b>Três ferramentas</b> (seleção, calibração, auditoria) que impõem o protocolo e gravam cada decisão em arquivo versionado.</li>
+  </ul>
+  <p style="margin-top:30px">E de brinde: a acurácia do conjunto público depende de as chapas virem de blocos já vistos (96,72% × 99,92%).</p>
+  <div class="rodape"><span>Seções 1.6 e 5.1</span><span class="n">27</span></div>
+</section>
+
+<section class="slide" id="s27">
+  <h2>Limites declarados e o que vem depois</h2>
+  <div class="col2">
+    <div>
+      <h3>Limites</h3>
+      <ul class="lista" style="gap:12px">
+        <li style="font-size:21px">Imagens reduzidas a 644 pixels: defeito muito fino pode sumir</li>
+        <li style="font-size:21px">Calibrador sem formação em geologia</li>
+        <li style="font-size:21px">Sem referência desenhada à mão: recall só relativo, borda não medida</li>
+        <li style="font-size:21px">Três chapas por litotipo; uma avaliadora, que não é inspetora</li>
+        <li style="font-size:21px">Só a faixa A; o Aluno não foi treinado</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Futuro</h3>
+      <ul class="lista" style="gap:12px">
+        <li style="font-size:21px">Calibração por especialistas, com veto de feições (o plagioclásio)</li>
+        <li style="font-size:21px">Regra calibrada por julgamentos, não por contagem</li>
+        <li style="font-size:21px">Vocabulário de sondas para as rochas movimentadas</li>
+        <li style="font-size:21px">Faixas B, C e D; resolução de 1.008 pixels</li>
+        <li style="font-size:21px">Treinar o Aluno: especialistas por litotipo × generalista</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span>Seções 5.2 e 5.3</span><span class="n">28</span></div>
+</section>
+
+<section class="slide" id="s28">
+  <h2 style="font-size:84px;margin-top:30px">Obrigado.</h2>
+  <p class="sub" style="font-size:30px">Perguntas?</p>
+  <div class="indice" style="margin-top:40px">
+    <a href="#anexo-perguntas">Perguntas prováveis<small>respostas prontas, com números</small></a>
+    <a href="#anexo-galeria">Exemplos de marcação<small>as 11 rochas, imagem forte e típica (Apêndice B)</small></a>
+    <a href="#anexo-chapas">Uma chapa não é a amostra<small>sete chapas bem diferentes, com imagens</small></a>
+    <a href="#anexo-33">As 33 chapas da auditoria<small>marcações por braço e julgamentos</small></a>
+    <a href="#anexo-limiares">Limiares da regra e do autor<small>os 45 pares (Apêndice A)</small></a>
+    <a href="#anexo-config">Configuração do SAM3 e do Xception<small>tamanho, precisão, receita</small></a>
+    <a href="#anexo-secundarias">Análises secundárias<small>as sete, exploratórias</small></a>
+    <a href="#anexo-sensibilidade">Sensibilidade da regra<small>às constantes da grade</small></a>
+    <a href="#anexo-confianca">Por que a escala é logarítmica<small>distribuição da confiança</small></a>
+    <a href="#anexo-ambiente">Duas máquinas, mesma regra<small>reprodutibilidade</small></a>
+    <a href="#s1">Voltar ao início<small>slide 1</small></a>
+  </div>
+  <div class="rodape"><span>github.com/machado-o/ARIA</span><span class="n">29</span></div>
+</section>
+
+<!-- ================================================================ ANEXOS -->
+
+<section class="slide anexo" id="anexo-perguntas">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Perguntas prováveis</h2>
+  <div class="indice" style="grid-template-columns:repeat(2,1fr)">
+    <a href="#anexo-q644">Por que 644 pixels? A inferência demoraria mais com 1.008?</a>
+    <a href="#anexo-qmarcelli">Você aprendeu com a avaliadora. Vocês não têm o mesmo critério?</a>
+    <a href="#anexo-qritmo">Você julgou rápido demais?</a>
+    <a href="#anexo-qerrado">A H1 não se sustentou. O trabalho deu errado?</a>
+    <a href="#anexo-qregra">Se o autor discordou da regra 45 vezes, para que ela serve?</a>
+    <a href="#anexo-qgabarito">Como vocês sabem o que é defeito para ter uma precisão?</a>
+  </div>
+</section>
+
+<section class="slide anexo" id="anexo-q644">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Por que 644 pixels?</h2>
+  <p style="margin-bottom:20px">O valor está no código desde o primeiro commit e <b>não foi otimizado</b>. O padrão do SAM3 é 1.008. O que foi medido é o efeito de trocar, nas 33 imagens de limiar:</p>
+  <table style="margin-bottom:26px">
+    <tr><th></th><th>644</th><th>1.008</th></tr>
+    <tr><td>Tempo da captura das 33 imagens</td><td>37 s</td><td>57 s</td></tr>
+    <tr><td>Pares em que o limiar da regra muda mais de 10%</td><td>—</td><td>42 de 45</td></tr>
+  </table>
+  <p style="margin-bottom:14px"><b>O limiar vale para uma resolução, como vale para um modelo.</b> Os quatro braços usaram a mesma, então a comparação entre eles não depende dessa escolha.</p>
+  <p>Demoraria cerca de 1,5 vez mais, e o Professor roda <b>fora da linha</b>. O custo real seria recalibrar as 11 rochas e refazer a auditoria. Se 1.008 marca <em>melhor</em> não foi medido: está nos trabalhos futuros.</p>
+</section>
+
+<section class="slide anexo" id="anexo-qmarcelli">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>A avaliadora e o autor têm o mesmo critério?</h2>
+  <p style="margin-bottom:20px">Em parte, pode ser: o autor aprendeu a reconhecer defeitos marcando chapas ao lado dela. Ela não participou da calibração nem conhecia os braços.</p>
+  <p style="margin-bottom:20px">Se o critério foi herdado, a concordância entre os dois tende a ser <b>maior</b> do que entre dois estranhos. <b>Mesmo assim, o kappa foi 0,32.</b> A discordância medida, então, é evidência mais forte, não mais fraca.</p>
+  <p>Ela aceitou mais que ele: 121 "sim" contra 69. A discordância se concentra nas marcações que só o Único faz: ela aceitou 16 de 59, ele 4 de 60.</p>
+</section>
+
+<section class="slide anexo" id="anexo-qritmo">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>O autor julgou rápido demais?</h2>
+  <table style="margin-bottom:26px">
+    <tr><th></th><th>Avaliadora</th><th>Autor</th></tr>
+    <tr><td>Tempo mediano por resposta</td><td>7,4 s</td><td>2,0 s</td></tr>
+    <tr><td>Respostas em menos de 1 s</td><td>6</td><td>59, todas "não"</td></tr>
+    <tr><td>Duração</td><td>2 h 30, com pausas</td><td>35 min</td></tr>
+  </table>
+  <p>Por isso o julgamento do autor <b>não decide</b> a H1: ele entra só na concordância, e isso foi fixado antes. Sem as 59 respostas rápidas, a vantagem de precisão do Regra-todas no julgamento dele passa a 7,1 pontos, e mesmo assim não resiste quando as chapas também são reamostradas.</p>
+</section>
+
+<section class="slide anexo" id="anexo-qerrado">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>A H1 não se sustentou. O trabalho deu errado?</h2>
+  <p style="margin-bottom:20px">O teste era do <b>escopo da regra automática</b>. Calculada por rocha, ela mudou o volume (1,64 vez as marcações, 1,62 vez o recall), não a precisão. A regra de decisão foi registrada antes e aplicada como estava.</p>
+  <p style="margin-bottom:20px">O que moveu a precisão, nos dois julgamentos, foi o <b>ajuste humano</b> (30,5% → 48,7% para a avaliadora).</p>
+  <p>A primeira parte da pergunta tem resposta: os 11 <code>calibracao.json</code> <b>são</b> o critério escrito. E as cinco contribuições não dependem do desfecho.</p>
+</section>
+
+<section class="slide anexo" id="anexo-qregra">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Se o autor discordou da regra 45 vezes, para que ela serve?</h2>
+  <p style="margin-bottom:20px">Para ser o <b>ponto de partida comum</b>, e para que cada desvio fique registrado e com motivo. Sem ela, o limiar seria escolhido no olho, que é o problema do Capítulo 1.</p>
+  <p style="margin-bottom:20px">E ela carrega informação: os dois limiares andam juntos (correlação de 0,71 nos logaritmos). A regra acerta a <b>ordem</b>; o humano define a <b>escala</b>: quanto de marcação é aceitável numa chapa comum.</p>
+  <p>Em sete dos onze litotipos, o critério escrito foi o mesmo: subir até a matriz limpa deixar de ser marcada.</p>
+</section>
+
+<section class="slide anexo" id="anexo-qgabarito">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Como vocês sabem o que é defeito?</h2>
+  <p style="margin-bottom:20px">Não há gabarito físico de defeito para essas chapas. A referência é o <b>julgamento humano cego</b>: precisão é a fração das marcações que uma avaliadora independente, sem saber o braço, marcaria como defeito.</p>
+  <p style="margin-bottom:20px">É uma medida de alinhamento com um critério humano, não com uma verdade absoluta. E o kappa de 0,32 mostra que esse critério varia de pessoa para pessoa, que é a premissa do trabalho, medida nas suas próprias marcações.</p>
+  <p>Alternativas consideradas: conjunto-ouro desenhado à mão (lento demais para trinca fina), preferência pareada, anomalia sintética. O rótulo fraco por chapa ("há defeito não marcado aqui?") é o caminho barato para o recall absoluto.</p>
+</section>
+
+<section class="slide anexo" id="anexo-galeria">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2 id="gal-tit" style="font-size:44px">Exemplos de marcação</h2>
+  <div class="tripla"><span>original</span><span>limiar da regra</span><span>limiar do autor</span></div>
+  <img id="gal-img" class="foto" src="" alt="" style="width:1392px;max-height:520px;object-fit:contain;object-position:left top">
+  <div class="legenda"><span style="--c:#285AFF">vein</span><span style="--c:#FF4628">crack</span><span style="--c:#FFAA00">stain</span><span style="--c:#C828C8">dark patches</span><span style="--c:#F0E63C">light spot</span><span style="--c:#5AFF78">scratch</span><span style="--c:#00D2E6">white stain</span></div>
+  <p id="gal-leg" style="margin-top:18px"></p>
+  <p style="position:absolute;left:104px;bottom:34px;font-size:16px;color:var(--tx3)">Clique na imagem para a próxima · original, limiar da regra, limiar do autor · partição de treinamento (Apêndice B)</p>
+</section>
+
+<section class="slide anexo" id="anexo-chapas">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2 style="font-size:40px;margin-bottom:10px">Uma chapa não é a amostra</h2>
+  <div style="display:grid;grid-template-columns:700px 1fr;gap:30px;align-items:start">
+    <div>
+      <table class="mini" id="tab-contraste" style="font-size:17px" data-clique></table>
+      <p id="ch-nota" style="margin-top:16px;font-size:21px"></p>
+    </div>
+    <div>
+      <img id="ch-img" class="foto" src="" alt="" style="width:100%;display:block">
+      <div class="botoes" id="ch-botoes" data-clique></div>
+    </div>
+  </div>
+  <p style="position:absolute;left:104px;right:104px;bottom:30px;font-size:15px;color:var(--tx3)">Clique numa linha para ver a chapa e nos botões para trocar a camada. Avaliadora: marcações sorteadas da chapa e julgadas com sim ou não; na amostra, 121 sim e 292 não (29%). O sorteio foi por marcação, não por chapa. <a href="#anexo-33" style="color:var(--tx2)">As 33 chapas</a></p>
+</section>
+
+<section class="slide anexo" id="anexo-33">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2 style="font-size:38px;margin-bottom:8px">As 33 chapas da auditoria</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px" id="tab-33"></div>
+  <p style="position:absolute;left:104px;bottom:30px;font-size:15px;color:var(--tx3)">Marcações de cada braço na chapa; avaliadora: aceitas / julgadas entre as sorteadas da chapa. † litotipo movimentado. Fonte: auditoria/itens.json e respostas da avaliadora.</p>
+</section>
+
+<section class="slide anexo" id="anexo-limiares">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2 style="font-size:38px;margin-bottom:8px">Limiar da regra e do autor, nos 45 pares</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px" id="tab-a"><table class="mini" style="font-size:16px"><tr><th>Litotipo</th><th style="text-align:left">Sonda</th><th>Regra</th><th>Autor</th><th>Razão</th></tr><tr><td style="font-size:16px">golden_storm †</td><td style="text-align:left;font-size:16px">crack</td><td>0,0560</td><td>0,1552</td><td>2,77</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,1256</td><td>0,4146</td><td>3,30</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,1387</td><td>0,5698</td><td>4,11</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">scratch</td><td>0,0507</td><td>0,0843</td><td>1,66</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0983</td><td>0,4232</td><td>4,31</td></tr><tr><td style="font-size:16px">ipanema_beige</td><td style="text-align:left;font-size:16px">crack</td><td>0,0312</td><td>0,1550</td><td>4,97</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,0338</td><td>0,1211</td><td>3,58</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,1110</td><td>0,5000</td><td>4,50</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">scratch</td><td>0,0308</td><td>0,1447</td><td>4,70</td></tr><tr><td style="font-size:16px">itaunas_white</td><td style="text-align:left;font-size:16px">crack</td><td>0,1790</td><td>0,5000</td><td>2,79</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,1818</td><td>0,5244</td><td>2,88</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,2383</td><td>0,4012</td><td>1,68</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,0406</td><td>0,5000</td><td>12,32</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0323</td><td>0,3500</td><td>10,84</td></tr><tr><td style="font-size:16px">nevada_black</td><td style="text-align:left;font-size:16px">crack</td><td>0,0183</td><td>0,2402</td><td>13,13</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,0567</td><td>0,1463</td><td>2,58</td></tr><tr><td style="font-size:16px">san_francisco_green †</td><td style="text-align:left;font-size:16px">stain</td><td>0,1104</td><td>0,3308</td><td>3,00</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,2080</td><td>0,5604</td><td>2,69</td></tr><tr><td style="font-size:16px">santa_cecilia</td><td style="text-align:left;font-size:16px">crack</td><td>0,0797</td><td>0,2005</td><td>2,52</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,1325</td><td>0,7000</td><td>5,28</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,2251</td><td>0,2629</td><td>1,17</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,0321</td><td>0,1825</td><td>5,69</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0515</td><td>0,2460</td><td>4,78</td></tr></table><table class="mini" style="font-size:16px"><tr><th>Litotipo</th><th style="text-align:left">Sonda</th><th>Regra</th><th>Autor</th><th>Razão</th></tr><tr><td style="font-size:16px">shadow_white †</td><td style="text-align:left;font-size:16px">vein</td><td>0,0208</td><td>0,0272</td><td>1,31</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">crack</td><td>0,1241</td><td>0,1340</td><td>1,08</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,1511</td><td>0,2586</td><td>1,71</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,0395</td><td>0,5422</td><td>13,73</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">scratch</td><td>0,0266</td><td>0,0479</td><td>1,80</td></tr><tr><td style="font-size:16px">siena_white</td><td style="text-align:left;font-size:16px">vein</td><td>0,1453</td><td>0,3351</td><td>2,31</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,2025</td><td>0,3920</td><td>1,94</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,2345</td><td>0,3966</td><td>1,69</td></tr><tr><td style="font-size:16px">ubatuba_green</td><td style="text-align:left;font-size:16px">crack</td><td>0,0283</td><td>0,0385</td><td>1,36</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,0973</td><td>0,2800</td><td>2,88</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,1252</td><td>0,5200</td><td>4,15</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,0340</td><td>0,1650</td><td>4,85</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0453</td><td>0,2217</td><td>4,89</td></tr><tr><td style="font-size:16px">white_mirage †</td><td style="text-align:left;font-size:16px">crack</td><td>0,1007</td><td>0,2000</td><td>1,99</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">stain</td><td>0,1073</td><td>0,3648</td><td>3,40</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">dark patches</td><td>0,1946</td><td>0,6545</td><td>3,36</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">light spot</td><td>0,0435</td><td>0,1570</td><td>3,61</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">scratch</td><td>0,0580</td><td>0,1961</td><td>3,38</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0199</td><td>0,0722</td><td>3,63</td></tr><tr><td style="font-size:16px">white_olympus</td><td style="text-align:left;font-size:16px">vein</td><td>0,0674</td><td>0,1592</td><td>2,36</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">crack</td><td>0,1516</td><td>0,4646</td><td>3,06</td></tr><tr><td style="font-size:16px"></td><td style="text-align:left;font-size:16px">white stain</td><td>0,0029</td><td>0,0520</td><td>17,93</td></tr></table></div>
+</section>
+
+<section class="slide anexo" id="anexo-config">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Configuração</h2>
+  <div class="col2">
+    <div>
+      <h3>Professor: SAM3 (Ultralytics)</h3>
+      <ul class="lista" style="gap:10px">
+        <li style="font-size:21px">entrada de 644 pixels, precisão de 32 bits</li>
+        <li style="font-size:21px">captura no piso de confiança 0,001</li>
+        <li style="font-size:21px">no máximo 200 detecções por imagem e sonda</li>
+        <li style="font-size:21px">a mesma configuração no calibrador, na verificação, na auditoria e na geração</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Classificador: Xception (timm)</h3>
+      <ul class="lista" style="gap:10px">
+        <li style="font-size:21px">pesos do ImageNet; 480 × 480; entrada em [−1, 1]</li>
+        <li style="font-size:21px">15 épocas com a base congelada, taxa 10⁻⁴</li>
+        <li style="font-size:21px">ajuste das últimas 50 camadas por 10 épocas, taxa 10⁻⁵</li>
+        <li style="font-size:21px">12.168.304 parâmetros treináveis no ajuste, idêntico ao original</li>
+        <li style="font-size:21px">avaliado no teste uma única vez</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide anexo" id="anexo-secundarias">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2 style="font-size:44px">Análises secundárias, declaradas antes, exploratórias</h2>
+  <ul class="lista" style="gap:14px">
+    <li style="font-size:21px">A confiança do SAM3 prevê o "sim" de forma moderada: 64% dos pares para a avaliadora, 69% para o autor (50% = acaso).</li>
+    <li style="font-size:21px">A ordem dos braços em recall é a mesma para os dois. Em precisão, coincidem o primeiro (Ajustado) e o último (Único).</li>
+    <li style="font-size:21px">A concordância não é pior nas movimentadas: kappa 0,40 nelas e 0,22 nas demais, com intervalos que se sobrepõem.</li>
+    <li style="font-size:21px">As discordâncias não se concentram entre o limiar da regra e o do autor (22%, 29% e 23% nas três faixas).</li>
+    <li style="font-size:21px">Precisão por sonda, para a avaliadora: de 23,1% (crack) a 37,7% (stain).</li>
+    <li style="font-size:21px">Nos limiares entre o da regra e o do autor, a precisão sobe e o recall cai, nos dois julgamentos.</li>
+    <li style="font-size:21px">O Ajustado tem a maior precisão nos dois julgamentos: 48,7% (avaliadora) e 30,0% (autor).</li>
+  </ul>
+</section>
+
+<section class="slide anexo" id="anexo-sensibilidade">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>A divergência pouco depende das constantes da regra</h2>
+  <table style="margin-bottom:26px">
+    <tr><th>Variação</th><th>Pares com o limiar mudando &gt; 10%</th></tr>
+    <tr><td>40 a 1.000 limiares, em vez de 80</td><td>4 a 10 de 45</td></tr>
+    <tr><td>Início entre 0,8 e 1,0 vez a menor confiança</td><td>4 a 11 de 45</td></tr>
+    <tr><td>Início em 0,5 vez a menor confiança</td><td>33 de 45</td></tr>
+  </table>
+  <p>Nas variações próximas, a razão mediana autor/regra ficou entre 3,0 e 3,6, e no máximo um par inverteu o sentido. Com início em 0,5, a grade começa num trecho em que nada é eliminado, e o limiar cai para 0,36 do valor em mediana, o que <b>aumentaria</b> a distância até o autor.</p>
+</section>
+
+<section class="slide anexo" id="anexo-confianca">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>A confiança se concentra nos valores baixos</h2>
+  <table style="margin-bottom:26px">
+    <tr><th>Sonda</th><th>Detecções</th><th>Mínimo</th><th>Mediana</th><th>Máximo</th></tr>
+    <tr><td>crack</td><td>168</td><td>0,016</td><td>0,074</td><td>0,699</td></tr>
+    <tr><td>vein</td><td>164</td><td>0,013</td><td>0,045</td><td>0,694</td></tr>
+    <tr><td>stain</td><td>195</td><td>0,012</td><td>0,076</td><td>0,683</td></tr>
+    <tr><td>dark patches</td><td>194</td><td>0,011</td><td>0,061</td><td>0,766</td></tr>
+  </table>
+  <p>Quase duas ordens de grandeza, com a mediana entre 0,045 e 0,076. Numa grade linear, quase todos os pontos cairiam na faixa alta, e o joelho cairia sempre no primeiro ponto. Daí a escala logarítmica.</p>
+</section>
+
+<section class="slide anexo" id="anexo-ambiente">
+  <a class="voltar" href="#voltar">← voltar</a>
+  <h2>Duas máquinas, mesma regra</h2>
+  <p style="margin-bottom:20px">O trabalho rodou em duas máquinas, com equipamento e versões de biblioteca diferentes, de propósito. Cada <code>calibracao.json</code> grava a versão usada.</p>
+  <p style="margin-bottom:20px">A equivalência da varredura (D18) foi verificada nas <b>duas versões</b> da biblioteca, sem divergência.</p>
+  <p>As chapas da auditoria foram processadas na outra máquina. Lá, a regra foi recalculada: nos 45 pares, diferiu do registrado em no máximo 0,0002 em 43 casos, e em 0,0013 e 0,0125 nos outros dois.</p>
+</section>
+
+</div>
+<div id="ajuda">← → · F tela cheia</div>
+<script src="midia/joelho.js"></script>
+<script src="midia/bracos.js"></script>
+<script src="midia/piso.js"></script>
+<script src="midia/contornos.js"></script>
+<script src="midia/chapas.js"></script>
+<script>
+(() => {
+  const todos = [...document.querySelectorAll(".slide")];
+  const principais = todos.filter(s => !s.classList.contains("anexo"));
+  const porId = Object.fromEntries(todos.map(s => [s.id, s]));
+  let atual = principais[0], pilha = [];
+
+  function passos(s){ return [...s.querySelectorAll("[data-passo]")].sort((a,b)=>a.dataset.passo-b.dataset.passo); }
+  function mostrar(s, revelarTudo){
+    todos.forEach(x => x.classList.remove("ativo"));
+    s.classList.add("ativo");
+    passos(s).forEach(p => p.classList.toggle("oculto", !revelarTudo));
+    document.querySelectorAll("video").forEach(v => s.contains(v) ? (v.currentTime = 0, v.play().catch(()=>{})) : v.pause());
+    atual = s;
+    if (location.hash.slice(1) !== s.id) history.replaceState(null, "", "#" + s.id);
+    document.dispatchEvent(new CustomEvent("slide", {detail: s.id}));
+  }
+  function avancar(){
+    const p = passos(atual).find(x => x.classList.contains("oculto"));   // o mesmo número aparece junto
+    if (p) { passos(atual).filter(x => x.dataset.passo === p.dataset.passo).forEach(x => x.classList.remove("oculto")); return; }
+    if (atual.classList.contains("anexo")) return;
+    const i = principais.indexOf(atual);
+    if (i < principais.length - 1) mostrar(principais[i + 1], false);
+  }
+  function recuar(){
+    if (atual.classList.contains("anexo")) { voltar(); return; }
+    const vis = passos(atual).filter(x => !x.classList.contains("oculto"));
+    if (vis.length) { const n = vis[vis.length - 1].dataset.passo; vis.filter(x => x.dataset.passo === n).forEach(x => x.classList.add("oculto")); return; }
+    const i = principais.indexOf(atual);
+    if (i > 0) mostrar(principais[i - 1], true);
+  }
+  function irPara(id){
+    if (id === "voltar") { voltar(); return; }
+    const s = porId[id] || porId["s" + id];
+    if (!s || s === atual) return;
+    pilha.push(atual.id);
+    mostrar(s, s.classList.contains("anexo"));
+  }
+  function voltar(){ const id = pilha.pop(); mostrar(porId[id] || porId.s28, true); }
+  function escalar(){
+    const k = Math.min(innerWidth / 1600, innerHeight / 900);
+    todos.forEach(s => s.style.transform = `scale(${k})`);
+  }
+
+  addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); avancar(); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); recuar(); }
+    else if (e.key === "Home") mostrar(principais[0], false);
+    else if (e.key === "End") mostrar(principais[principais.length - 1], false);
+    else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    if (a) { e.preventDefault(); irPara(a.getAttribute("href").slice(1)); return; }
+    if (e.target.closest("[data-clique]")) return;
+    e.clientX > innerWidth / 2 ? avancar() : recuar();
+  });
+  addEventListener("resize", escalar);
+  escalar();
+  const ini = location.hash.slice(1);
+  mostrar(porId[ini] || porId["s" + ini] || principais[0], false);
+  window.ARIA = { mostrar: id => mostrar(porId[id], false) };
+})();
+
+// números e desenhos que vêm dos dados (figuras_defesa.py)
+(() => {
+  const br = n => n.toLocaleString("pt-BR");
+  document.getElementById("n-piso").textContent = br(PISO.n_piso);
+  document.getElementById("n-autor").textContent = br(PISO.n_autor);
+  document.getElementById("n-pedacos").textContent = CONTORNOS.pedacos;
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (pai, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; pai.appendChild(e); return e; };
+
+  // slide 13: a curva normalizada, a corda e o joelho, em passos
+  const J = JOELHO, sv = document.getElementById("svg-joelho");
+  const X = v => 80 + v * 640, Y = v => 540 - v * 500;
+  const eixos = el(sv, "g", {stroke: "rgba(255,255,255,.25)", "stroke-width": 1.5});
+  el(eixos, "line", {x1: 80, y1: 540, x2: 730, y2: 540}); el(eixos, "line", {x1: 80, y1: 540, x2: 80, y2: 30});
+  const tx = {fill: "#A7ADB3", "font-size": 19, "font-family": "Public Sans"};
+  el(sv, "text", {...tx, x: 405, y: 585, "text-anchor": "middle"}, "limiar de confiança (escala log, normalizado)");
+  el(sv, "text", {...tx, x: 22, y: 285, transform: "rotate(-90 22 285)", "text-anchor": "middle"}, "marcações (normalizado)");
+  el(sv, "polyline", {points: J.xn.map((x, k) => X(x) + "," + Y(J.yn[k])).join(" "), fill: "none", stroke: "#ECECE7", "stroke-width": 3.5});
+  const g2 = el(sv, "g", {"data-passo": 2}); el(g2, "line", {x1: X(0), y1: Y(1), x2: X(1), y2: Y(0), stroke: "#A7ADB3", "stroke-width": 2, "stroke-dasharray": "7 6"});
+  el(g2, "text", {...tx, x: X(.62), y: Y(.42)}, "corda");
+  const xi = J.xn[J.i], yi = J.yn[J.i], d = (xi + yi - 1) / 2;
+  const g3 = el(sv, "g", {"data-passo": 3});
+  el(g3, "line", {x1: X(xi), y1: Y(yi), x2: X(xi - d), y2: Y(yi - d), stroke: "#34D6C8", "stroke-width": 2.5});
+  el(g3, "circle", {cx: X(xi), cy: Y(yi), r: 9, fill: "#34D6C8"});
+  el(g3, "text", {x: X(xi) + 16, y: Y(yi) - 12, fill: "#34D6C8", "font-size": 22, "font-family": "Public Sans", "font-weight": 600}, "joelho: " + J.t_regra.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
+  const lt = Math.log(J.t[0]), ln_ = Math.log(J.t[J.t.length - 1]), xa = (Math.log(J.t_autor) - lt) / (ln_ - lt);
+  const g4 = el(sv, "g", {"data-passo": 4});
+  el(g4, "line", {x1: X(xa), y1: Y(0), x2: X(xa), y2: Y(1), stroke: "#E0913A", "stroke-width": 2});
+  el(g4, "text", {x: X(xa) + 10, y: Y(.95), fill: "#E0913A", "font-size": 20, "font-family": "Public Sans"}, "autor: " + J.t_autor.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
+
+  // slide 18: círculos com área proporcional às marcações; a sobreposição Único ∩ Regra-todas é a real
+  const B = BRACOS, sb = document.getElementById("svg-bracos");
+  const k = 150 / Math.sqrt(B.unico), r = n => k * Math.sqrt(n);
+  const lente = (R, q, dd) => {                         // área da interseção de dois círculos
+    if (dd >= R + q) return 0; if (dd <= Math.abs(R - q)) return Math.PI * Math.min(R, q) ** 2;
+    const a1 = Math.acos((dd*dd + R*R - q*q) / (2*dd*R)), a2 = Math.acos((dd*dd + q*q - R*R) / (2*dd*q));
+    return R*R*a1 + q*q*a2 - .5 * Math.sqrt((-dd+R+q)*(dd+R-q)*(dd-R+q)*(dd+R+q));
+  };
+  const RU = r(B.unico), RT = r(B.regra_todas), alvo = k * k * Math.PI * B.unico_e_regra_todas;
+  let lo = Math.abs(RU - RT), hi = RU + RT;
+  for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; lente(RU, RT, m) > alvo ? lo = m : hi = m; }
+  const yc = 210, xu = 175, xt = xu + (lo + hi) / 2;
+  const circ = (x, raio, cor, tracejado) => el(sb, "circle", {cx: x, cy: yc + RT - raio, r: raio, fill: cor, "fill-opacity": .12, stroke: cor, "stroke-width": 2.5, ...(tracejado ? {"stroke-dasharray": "8 6"} : {})});
+  el(sb, "circle", {cx: xu, cy: yc, r: RU, fill: "#8A949E", "fill-opacity": .10, stroke: "#8A949E", "stroke-width": 2.5, "stroke-dasharray": "8 6"});
+  circ(xt, RT, "#ECECE7"); circ(xt, r(B.regra_autor), "#A7ADB3"); circ(xt, r(B.autor), "#34D6C8");
+  const leg = [["Único", B.unico, "#8A949E"], ["Regra-todas", B.regra_todas, "#ECECE7"], ["Regra-autor", B.regra_autor, "#A7ADB3"], ["Ajustado", B.autor, "#34D6C8"]];
+  leg.forEach(([nome, n, cor], j) => {
+    el(sb, "rect", {x: 540, y: 92 + j * 46, width: 16, height: 16, fill: cor});
+    el(sb, "text", {x: 566, y: 106 + j * 46, fill: "#ECECE7", "font-size": 19, "font-family": "Public Sans"}, nome);
+    el(sb, "text", {x: 790, y: 106 + j * 46, fill: "#A7ADB3", "font-size": 19, "font-family": "Public Sans", "text-anchor": "end"}, br(n));
+  });
+  el(sb, "text", {x: 540, y: 300, fill: "#6f767d", "font-size": 15, "font-family": "Public Sans"}, "Único ∩ Regra-todas: " + br(B.unico_e_regra_todas));
+})();
+
+// slide 22 e anexos das chapas (dados de figuras_defesa_qualitativas.py --deck)
+(() => {
+  const br = n => n.toLocaleString("pt-BR");
+  const L = CHAPAS.linhas, acha = (r, s) => L.find(l => l.rocha === r && l.stem === s);
+  const s68 = acha("shadow_white", "68");
+  document.querySelectorAll("#s22 [data-n]").forEach(e => e.textContent = br(s68[e.dataset.n]));
+  const cab = "<tr><th style='text-align:left'>Chapa</th><th>Único</th><th>Regra-todas</th><th>Regra-autor</th><th>Ajustado</th><th>Avaliadora</th></tr>";
+  const lin = (l, k) => `<tr${k != null ? ` data-k="${k}"` : ""}><td style="text-align:left;font-size:inherit">${l.rocha}${l.mov ? " †" : ""} ${l.stem}</td><td>${br(l.unico)}</td><td>${br(l.regra_todas)}</td><td>${br(l.regra_autor)}</td><td>${br(l.autor)}</td><td>${l.sim + l.nao ? l.sim + " / " + (l.sim + l.nao) : "—"}</td></tr>`;
+  const tc = document.getElementById("tab-contraste");
+  tc.innerHTML = cab + CHAPAS.contraste.map((c, k) => lin(acha(c.rocha, c.stem), k)).join("");
+  const metade = Math.ceil(L.length / 2);
+  document.getElementById("tab-33").innerHTML = [L.slice(0, metade), L.slice(metade)].map(p => `<table class="mini" style="font-size:16px">${cab}${p.map(l => lin(l)).join("")}</table>`).join("");
+  const camadas = [["original", "original"], ["unico", "Único"], ["regra_todas", "Regra-todas"], ["regra_autor", "Regra-autor"], ["autor", "Ajustado"], ["julgadas", "avaliadora"]];
+  const img = document.getElementById("ch-img"), nota = document.getElementById("ch-nota"), bt = document.getElementById("ch-botoes");
+  bt.innerHTML = camadas.map(([c, n]) => `<button data-c="${c}">${n}</button>`).join("");
+  let k = 0, cam = "original";
+  const pintar = () => {
+    const c = CHAPAS.contraste[k];
+    img.src = `midia/chapas/${c.rocha}_${c.stem}_${cam}.jpg`;
+    nota.textContent = c.nota;
+    tc.querySelectorAll("tr[data-k]").forEach(t => t.classList.toggle("on", +t.dataset.k === k));
+    bt.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === cam));
+  };
+  tc.addEventListener("click", e => { const t = e.target.closest("tr[data-k]"); if (t) { k = +t.dataset.k; pintar(); } });
+  bt.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cam = b.dataset.c; pintar(); } });
+  pintar();
+})();
+
+// galeria do Apêndice B
+(() => {
+  const rochas = ["golden_storm","ipanema_beige","itaunas_white","nevada_black","san_francisco_green","santa_cecilia","shadow_white","siena_white","ubatuba_green","white_mirage","white_olympus"];
+  const mov = new Set(["golden_storm","san_francisco_green","shadow_white","white_mirage"]);
+  const itens = rochas.flatMap(r => ["forte","tipica"].map(v => [r, v]));
+  let i = 0;
+  const img = document.getElementById("gal-img"), tit = document.getElementById("gal-tit"), leg = document.getElementById("gal-leg");
+  img.dataset.clique = "1";
+  function pintar(){
+    const [r, v] = itens[i];
+    img.src = `midia/exemplos/exemplo_${r}_${v}.jpg`;
+    img.alt = `${r}, imagem ${v}`;
+    tit.textContent = `${r}${mov.has(r) ? " (movimentado)" : ""}`;
+    leg.textContent = `Imagem ${v === "forte" ? "forte" : "típica"} · ${i + 1} de ${itens.length}`;
+  }
+  img.addEventListener("click", e => { i = (i + (e.offsetX > img.clientWidth / 2 ? 1 : itens.length - 1)) % itens.length; pintar(); });
+  pintar();
+})();
+</script>
+</body>
+</html>
