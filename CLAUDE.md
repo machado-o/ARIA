@@ -100,7 +100,16 @@ auditoria_secundarias.py <respostas.json>  # análises exploratórias de um aval
 auditoria_concordancia.py      # kappa por grupo, discordâncias, ordem dos braços (os dois avaliadores)
 auditoria_bootstrap_chapas.py  # robustez: ICs sorteando chapas (Rao-Wu) e em dois estágios; exploratória
 auditoria_preparar.py --atualizar-app   # só troca o aplicativo do pacote e refaz o .zip
+notas_defesa.py                # roteiro.md da defesa → midia/notas.js (fala do modo apresentador)
+verificar_apresentador.py      # apresentação + modo apresentador num Chrome sem janela (playwright)
 ```
+
+- Defesa: a apresentação é `apresentações/defesa/index.html`; a tecla **P** abre o modo apresentador
+  (`apresentador.html` + `espelho.js`). A fala sai do `roteiro.md`: **depois de editar o roteiro ou
+  tirar/pôr slide, rodar o `notas_defesa.py`** (ele recusa se o número de falas não bater com o de
+  slides, e o apresentador avisa se ficou fora de compasso). O `verificar_apresentador.py` usa o
+  Chrome instalado (`channel="chrome"`) e o `pip install playwright` no `.venv`; o
+  `test_notas_defesa.py` roda sem pytest.
 
 - `figuras_regra_autor.py` grava em `apresentações/jacitec/` (figuras + `regra_x_autor.csv`) e
   precisa do `_cache/`. Na máquina sem cache, capturar cada litologia no calibrador antes.

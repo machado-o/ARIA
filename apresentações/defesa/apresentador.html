@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ARIA · apresentador</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<!--
+  Tela do apresentador: abre pela tecla P no index.html (não por duplo clique).
+  Recebe o estado da janela do projetor (espelho.js) e o repassa às duas miniaturas, que são a própria
+  apresentação em ?modo=miniatura. A fala vem de midia/notas.js, gerado do roteiro.md por
+  AI/SAM/notas_defesa.py. O fundo é sempre escuro: a banca não vê esta tela, e um monitor claro na mesa
+  ilumina quem apresenta numa sala escura.
+-->
+<style>
+  :root{
+    --bg:#0e1013; --bg2:#171a1f; --linha:rgba(255,255,255,.12); --tx:#ECECE7; --tx2:#A7ADB3; --tx3:#6f767d;
+    --teal:#34D6C8; --amber:#E0913A; --fala:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--tx);font-family:"Public Sans",system-ui,sans-serif;overflow:hidden}
+  body{display:grid;grid-template-rows:minmax(0,56fr) minmax(0,44fr) auto;gap:14px;padding:14px 18px 0}
+  .topo{display:grid;grid-template-columns:3fr 2fr;gap:18px;min-height:0}
+  .quadro{display:flex;flex-direction:column;min-height:0}
+  .rot{font-size:15px;letter-spacing:.06em;color:var(--tx2);margin-bottom:8px;font-weight:600;white-space:nowrap}
+  .rot .corte.alerta{color:var(--amber)}
+  iframe{flex:1;min-height:0;width:100%;border:1px solid var(--linha);border-radius:6px;background:#000}
+  #mini-prox{pointer-events:none}
+  .fala{background:var(--bg2);border:1px solid var(--linha);border-radius:6px;padding:16px 24px;overflow:auto;position:relative}
+  #fala-tit{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:calc(var(--fala) * 1.12);margin-bottom:8px;padding-right:140px}
+  #fala-txt{font-size:var(--fala);line-height:1.5}
+  #gerado{position:absolute;right:16px;top:12px;font-size:12px;color:var(--tx3)}
+  .aviso{display:none;background:#5a2a12;color:#ffd9b8;padding:8px 14px;border-radius:4px;font-size:16px;margin-bottom:10px}
+  .aviso.on{display:block}
+  #aviso-sala{position:fixed;left:18px;right:18px;top:8px;z-index:5;margin:0}
+  .rodape{display:flex;align-items:center;gap:22px;padding:10px 4px 12px;border-top:1px solid var(--linha);font-size:17px;color:var(--tx2)}
+  .atalhos{margin-left:auto;color:var(--tx3);font-size:13px;white-space:nowrap}
+  #relogio-botao{background:none;border:1px solid var(--linha);color:var(--tx);border-radius:4px;font:inherit;font-size:15px;
+    width:42px;padding:4px 0;cursor:pointer}
+  #decorrido{font-size:28px;color:var(--tx);font-weight:600}
+  #decorrido,#faltam,#hora{font-variant-numeric:tabular-nums}
+  #faltam.estouro,#ritmo.atrasado{color:var(--amber)}
+  #hora{color:var(--tx3)}
+  #lista{position:fixed;inset:0;z-index:10;background:rgba(14,16,19,.97);padding:28px 36px;display:none;overflow:auto}
+  #lista.on{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-content:start}
+  #lista h3{font-family:"Newsreader",Georgia,serif;font-size:24px;margin-bottom:10px;color:var(--tx2)}
+  #lista button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linha);
+    color:var(--tx);font:inherit;font-size:17px;padding:7px 4px;cursor:pointer}
+  #lista button:hover,#lista button:focus-visible{color:var(--teal);outline:none}
+  #lista button.on{color:var(--teal);font-weight:600}
+  #lista .dica{grid-column:1 / -1;color:var(--tx3);font-size:14px}
+</style>
+</head>
+<body>
+<p class="aviso" id="aviso-sala">Projetor desconectado: a janela da apresentação foi fechada ou não responde.
+  Abra o index.html e aperte P (esta tela não funciona aberta sozinha).</p>
+
+<div class="topo">
+  <div class="quadro"><p class="rot" id="rot-atual">AGORA</p><iframe id="mini-atual" src="index.html?modo=miniatura" title="slide atual"></iframe></div>
+  <div class="quadro"><p class="rot" id="rot-prox">PRÓXIMO</p><iframe id="mini-prox" src="index.html?modo=miniatura" title="próximo slide" tabindex="-1"></iframe></div>
+</div>
+
+<div class="fala">
+  <span id="gerado"></span>
+  <p class="aviso" id="aviso-roteiro">O roteiro não bate com os slides: rode o notas_defesa.py (em AI/SAM) depois de mudar o roteiro.md ou os slides.</p>
+  <p id="fala-tit"></p>
+  <div id="fala-txt"></div>
+</div>
+
+<div class="rodape">
+  <button id="relogio-botao" title="Inicia, pausa e retoma (tecla I)">▶</button>
+  <span id="decorrido">00:00</span>
+  <span id="faltam"></span>
+  <span id="ritmo"></span>
+  <span id="hora"></span>
+  <span class="atalhos">→ ← avançar/voltar · A anexos e slides · + − letra · I relógio · R zera · T tema · F tela cheia</span>
+</div>
+
+<div id="lista">
+  <div><h3>Slides</h3><div id="lista-slides"></div></div>
+  <div><h3>Anexos</h3><div id="lista-anexos"></div></div>
+  <p class="dica">Clique para ir. Num anexo, ← ou o “← voltar” do slide volta para onde você estava. Esc fecha.</p>
+</div>
+
+<script src="midia/notas.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fAtual = $("mini-atual"), fProx = $("mini-prox");
+  const NOTAS = window.NOTAS || null;
+  let sala = window.opener || null;                    // a janela do projetor, que abriu esta
+  let estadoSala = null, proxEstado = null, indice = null, roteiroOk = false, contato = Date.now();
+
+  const enviarSala = m => { if (sala && !sala.closed) sala.postMessage(m, "*"); };
+  const enviarMini = (f, m) => { if (f.contentWindow) f.contentWindow.postMessage(m, "*"); };
+
+  // ------------------------------------------------ consultas
+  const principais = () => indice ? indice.filter(s => !s.anexo) : [];
+  function numero(id){ const i = principais().findIndex(s => s.id === id); return i < 0 ? null : i + 1; }
+  function fala(id){ return roteiroOk ? NOTAS.falas[id] || null : null; }
+  function tituloDe(id){ const s = indice && indice.find(x => x.id === id); return s ? s.titulo : id; }
+
+  function conferirRoteiro(){
+    const ids = principais().map(s => s.id);
+    roteiroOk = !!NOTAS && JSON.stringify(Object.keys(NOTAS.falas)) === JSON.stringify(ids);
+    $("aviso-roteiro").classList.toggle("on", !roteiroOk);
+    $("gerado").textContent = NOTAS ? "fala gerada em " + NOTAS.gerado_em : "";
+  }
+
+  // ------------------------------------------------ pintura
+  function pintarAtual(){
+    if (!estadoSala || !indice) return;
+    const id = estadoSala.id, n = numero(id), f = fala(id);
+    $("rot-atual").textContent = n ? `AGORA · ${n} de ${principais().length}` : "AGORA · anexo";
+    $("fala-tit").textContent = n ? (f ? `${f.n}. ${f.titulo}` : "") : tituloDe(id);
+    $("fala-txt").textContent = n ? (f ? f.texto : "") : "Anexo. Para voltar: ← ou o “← voltar” do slide.";
+    $("fala-tit").hidden = $("fala-txt").hidden = !!n && !roteiroOk;
+    document.querySelectorAll("#lista button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  }
+  function pintarProx(){
+    if (!estadoSala || !proxEstado || !indice) return;
+    const a = estadoSala, p = proxEstado, rot = $("rot-prox");
+    rot.replaceChildren();
+    if (p.id === a.id && p.passo === a.passo) rot.append(numero(a.id) ? "PRÓXIMO · fim" : "PRÓXIMO · anexo: use ← voltar");
+    else if (p.id === a.id) rot.append(`PRÓXIMO · ${numero(a.id)}, próximo clique`);
+    else {
+      rot.append(`PRÓXIMO · ${numero(p.id) || tituloDe(p.id)}`);
+      const f = fala(p.id);
+      if (f && f.corte) { const c = document.createElement("span"); c.className = "corte"; c.textContent = " ✂"; rot.append(c); }
+    }
+    pintarRelogio();
+  }
+  function montarLista(){
+    const botao = (id, txt) => { const b = document.createElement("button"); b.dataset.id = id; b.textContent = txt; return b; };
+    $("lista-slides").replaceChildren(...principais().map((s, i) => {
+      const f = fala(s.id);
+      return botao(s.id, `${i + 1}. ${f ? f.titulo : s.titulo}${f && f.corte ? " ✂" : ""}`);
+    }));
+    $("lista-anexos").replaceChildren(...indice.filter(s => s.anexo).map(s => botao(s.id, s.titulo)));
+  }
+  const listaAberta = () => $("lista").classList.contains("on");
+  function abrirLista(){ $("lista").classList.add("on"); const b = $("lista").querySelector("button.on") || $("lista").querySelector("button"); if (b) b.focus(); }
+  function fecharLista(){ $("lista").classList.remove("on"); document.activeElement && document.activeElement.blur(); }
+  $("lista").addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]");
+    if (b) { enviarSala({tipo: "cmd", cmd: "ir", id: b.dataset.id}); fecharLista(); }
+  });
+
+  // ------------------------------------------------ sincronia
+  function sincronizar(){
+    if (!estadoSala) return;
+    enviarMini(fAtual, {tipo: "aplicar", estado: estadoSala});
+    enviarMini(fProx, {tipo: "aplicar", estado: estadoSala, avancar: true});
+    pintarAtual();
+  }
+  addEventListener("message", e => {
+    const m = e.data;
+    if (!m || !m.tipo) return;
+    if (e.source === fAtual.contentWindow) {
+      if (m.tipo === "indice") { indice = m.slides; conferirRoteiro(); montarLista(); sincronizar(); }
+      else if (m.tipo === "clique") { enviarSala(m); enviarMini(fAtual, m); }   // vale na sala e na miniatura
+      else if (m.tipo === "tecla") tecla(m.key);
+    } else if (e.source === fProx.contentWindow) {
+      if (m.tipo === "indice") sincronizar();          // a miniatura do próximo (re)carregou
+      else if (m.tipo === "estado" && m.resposta) { proxEstado = m.estado; pintarProx(); }
+    } else if (e.source && (m.tipo === "estado" || m.tipo === "clique")) {
+      sala = e.source; contato = Date.now();
+      $("aviso-sala").classList.remove("on");
+      if (m.tipo === "estado") { estadoSala = m.estado; sincronizar(); }
+      else enviarMini(fAtual, m);                      // clique feito direto no projetor
+    }
+  });
+  function ola(){
+    enviarSala({tipo: "ola"});
+    $("aviso-sala").classList.toggle("on", !sala || sala.closed || Date.now() - contato > 3000);
+  }
+  setInterval(ola, 1000);
+  ola();
+
+  // ------------------------------------------------ relógio (parado até a tecla I; guardado para sobreviver a um F5)
+  const VALIDADE_MS = 3 * 3600 * 1000;                 // guardado há mais que isso é de um ensaio: começa do zero
+  let rel = (() => {
+    try { const r = JSON.parse(localStorage.getItem("aria-relogio")); if (r && Date.now() - r.salvo_em < VALIDADE_MS) return r; } catch (e) {}
+    return {acumulado_s: 0, inicio_ms: null};
+  })();
+  const guardar = () => { try { localStorage.setItem("aria-relogio", JSON.stringify({...rel, salvo_em: Date.now()})); } catch (e) {} };
+  const decorrido = () => rel.acumulado_s + (rel.inicio_ms ? (Date.now() - rel.inicio_ms) / 1000 : 0);
+  function alternarRelogio(){
+    rel = rel.inicio_ms ? {acumulado_s: decorrido(), inicio_ms: null} : {acumulado_s: rel.acumulado_s, inicio_ms: Date.now()};
+    guardar(); pintarRelogio();
+  }
+  function zerarRelogio(){ rel = {acumulado_s: 0, inicio_ms: null}; guardar(); pintarRelogio(); }
+  const mmss = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  // tempo planejado até o começo do slide: blocos anteriores + a parte do bloco já passada, em segundos
+  function ritmo(decorrido_s, id){
+    if (!roteiroOk || !numero(id)) return null;
+    let antes = 0;
+    for (const b of NOTAS.blocos) {
+      const i = b.ids.indexOf(id);
+      if (i >= 0) { const plano_s = (antes + b.min * i / b.ids.length) * 60; return {bloco: b.nome, plano_s, diff_s: decorrido_s - plano_s}; }
+      antes += b.min;
+    }
+    return null;
+  }
+  function pintarRelogio(){
+    const d = Math.floor(decorrido()), resta = (NOTAS ? NOTAS.total_min : 25) * 60 - d;
+    $("decorrido").textContent = mmss(d);
+    $("relogio-botao").textContent = rel.inicio_ms ? "❚❚" : "▶";
+    $("faltam").textContent = resta >= 0 ? "faltam " + mmss(resta) : "+" + mmss(-resta);
+    $("faltam").classList.toggle("estouro", resta < 0);
+    $("hora").textContent = new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
+    const r = estadoSala && ritmo(d, estadoSala.id), atrasado = !!r && r.diff_s >= 60;
+    $("ritmo").textContent = !estadoSala ? "" : !r ? (numero(estadoSala.id) ? "" : "anexo")
+      : `${r.bloco}: ` + (Math.abs(r.diff_s) < 60 ? "no ritmo"
+        : `${Math.floor(Math.abs(r.diff_s) / 60)} min ${r.diff_s > 0 ? "atrasado" : "adiantado"}`);
+    $("ritmo").classList.toggle("atrasado", atrasado);
+    const corte = document.querySelector("#rot-prox .corte");
+    if (corte) corte.classList.toggle("alerta", atrasado);
+    if (rel.inicio_ms) guardar();
+  }
+  $("relogio-botao").addEventListener("click", e => { alternarRelogio(); e.currentTarget.blur(); });
+  setInterval(pintarRelogio, 250);
+  pintarRelogio();
+
+  // ------------------------------------------------ teclas
+  const AVANCAR = ["ArrowRight", " ", "PageDown", "Enter"], RECUAR = ["ArrowLeft", "PageUp", "Backspace"];
+  function fonte(passo){
+    let px = +(localStorage.getItem("aria-fala-px") || 26);
+    px = Math.min(48, Math.max(16, px + passo));
+    try { localStorage.setItem("aria-fala-px", px); } catch (e) {}
+    document.documentElement.style.setProperty("--fala", px + "px");
+  }
+  fonte(0);
+  function tecla(k){
+    if (listaAberta()) { if (k === "Escape" || k === "a" || k === "A") { fecharLista(); return true; } return false; }
+    const ps = principais();
+    if (AVANCAR.includes(k)) enviarSala({tipo: "cmd", cmd: "avancar"});
+    else if (RECUAR.includes(k)) enviarSala({tipo: "cmd", cmd: "recuar"});
+    else if (k === "Home" && ps.length) enviarSala({tipo: "cmd", cmd: "ir", id: ps[0].id});
+    else if (k === "End" && ps.length) enviarSala({tipo: "cmd", cmd: "ir", id: ps[ps.length - 1].id});
+    else if (k === "a" || k === "A") abrirLista();
+    else if (k === "+" || k === "=") fonte(2);
+    else if (k === "-" || k === "_") fonte(-2);
+    else if (k === "t" || k === "T") enviarSala({tipo: "cmd", cmd: "tema"});
+    else if (k === "i" || k === "I") alternarRelogio();
+    else if (k === "r" || k === "R") zerarRelogio();
+    else if (k === "f" || k === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else return false;
+    return true;
+  }
+  addEventListener("keydown", e => { if (tecla(e.key)) e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

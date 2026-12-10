@@ -1,7 +1,11 @@
-# Roteiro da defesa (09/12/2026, 15h)
+# Roteiro da defesa (14/12/2026, 13h)
 
 O que se espera dizer em cada slide. É um ponto de partida para ensaiar, não um texto para ler:
 fale com as suas palavras. Os números conferem com o texto (`AI/SAM/verificar_fatos.py`).
+
+**Modo apresentador:** a fala que aparece na tela do apresentador (tecla P) sai daqui, um parágrafo
+`**N. Título.**` por slide, na ordem dos slides; os blocos `## … (≈ N min)` e a linha **Tempo** dão o
+ritmo, e ✂ marca o que dá para cortar. Depois de editar, rodar `AI/SAM/notas_defesa.py`.
 
 **Tempo:** 25 minutos para 29 slides dá menos de 1 minuto por slide. Os blocos abaixo têm um tempo
 sugerido; se estourar, os candidatos a corte estão marcados com ✂.

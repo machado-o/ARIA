@@ -13,7 +13,8 @@ versão anterior a esta reorganização é a do commit `fb24729`.
 
 ## Por onde retomar
 
-➡️ **Próximo (desde 07/12/2026): preparar a defesa, em 09/12/2026 às 15h.** O texto foi
+➡️ **Próximo (desde 07/12/2026): preparar a defesa, em 14/12/2026 às 13h** (adiada de 09/12, 15h;
+informado em 10/12). O texto foi
 entregue à banca (confirmado pelo Henrique em 07/12). Edições no texto ficam
 para depois da defesa (decisão do Henrique, 07/12): as melhorias abertas abaixo esperam até lá.
 Para a defesa, rever a *Leitura de banca* (item 6 da revisão em sessões) e preparar a resposta
@@ -23,6 +24,16 @@ setas para navegar), com o roteiro em `apresentações/defesa/roteiro.md`. Figur
 `AI/SAM/figuras_defesa.py`, `figuras_defesa_qualitativas.py` e `videos_defesa.py`; os números do
 slide se conferem com `AI/SAM/verificar_fatos.py`. Em aberto (08/12): decidir se o vídeo da
 auditoria (slide 19) fica ou volta para a figura; revisão final dos slides.
+A versão preparada para 09/12 está guardada em `apresentações/defesa/versao-09-12.html` (usa as mesmas
+`midia/` e `fontes/`; a cópia exata, com as figuras daquele dia, é o commit `ae103db`). O número do
+rodapé dos slides é automático (posição do slide), desde 10/12.
+**Modo apresentador (10/12):** no `index.html`, a tecla **P** abre a tela do apresentador (slide atual
+e próximo, fala do roteiro, relógio com ritmo no rodapé: **I** inicia/pausa, **R** zera; **A** lista de
+slides e anexos). No dia: abrir o `index.html` no monitor, P, arrastar a apresentação para o projetor
+e apertar F; conduzir pela tela do apresentador. **Testar antes, no PC da sala, o Win+P → Estender**
+(é a única parte que não deu para testar daqui). Depois de mexer no roteiro ou nos slides, rodar
+`AI/SAM/notas_defesa.py`. Desenho e plano em `docs/superpowers/specs/2026-12-10-modo-apresentador-design.md`
+e `docs/superpowers/plans/2026-12-10-modo-apresentador.md`.
 
 **Plano do Henrique (22/11/2026), nesta ordem:**
 
@@ -34,7 +45,8 @@ auditoria (slide 19) fica ou volta para a figura; revisão final dos slides.
 4. o Henrique faz os julgamentos dele na auditoria.
 
 **Prazos:** versão escrita para a banca em **03/12/2026** (o Rafael adiou de 02/12);
-defesa em **09/12/2026, às 15h** (confirmada em 30/11). Publicação até fevereiro de 2027 (informada em
+defesa em **14/12/2026, às 13h** (era 09/12, 15h, confirmada em 30/11; adiada, informado em 10/12).
+Publicação até fevereiro de 2027 (informada em
 19/11).
 
 **Ideias e análises da sessão de 25/11:** ver [`reflexao.md`](reflexao.md), seção 12 (próximos
@@ -73,8 +85,8 @@ coisas como defeito do que ele. Não se confirmou: ela respondeu "sim" em 121, e
 
 - [X] **Resultado do experimento** (01/12): H1 refutada, com número no texto, no resumo, no
   abstract e na conclusão.
-- [X] **Data da defesa** (30/11): envio à banca em 03/12 (adiado de 02/12), defesa em **09/12/2026**. O `\approvaldate`
-  já está em 09/12; a folha de aprovação segue comentada até a defesa.
+- [X] **Data da defesa** (30/11): envio à banca em 03/12 (adiado de 02/12), defesa em **09/12/2026**, adiada para **14/12/2026, às 13h** (informado em 10/12). O
+  `\approvaldate` está em 14/12; a folha de aprovação segue comentada até a defesa.
 - [X] **Título definitivo** (30/11): o do `macros.tex`.
 - [X] **`white stain`**: sem frase no texto (30/11). Resposta do Henrique para a banca: ao testá-la
   na calibração viu que era uma boa sonda, mas não para a `san_francisco_green`.
