@@ -169,12 +169,21 @@ def sincronia(ctx) -> None:
     sala.evaluate("ARIA.mostrar('s13')")
     checar("próximo no 13 é o 13 com um passo a mais", esperar(lambda: prox.evaluate(VISTO) == ["s13", 1]),
            prox.evaluate(VISTO))
-    checar("rótulos e fala do 13", esperar(lambda: texto(ap, "#rot-atual") == "AGORA · 13 de 29")
+    checar("rótulos e fala do 13", esperar(lambda: texto(ap, "#rot-atual") == "13 de 29")
            and texto(ap, "#fala-tit").startswith("13. A regra do joelho.")
            and "(quatro cliques)" in texto(ap, "#fala-txt"),
            (texto(ap, "#rot-atual"), texto(ap, "#fala-tit")))
+    caixas = ap.evaluate("""() => ['#mini-atual', '#mini-prox'].map(s => {
+        const r = document.querySelector(s).getBoundingClientRect(); return [r.width, r.height]; })""")
+    (wa, ha), (wp, hp) = caixas
+    checar("miniaturas em 16:9 (sem faixa preta) e o próximo bem menor que o atual",
+           abs(wa / ha - 16 / 9) < 0.02 and abs(wp / hp - 16 / 9) < 0.02 and wp < 0.6 * wa, caixas)
+    checar("a indicação de cena da fala tem cor própria",
+           texto(ap, "#fala-txt .cena") == "(quatro cliques)", texto(ap, "#fala-txt .cena"))
+    checar("o roteiro marca a parte do slide atual",
+           esperar(lambda: "Como o sistema funciona" in texto(ap, "#roteiro .on")), texto(ap, "#roteiro .on"))
     sala.evaluate("ARIA.mostrar('s14')")
-    checar("o próximo do 14 é o 15, marcado com ✂", esperar(lambda: texto(ap, "#rot-prox") == "PRÓXIMO · 15 ✂"),
+    checar("o próximo do 14 é o 15, marcado com ✂", esperar(lambda: texto(ap, "#rot-prox") == "15 ✂ dá para cortar"),
            texto(ap, "#rot-prox"))
     sala.evaluate("ARIA.mostrar('s28')")
     checar("no último slide o próximo é o fim", esperar(lambda: "fim" in texto(ap, "#rot-prox")), texto(ap, "#rot-prox"))
@@ -228,7 +237,7 @@ def sincronia(ctx) -> None:
     ap.reload()
     ap.wait_for_load_state("load")
     checar("depois de F5 no apresentador, ele se reencontra com a sala",
-           esperar(lambda: texto(ap, "#rot-atual") == f"AGORA · {int(sala.evaluate(VISTO)[0][1:])} de 29"),
+           esperar(lambda: texto(ap, "#rot-atual") == f"{int(sala.evaluate(VISTO)[0][1:])} de 29"),
            (texto(ap, "#rot-atual"), sala.evaluate(VISTO)))
     onde = sala.evaluate(VISTO)[0]
     ap.keyboard.press("ArrowRight")
@@ -271,7 +280,7 @@ def relogio(ctx) -> None:
                     else f"localStorage.setItem('aria-relogio', JSON.stringify({relogio_js}))")
         ap.reload()
         ap.wait_for_load_state("load")
-        esperar(lambda: texto(ap, "#rot-atual").startswith("AGORA ·") and texto(ap, "#rot-atual") != "AGORA")
+        esperar(lambda: texto(ap, "#rot-atual") != "")
 
     def no(slide: str, passo: int = 0) -> None:
         sala.evaluate(f"ARIA.aplicar({{id: '{slide}', passo: {passo}, tema: 'escuro'}})")
@@ -322,7 +331,7 @@ def relogio(ctx) -> None:
     recarregar("{acumulado_s: 534, inicio_ms: null, salvo_em: Date.now()}")
     no("s13", 4)
     checar("no ritmo, o ✂ do próximo fica discreto",
-           esperar(lambda: texto(ap, "#rot-prox") == "PRÓXIMO · 14 ✂") and not ap.evaluate(alerta), texto(ap, "#rot-prox"))
+           esperar(lambda: texto(ap, "#rot-prox") == "14 ✂ dá para cortar") and not ap.evaluate(alerta), texto(ap, "#rot-prox"))
     recarregar("{acumulado_s: 700, inicio_ms: null, salvo_em: Date.now()}")
     no("s13", 4)
     checar("atrasado, o ✂ do próximo acende", esperar(lambda: ap.evaluate(alerta)), texto(ap, "#ritmo"))
