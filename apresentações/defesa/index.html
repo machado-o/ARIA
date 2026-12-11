@@ -538,7 +538,7 @@
     <figure><img class="foto" src="midia/chapas/siena_white_414_original.jpg" alt="Chapa original" style="width:100%"><figcaption class="rot" style="margin-top:6px">original</figcaption></figure>
     <figure><img class="foto" src="midia/chapas/siena_white_414_julgadas.jpg" alt="Marcações julgadas pela avaliadora" style="width:100%"><figcaption class="rot" style="margin-top:6px"><span style="color:var(--verde)">aceita</span> · <span style="color:#FF5A5A">recusada</span> pela avaliadora</figcaption></figure>
   </div>
-  <p style="margin-top:24px">A avaliadora aceitou <b>17 das 19</b> marcações sorteadas desta chapa. É o <b>melhor caso</b> entre as chapas com mais de dez marcações julgadas, não o típico: no geral, 29%. Mostra até onde o método chega quando a palavra acerta o que a rocha tem.</p>
+  <p style="margin-top:24px">A avaliadora aceitou <b>17 das 19</b> marcações sorteadas desta chapa. É o <b>melhor caso</b> entre as chapas com mais de dez marcações julgadas, não o típico: no geral, 29%.</p>
   <div class="rodape"><span>siena_white, test/414.JPG, da amostra da auditoria. Julgamento da avaliadora</span><span class="n"></span></div>
 </section>
 
@@ -923,7 +923,7 @@
   const g3 = el(sv, "g", {"data-passo": 3});
   el(g3, "line", {x1: X(xi), y1: Y(yi), x2: X(xi - d), y2: Y(yi - d), stroke: "var(--teal)", "stroke-width": 2.5});
   el(g3, "circle", {cx: X(xi), cy: Y(yi), r: 9, fill: "var(--teal)"});
-  el(g3, "text", {x: X(xi) + 16, y: Y(yi) - 12, fill: "var(--teal)", "font-size": 22, "font-family": "Public Sans", "font-weight": 600}, "joelho: " + J.t_regra.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
+  el(g3, "text", {x: X(xi) - 16, y: Y(yi) + 36, "text-anchor": "end", fill: "var(--teal)", "font-size": 22, "font-family": "Public Sans", "font-weight": 600}, "joelho: " + J.t_regra.toLocaleString("pt-BR", {minimumFractionDigits: 4}));
   const lt = Math.log(J.t[0]), ln_ = Math.log(J.t[J.t.length - 1]), xa = (Math.log(J.t_autor) - lt) / (ln_ - lt);
   const g4 = el(sv, "g", {"data-passo": 4});
   el(g4, "line", {x1: X(xa), y1: Y(0), x2: X(xa), y2: Y(1), stroke: "var(--amber)", "stroke-width": 2});
@@ -946,7 +946,7 @@
   circ(xt, RT, "var(--tx)"); circ(xt, r(B.regra_autor), "var(--tx2)"); circ(xt, r(B.autor), "var(--teal)");
   const leg = [["Único", B.unico, "var(--cinza)"], ["Regra-todas", B.regra_todas, "var(--tx)"], ["Regra-autor", B.regra_autor, "var(--tx2)"], ["Ajustado", B.autor, "var(--teal)"]];
   leg.forEach(([nome, n, cor], j) => {
-    el(sb, "rect", {x: 540, y: 92 + j * 46, width: 16, height: 16, fill: cor});
+    el(sb, "rect", {x: 541, y: 93 + j * 46, width: 14, height: 14, fill: cor, "fill-opacity": .25, stroke: cor, "stroke-width": 2, ...(j === 0 ? {"stroke-dasharray": "4 3"} : {})});
     el(sb, "text", {x: 566, y: 106 + j * 46, fill: "var(--tx)", "font-size": 19, "font-family": "Public Sans"}, nome);
     el(sb, "text", {x: 790, y: 106 + j * 46, fill: "var(--tx2)", "font-size": 19, "font-family": "Public Sans", "text-anchor": "end"}, br(n));
   });
