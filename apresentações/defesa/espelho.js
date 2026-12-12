@@ -92,6 +92,7 @@
       if (m.cmd === "avancar") ARIA.avancar();
       else if (m.cmd === "recuar") ARIA.recuar();
       else if (m.cmd === "tema") ARIA.trocarTema();
+      else if (m.cmd === "video") ARIA.video(m.acao);
       else if (m.cmd === "ir") ARIA.irPara(m.id);
     }
   });

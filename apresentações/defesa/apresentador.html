@@ -147,6 +147,7 @@
     <span><kbd>+</kbd><kbd>−</kbd>letra</span>
     <span><kbd>I</kbd>relógio</span>
     <span><kbd>R</kbd>zera</span>
+    <span><kbd>,</kbd><kbd>.</kbd><kbd>K</kbd>vídeo</span>
     <span><kbd>T</kbd>tema</span>
     <span><kbd>F</kbd>tela cheia</span>
   </span>
@@ -369,6 +370,7 @@
     else if (k === "+" || k === "=") fonte(2);
     else if (k === "-" || k === "_") fonte(-2);
     else if (k === "t" || k === "T") enviarSala({tipo: "cmd", cmd: "tema"});
+    else if ([",", ".", "k", "K"].includes(k)) enviarSala({tipo: "cmd", cmd: "video", acao: k});
     else if (k === "i" || k === "I") alternarRelogio();
     else if (k === "r" || k === "R") zerarRelogio();
     else if (k === "f" || k === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();

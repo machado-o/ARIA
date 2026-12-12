@@ -23,9 +23,25 @@ A apresentação está em `apresentações/defesa/index.html` (abrir no navegado
 setas para navegar), com o roteiro em `apresentações/defesa/roteiro.md`. Figuras e vídeos saem de
 `AI/SAM/figuras_defesa.py`, `figuras_defesa_qualitativas.py` e `videos_defesa.py`; os números do
 slide se conferem com `AI/SAM/verificar_fatos.py`. **Revisão final feita (11/12):** o vídeo da
-auditoria (slide 19) fica; os 29 slides ficam (nenhum ✂ vai para os anexos: o corte é ao vivo, se o
-relógio do apresentador avisar atraso). Corrigidos o texto do slide 25 encostando no rodapé, o rótulo
-do joelho sobre a linha do autor (slide 13) e a legenda do slide 18. Falta ensaiar cronometrado.
+auditoria fica. **Rodada do Henrique (11/12):** títulos curtos (de tema, não de frase), menos texto,
+animação do caminho dataset → litotipo → máscaras (novo slide 7), classificador em dois slides
+(configuração e resultado); agora são 31 slides. **Próximo:** o Henrique grava uma passada falando
+"slide N" a cada troca; a transcrição (faster-whisper no `.venv`) dá a fala e o tempo por slide, e é
+dela que saem os cortes (decisão dele) e o `roteiro.md` com as palavras dele. O roteiro atual só ganhou
+falas provisórias para os slides novos. O `verificar_apresentador.py` tem números do deck antigo
+(29 slides, joelho no 13): atualizar quando os slides estabilizarem.
+**Vídeo do calibrador refeito (11/12, 70 s):** barra lateral (sondas em exame, sonda exploratória),
+Descoberta, Limiar e Fechar; sai de `videos_defesa.py calibrador`, sem tocar em Capturar, Adicionar
+ou Salvar. Todo vídeo tem agora uma barra clicável embaixo e as teclas `,` (−5 s), `.` (+5 s) e `K`
+(pausa), que funcionam também pela tela do apresentador.
+**Animação do slide 7 (11–12/12):** banco de dados → classificador → 5 litotipos (cada quadro com
+"SAM3" e as sondas calibradas, na cor das máscaras) → pilhas de chapas marcadas. Miniaturas e sondas
+saem do `fluxo_defesa.py` (7 chapas por litotipo: 4 de calibração + 3 do teste). Fala combinada: a
+animação mostra a **arquitetura**; no experimento o litotipo veio da pasta do dataset, não do
+Xception; é **um** SAM3 configurado por litotipo; as marcações viram treino do Aluno (futuro).
+**Ainda a fazer:** fala do vídeo do calibrador no `roteiro.md` (agora 70 s) e as explicações
+adiadas de 11/12 (joelho frase a frase, slide 15, "a regra não sabe o que é defeito", slide 24,
+recall do Único = 81,7%, pesquisa sobre varredura offline do limiar, como dizer o resultado da H1).
 A versão preparada para 09/12 está guardada em `apresentações/defesa/versao-09-12.html` (usa as mesmas
 `midia/` e `fontes/`; a cópia exata, com as figuras daquele dia, é o commit `ae103db`). O número do
 rodapé dos slides é automático (posição do slide), desde 10/12.

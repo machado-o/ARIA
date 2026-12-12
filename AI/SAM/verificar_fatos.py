@@ -45,8 +45,6 @@ def esperados() -> list[tuple[str, str]]:
         ("34.630", "imagens do conjunto (3.2)"),
         ("24.128", "imagens da faixa A (3.2)"),
         ("45 de 45", "pares com o autor acima da regra (4.3)"),
-        ("3,15", "razão autor/regra nas movimentadas (4.3.2)"),
-        ("3,58", "razão autor/regra nas demais (4.3.2)"),
         ("0,71", "correlação dos limiares em log (5.1)"),
         ("420", "marcações julgadas (4.4)"),
         ("33 chapas", "amostra da auditoria (4.4)"),

@@ -161,13 +161,31 @@ def rock_viewer(rocha: str = "siena_white", cols: int = 5):
     shutil.rmtree(tmp)
 
 
+def rolar_em(page: Page, seletor_css: str, alvo, ms: int = 1600):
+    """Rolagem suave dentro de um contêiner (barra lateral ou área principal do Streamlit).
+    alvo: número (scrollTop), 'fim', ou um seletor CSS cujo elemento deve ficar perto do topo."""
+    page.evaluate("""([sel, alvo, ms]) => new Promise(ok => {
+      const sc = document.querySelector(sel), y0 = sc.scrollTop;
+      let y1 = alvo === 'fim' ? sc.scrollHeight - sc.clientHeight
+             : typeof alvo === 'number' ? alvo
+             : y0 + document.querySelector(alvo).getBoundingClientRect().top - sc.getBoundingClientRect().top - 40;
+      const t0 = performance.now(), ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+      const f = now => { const t = Math.min(1, (now - t0) / ms); sc.scrollTop = y0 + (y1 - y0) * ease(t);
+        t < 1 ? requestAnimationFrame(f) : ok(); };
+      requestAnimationFrame(f); })""", [seletor_css, alvo, ms])
+
+
 def calibrador(url: str = "http://localhost:8599", rocha: str = "siena_white"):
-    """A aba Limiar do calibrador na siena_white (sonda vein): regra, limiar baixo, limiar do autor.
+    """O calibrador na siena_white: barra lateral (sondas em exame e sonda exploratória), aba
+    Descoberta (as sondas sobre a chapa mais rica), aba Limiar (sonda vein: regra, limiar baixo,
+    limiar do autor) e aba Fechar (tabela e critério escrito).
     Precisa do calibrador rodando (`-m streamlit run calibrator.py --server.port 8599`). Só clica
-    em rocha, aba, slider e campo de valor: nunca em Capturar nem em Salvar, que gravam em disco."""
+    em rocha, abas, sliders, campos e na lista da biblioteca: nunca em Capturar, Adicionar nem
+    Salvar. O texto digitado na sonda exploratória é apagado antes de sair dela."""
     import json
     calib = json.loads((AQUI / "selectRocks" / rocha / "calibracao.json").read_text(encoding="utf-8"))["sondas"]["vein"]
     regra, autor = calib["limiar_regra"], calib["limiar_trabalho"]
+    SB, MAIN = "[data-testid=stSidebarContent]", "[data-testid=stMain]"
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
         page = nav.new_page(viewport={"width": VW, "height": VH})
@@ -182,8 +200,40 @@ def calibrador(url: str = "http://localhost:8599", rocha: str = "siena_white"):
         g.esperar(1200)
         x, y = centro(page, f"button:has-text('{rocha}') >> nth=0")
         mover(page, x, y, 40); g.esperar(300); page.mouse.click(x, y); g.esperar(2200)
+
+        # barra lateral: sondas em exame, cache e a sonda exploratória
+        page.mouse.move(VW * .12, VH * .5, steps=25)
+        rolar_em(page, SB, "fim", 1800); g.esperar(1500)
+        x, y = centro(page, "summary:has-text('sonda exploratória')")
+        mover(page, x, y, 30); g.esperar(300); page.mouse.click(x, y); g.esperar(900)
+        rolar_em(page, SB, "fim", 1000); g.esperar(1200)
+        x, y = centro(page, f"{SB} [data-baseweb=select] >> nth=0")
+        mover(page, x, y, 30); g.esperar(300); page.mouse.click(x, y); g.esperar(1800)   # a biblioteca
+        page.mouse.move(x, y + 90, steps=20); g.esperar(900)
+        page.keyboard.press("Escape"); g.esperar(700)
+        campo = page.locator(f"{SB} input[placeholder^='ex:']").first
+        x, y = centro(page, f"{SB} input[placeholder^='ex:']")
+        mover(page, x, y, 25); g.esperar(250); campo.click()
+        page.keyboard.type("quartz vein", delay=120); g.esperar(1500)
+        page.keyboard.press("Control+A"); page.keyboard.press("Backspace"); g.esperar(400)
+        page.mouse.move(VW * .6, VH * .5, steps=30); g.esperar(400)
+
+        # aba Descoberta: limiar de exploração e as sondas sobre a chapa mais rica
+        sl = page.locator("[role=slider]:visible").first
+        caixa = sl.locator("xpath=ancestor::div[@data-baseweb='slider']").first.bounding_box()
+        def explorar(v: float, ms: int = 1800):          # slider linear de 0,005 a 0,60
+            f = (v - 0.005) / (0.60 - 0.005)
+            xx, yy = caixa["x"] + f * caixa["width"], centro(page, "[role=slider] >> visible=true")[1]
+            mover(page, xx, yy, 35); g.esperar(200); page.mouse.click(xx, yy); g.esperar(ms)
+        explorar(0.30)
+        rolar_em(page, MAIN, 640, 2200); g.esperar(2200)               # vein, crack, stain
+        rolar_em(page, MAIN, 1000, 1800); g.esperar(1800)              # dark patches, light spot, scratch
+        rolar_em(page, MAIN, 0, 1600); g.esperar(500)
+        explorar(0.08, 1200)                                           # volta ao valor inicial
+
         x, y = centro(page, "[role=tab]:has-text('Limiar')")
         mover(page, x, y, 40); g.esperar(300); page.mouse.click(x, y); g.esperar(2000)
+        rolar_em(page, SB, 0, 1000); g.esperar(200)                  # o botão de recolher fica no topo
         page.mouse.move(VW * .12, VH * .3, steps=25)                # recolhe a barra lateral
         bt = page.locator("[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarCollapseButton]").first
         x, y = centro(page, "[data-testid=stSidebarCollapseButton] >> nth=0")
@@ -220,7 +270,15 @@ def calibrador(url: str = "http://localhost:8599", rocha: str = "siena_white"):
         valor_exato(regra)           # o slider parte do limiar da regra
         trilho(0.02, 3200)           # limiar baixo: a chapa alaga
         valor_exato(autor)           # o autor sobe até o que considera defeito
-        g.esperar(1200)
+        g.esperar(800)
+
+        # aba Fechar: regra × trabalho, contagens e o critério escrito (sem salvar)
+        rolar_em(page, MAIN, 0, 1400); g.esperar(300)
+        x, y = centro(page, "[role=tab]:has-text('Fechar')")
+        mover(page, x, y, 35); g.esperar(300); page.mouse.click(x, y); g.esperar(2600)
+        rolar_em(page, MAIN, "textarea", 2000); g.esperar(2200)
+        x, y = centro(page, "button:has-text('Salvar calibração')")
+        mover(page, x, y, 35); g.esperar(1500)
         g.parar()
         nav.close()
     g.mp4(MIDIA / "calibrador.mp4")

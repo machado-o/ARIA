@@ -101,6 +101,7 @@ auditoria_concordancia.py      # kappa por grupo, discordâncias, ordem dos bra�
 auditoria_bootstrap_chapas.py  # robustez: ICs sorteando chapas (Rao-Wu) e em dois estágios; exploratória
 auditoria_preparar.py --atualizar-app   # só troca o aplicativo do pacote e refaz o .zip
 notas_defesa.py                # roteiro.md da defesa → midia/notas.js (fala do modo apresentador)
+fluxo_defesa.py                # miniaturas da animação do slide 7 (midia/fluxo/), do cache, sem GPU
 verificar_apresentador.py      # apresentação + modo apresentador num Chrome sem janela (playwright)
 ```
 
