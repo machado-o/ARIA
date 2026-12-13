@@ -3,8 +3,9 @@
 // Dois papéis, pela URL:
 //   sala       (padrão) a janela que vai para o projetor. P abre o apresentador.html; os comandos dele
 //              chegam aqui e a apresentação avisa cada mudança de estado de volta.
-//   miniatura  (?modo=miniatura) a apresentação dentro do apresentador. Não toca vídeo, e cliques e
-//              teclas de verdade vão para o apresentador em vez de agir aqui.
+//   miniatura  (?modo=miniatura) a apresentação dentro do apresentador. Não toca vídeo por conta própria:
+//              a do slide atual segue o vídeo da sala, sem som, pelas mensagens "video"; a do próximo fica
+//              parada. Cliques e teclas de verdade vão para o apresentador em vez de agir aqui.
 //
 // As janelas conversam por postMessage (no file:// uma janela não pode mexer na outra). Toda mensagem
 // é {tipo, ...}; cliques viajam em coordenadas do slide (1600 × 900).
@@ -27,6 +28,7 @@
     const enviar = msg => parent.postMessage(msg, "*");
     let quieto = false;                                 // durante "aplicar e avançar", um aviso só, no fim
 
+    const tocar = HTMLMediaElement.prototype.play;     // guardado: só o vídeo que segue a sala o usa
     HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); };
     document.querySelectorAll("video").forEach(v => v.pause());
     const ajuda = document.getElementById("ajuda");
@@ -53,6 +55,14 @@
         quieto = false;
         enviar({tipo: "estado", estado: ARIA.estado(), resposta: true});
       } else if (m.tipo === "clique") repetirClique(m.x, m.y);
+      else if (m.tipo === "video") {                    // acompanha o vídeo da sala: corrige se fugir mais de 0,5 s
+        const s = document.querySelector(".slide.ativo"), v = s && s.id === m.id && s.querySelector("video");
+        if (!v) return;
+        v.muted = true;
+        if (Math.abs(v.currentTime - m.t) > 0.5) v.currentTime = m.t;
+        if (m.pausado) { if (!v.paused) v.pause(); }
+        else if (v.paused) tocar.call(v).catch(() => {});
+      }
     });
 
     // índice para a lista do apresentador; anexo leva o nome que tem nas listas de anexos (.indice)
@@ -106,6 +116,12 @@
   });
   addEventListener("click", e => { if (e.isTrusted) enviar({tipo: "clique", ...paraSlide(e)}); }, true);
   document.addEventListener("estado", e => enviar({tipo: "estado", estado: e.detail}));
+  // vídeo do slide atual: tempo e pausa para a miniatura do apresentador, quatro vezes por segundo
+  setInterval(() => {
+    if (!painel || painel.closed) return;
+    const s = document.querySelector(".slide.ativo"), v = s && s.querySelector("video");
+    if (v) enviar({tipo: "video", id: s.id, t: v.currentTime, pausado: v.paused});
+  }, 250);
   addEventListener("message", e => {
     const m = e.data;
     if (!m || !m.tipo || e.source === window) return;

@@ -260,7 +260,8 @@
     } else if (e.source === fProx.contentWindow) {
       if (m.tipo === "indice") sincronizar();          // a miniatura do próximo (re)carregou
       else if (m.tipo === "estado" && m.resposta) { proxEstado = m.estado; pintarProx(); }
-    } else if (e.source && (m.tipo === "estado" || m.tipo === "clique")) {
+    } else if (e.source && m.tipo === "video") enviarMini(fAtual, m);   // o vídeo da miniatura segue o da sala
+    else if (e.source && (m.tipo === "estado" || m.tipo === "clique")) {
       sala = e.source; contato = Date.now();
       $("aviso-sala").classList.remove("on");
       if (m.tipo === "estado") { estadoSala = m.estado; sincronizar(); }

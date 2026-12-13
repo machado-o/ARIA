@@ -205,8 +205,43 @@ def contornos(rocha: str = "siena_white", vaga: str = "descoberta", sonda: str =
     print(f"contornos: detecção {k} com {len(pecas)} pedaços (conf {s[k]:.3f})")
 
 
+def bracos_vaga(rocha: str = "siena_white", vaga: str = "descoberta") -> None:
+    """A chapa do slide do SAM3 (piso × limiar) sob os quatro braços, para o anexo.
+
+    Usa o cache das vagas da outra máquina (auditoria/_vagas_maquina2/), de onde saiu o
+    limiares.json: assim cada braço marca exatamente com os limiares da auditoria. O "limiar do
+    autor" do slide vem do cache desta máquina, por isso o braço Ajustado pode diferir por pouco.
+    """
+    import sam_cache
+    from auditoria_preparar import AUD, BRACOS, SONDAS, pertencimento
+    from figuras_regra_autor import desenhar
+    from sondas import cor
+    lim = json.loads((AUD / "limiares.json").read_text(encoding="utf-8"))
+    base = abrir(next((SELECT / rocha).glob(f"{vaga}.*")))
+    base = cv2.resize(base, (1100, round(base.shape[0] * 1100 / base.shape[1])), interpolation=cv2.INTER_AREA)
+    gravar(MIDIA / f"bracos_vaga_{rocha}_original.jpg", base)
+    dets = {}
+    for sonda in SONDAS:
+        arq = sam_cache.caminho_cache(AUD / "_vagas_maquina2" / rocha, vaga, sonda)
+        if arq.exists():
+            s, p = sam_cache.carregar(arq)
+            ok = sam_cache.indices_validos(p)
+            dets[sonda] = (s[ok], [p[i] for i in ok])
+    contagem = {}
+    for braco in BRACOS:
+        camadas, n = [], 0
+        for sonda, (s, p) in dets.items():
+            vis = [pp for x, pp in zip(s, p) if pertencimento(lim, rocha, sonda, float(x))[braco]]
+            camadas.append((vis, cor(sonda)))
+            n += len(vis)
+        contagem[braco] = n
+        gravar(MIDIA / f"bracos_vaga_{rocha}_{braco}.jpg", desenhar(base, camadas))
+    _js("bracos_vaga.js", "BRACOS_VAGA", {"rocha": rocha, "vaga": vaga, "sondas": list(dets), **contagem})
+    print(f"braços na vaga {rocha}/{vaga}: {contagem} (sondas no cache: {list(dets)})")
+
+
 FIGURAS = {"recortes": recortes, "joelho": joelho, "bracos": bracos, "piso_x_limiar": piso_x_limiar,
-           "white_superiore": white_superiore, "contornos": contornos}
+           "white_superiore": white_superiore, "contornos": contornos, "bracos_vaga": bracos_vaga}
 
 
 def main(nomes: list[str]) -> None:

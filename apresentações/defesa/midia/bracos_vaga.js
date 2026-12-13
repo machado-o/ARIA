@@ -1,0 +1,1 @@
+window.BRACOS_VAGA = {"rocha": "siena_white", "vaga": "descoberta", "sondas": ["vein", "crack", "Stain", "Dark patches", "light spot", "scratch", "white stain"], "unico": 548, "regra_todas": 430, "regra_autor": 79, "autor": 26};

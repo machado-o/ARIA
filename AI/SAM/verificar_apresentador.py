@@ -191,8 +191,9 @@ def sincronia(ctx) -> None:
     sala.evaluate("ARIA.mostrar('s19')")
     sala.wait_for_timeout(900)
     tocando = "!document.querySelector('#s19 video').paused"
-    checar("vídeo do 19 toca na sala e fica parado nas miniaturas",
-           sala.evaluate(tocando) and not atual.evaluate(tocando) and not prox.evaluate(tocando),
+    checar("vídeo do 19 toca na sala e na miniatura do atual (sem som); a do próximo fica parada",
+           esperar(lambda: sala.evaluate(tocando) and atual.evaluate(tocando)) and not prox.evaluate(tocando)
+           and atual.evaluate("document.querySelector('#s19 video').muted"),
            (sala.evaluate(tocando), atual.evaluate(tocando), prox.evaluate(tocando)))
 
     ap.keyboard.press("a")
