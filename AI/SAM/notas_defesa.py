@@ -1,7 +1,8 @@
 """Gera a fala do modo apresentador (apresentações/defesa/midia/notas.js) a partir do roteiro.md.
 
-O item n do roteiro é o slide principal n do index.html (os anexos não contam). O roteiro é a única
-fonte da fala: rodar este script sempre que ele mudar. Se o número de falas não bater com o número
+O item n do roteiro é o slide principal n do index.html (os anexos não contam). Uma fala pode ter
+vários parágrafos: os que vêm depois de **N. Título.** (até o próximo item ou bloco) são dela, e
+chegam ao apresentador separados por linha em branco. O roteiro é a única fonte da fala: rodar este script sempre que ele mudar. Se o número de falas não bater com o número
 de slides, nada é gravado e o script sai com código 1.
 
 Uso, a partir de AI/SAM:  ..\\.venv\\Scripts\\python.exe notas_defesa.py
@@ -25,13 +26,18 @@ def _limpar(texto: str) -> str:
 
 
 def ler_roteiro(texto: str) -> dict:
-    """Tempo total, blocos (com as posições dos itens) e itens do roteiro, até o primeiro ## sem ≈."""
+    """Tempo total, blocos (com as posições dos itens) e itens do roteiro, até o primeiro ## sem ≈.
+
+    O texto de um item junta os parágrafos dele com uma linha em branco ("\n\n")."""
     tempo = re.search(r"\*\*Tempo:\*\*\s*(\d+)\s*minutos", texto)
     if not tempo:
         raise ValueError("o roteiro não diz o tempo total (linha **Tempo:** N minutos)")
     blocos, itens = [], []
+    aberto = False                                      # o parágrafo solto pertence ao último item?
     for par in re.split(r"\n\s*\n", texto):
         par = par.strip()
+        if par.startswith("## ") or par.startswith("---"):
+            aberto = False
         if par.startswith("## "):
             b = BLOCO.match(par.splitlines()[0])
             if not b:
@@ -40,7 +46,11 @@ def ler_roteiro(texto: str) -> dict:
             continue
         m = ITEM.match(par)
         if not m:
+            if aberto and par and not par.startswith("---"):
+                itens[-1]["texto"] += "\n\n" + _limpar(par)
+                itens[-1]["corte"] = itens[-1]["corte"] or "✂" in par
             continue
+        aberto = True
         if blocos:
             blocos[-1]["itens"].append(len(itens))
         itens.append({"n": int(m.group(1)), "titulo": _limpar(m.group(2)),

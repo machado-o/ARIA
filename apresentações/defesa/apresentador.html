@@ -54,6 +54,7 @@
     scrollbar-width:thin;scrollbar-color:var(--borda) transparent}
   #fala-tit{font-family:var(--f-tit);font-weight:600;font-size:calc(var(--fala) * 1.12);line-height:1.2;margin-bottom:.3em}
   #fala-txt{font-size:var(--fala);line-height:1.48;max-width:72ch}
+  #fala-txt p{margin:0 0 .65em}
   .cena{color:var(--teal)}
 
   /* ---------------------------------------------------------------- roteiro (coluna da direita) */
@@ -188,18 +189,29 @@
 
   // ------------------------------------------------ pintura
   // indicação de cena no meio da fala: o que fazer, não o que dizer
-  const CENA = /(\((?:vídeo|clique|[a-zà-ú]+ cliques|se perguntarem)[^)]*\))/i;
-  function pintarFala(txt){
-    $("fala-txt").replaceChildren(...txt.split(CENA).map((p, i) => i % 2 ? span("cena", p) : p));
+  const CENA = /(\((?:vídeo|animação|clique|[a-zà-ú]+ cliques|pausa|aponte|se perguntarem)[^)]*\))/i;
+  function pintarFala(txt){                       // parágrafos separados por linha em branco no roteiro
+    $("fala-txt").replaceChildren(...txt.split("\n\n").map(par => {
+      const p = document.createElement("p");
+      p.append(...par.split(CENA).map((t, i) => i % 2 ? span("cena", t) : t));
+      return p;
+    }));
   }
+  // a sala responde ao "olá" a cada segundo: a fala só é redesenhada (e volta ao topo) quando o
+  // slide ou o roteiro mudam, senão a rolagem de quem está lendo seria desfeita a cada resposta
+  let falaPintada = null;
   function pintarAtual(){
     if (!estadoSala || !indice) return;
     const id = estadoSala.id, n = numero(id), f = fala(id);
     $("rot-atual").textContent = n ? `${n} de ${principais().length}` : "anexo";
-    $("fala-tit").textContent = n ? (f ? `${f.n}. ${f.titulo}` : "") : tituloDe(id);
-    pintarFala(n ? (f ? f.texto : "") : "Anexo. Para voltar: ← ou o “← voltar” do slide.");
-    $("fala-tit").hidden = $("fala-txt").hidden = !!n && !roteiroOk;
-    $("fala").scrollTop = 0;
+    const chave = id + "|" + roteiroOk;
+    if (chave !== falaPintada) {
+      falaPintada = chave;
+      $("fala-tit").textContent = n ? (f ? `${f.n}. ${f.titulo}` : "") : tituloDe(id);
+      pintarFala(n ? (f ? f.texto : "") : "Anexo. Para voltar: ← ou o “← voltar” do slide.");
+      $("fala-tit").hidden = $("fala-txt").hidden = !!n && !roteiroOk;
+      $("fala").scrollTop = 0;
+    }
     document.querySelectorAll("#lista button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
     marcarRoteiro(id);
   }

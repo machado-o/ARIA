@@ -25,7 +25,7 @@ setas para navegar), com o roteiro em `apresentações/defesa/roteiro.md`. Figur
 slide se conferem com `AI/SAM/verificar_fatos.py`. **Revisão final feita (11/12):** o vídeo da
 auditoria fica. **Rodada do Henrique (11/12):** títulos curtos (de tema, não de frase), menos texto,
 animação do caminho dataset → litotipo → máscaras (novo slide 7), classificador em dois slides
-(configuração e resultado); agora são 31 slides. **Próximo:** o Henrique grava uma passada falando
+(configuração e resultado). Em 12/12 saiu o slide "Detecções com vários pedaços" (D21, era o 17): agora são 30 slides; no mesmo dia entrou um slide 2 novo, "Rochas ornamentais no Espírito Santo" (cadeia lavra → beneficiamento → inspeção → venda), e são 31. **Roteiro reescrito por inteiro (12/12)**, a pedido do Henrique, que no ensaio não sabia o que falar em vários slides: fala completa em parágrafos, com transições e indicações (clique, vídeo, se perguntarem); cerca de 3.600 palavras, uns 26 min, com ✂ nos slides 6, 9, 10, 17 e 30. O `notas_defesa.py` e o apresentador passaram a aceitar vários parágrafos por fala. **Próximo:** o Henrique grava uma passada falando
 "slide N" a cada troca; a transcrição (faster-whisper no `.venv`) dá a fala e o tempo por slide, e é
 dela que saem os cortes (decisão dele) e o `roteiro.md` com as palavras dele. O roteiro atual só ganhou
 falas provisórias para os slides novos. O `verificar_apresentador.py` tem números do deck antigo

@@ -1,13 +1,14 @@
 // gerado por AI/SAM/notas_defesa.py a partir do roteiro.md; não editar à mão
 window.NOTAS = {
- "gerado_em": "11/12/2026 20:36",
+ "gerado_em": "13/12/2026 07:55",
  "total_min": 25,
  "blocos": [
   {
    "nome": "Abertura e problema",
-   "min": 4,
+   "min": 5,
    "ids": [
     "s1",
+    "s1b",
     "s2",
     "s3",
     "s4",
@@ -16,7 +17,7 @@ window.NOTAS = {
   },
   {
    "nome": "Como o sistema funciona",
-   "min": 7,
+   "min": 9,
    "ids": [
     "s6",
     "s6b",
@@ -28,8 +29,7 @@ window.NOTAS = {
     "s11",
     "s12",
     "s13",
-    "s14",
-    "s15"
+    "s14"
    ]
   },
   {
@@ -42,7 +42,7 @@ window.NOTAS = {
   },
   {
    "nome": "O experimento e o resultado",
-   "min": 6,
+   "min": 7,
    "ids": [
     "s18",
     "s19",
@@ -56,7 +56,7 @@ window.NOTAS = {
   },
   {
    "nome": "Fechamento",
-   "min": 3,
+   "min": 2,
    "ids": [
     "s25",
     "s26",
@@ -69,187 +69,187 @@ window.NOTAS = {
   "s1": {
    "n": 1,
    "titulo": "Capa.",
-   "texto": "Boa tarde; nome, título curto (\"o ARIA\"), orientador, agradecer à banca.",
+   "texto": "Boa tarde. Obrigado, professor Everson e professor Igor, por aceitarem participar da banca, e obrigado, professor Rafael, pela orientação.\n\nEu sou o Henrique, e vou apresentar o ARIA, Análise e Reconhecimento Inteligente de Anomalias. O título completo é longo; a ideia cabe numa frase: um sistema que marca anomalias em chapas de rocha ornamental seguindo um critério escrito, e diferente para cada tipo de rocha.",
+   "corte": false
+  },
+  "s1b": {
+   "n": 2,
+   "titulo": "Rochas ornamentais no Espírito Santo.",
+   "texto": "Antes do problema, o contexto. O Espírito Santo é o maior produtor e exportador de rochas ornamentais do Brasil, e Cachoeiro de Itapemirim, onde estamos, é um dos centros desse setor.\n\n(aponte o fluxo) O caminho de uma chapa começa na lavra, onde o bloco é extraído da pedreira. Depois vem o beneficiamento: o bloco é serrado em chapas, e as chapas são polidas.\n\nAo fim dessa cadeia, cada chapa polida passa por uma inspeção visual. Alguém olha a superfície e classifica a chapa pela qualidade comercial, e essa classe define o preço de venda.\n\n(aponte a inspeção) É nessa etapa que o ARIA atua: a foto da chapa já polida, onde se decide o que é defeito.",
    "corte": false
   },
   "s2": {
-   "n": 2,
-   "titulo": "Cada inspetor carrega um critério que ninguém consegue consultar.",
-   "texto": "Hoje a chapa polida é inspecionada a olho nu e a classe define o preço. A decisão muda com o turno, a luz, o cansaço, a experiência de quem olha, o mercado e o cliente. E o problema maior: não dá para comparar nem auditar. Duas chapas iguais podem sair com classes diferentes, e ninguém sabe qual regra decidiu.",
+   "n": 3,
+   "titulo": "Hoje a decisão está na cabeça de quem olha.",
+   "texto": "Essa inspeção é feita a olho nu. E a decisão do inspetor não é fixa. Ela muda com o turno, com a iluminação do galpão, com o cansaço ao longo do dia, com a experiência de quem está olhando, e até com o mercado e o cliente daquela venda.\n\nO ponto que me interessa é este: o critério existe, mas ninguém consegue consultá-lo. Se duas chapas parecidas saem com classes diferentes, não há onde conferir qual regra decidiu. Não dá para comparar inspetores nem auditar a decisão.",
    "corte": false
   },
   "s3": {
-   "n": 3,
+   "n": 4,
    "titulo": "Defeito ou desenho? Depende da rocha.",
-   "texto": "A mesma feição, uma linha escura. Na ipanema_beige, ela quebra uma textura uniforme: é defeito, foi marcada. Na white_olympus, linhas assim são o desenho da pedra: nenhuma foi marcada. Então o critério não pode ser um só para todas as rochas. Essa é a ideia do trabalho inteiro.",
+   "texto": "E existe uma dificuldade a mais, que é o coração do trabalho. (aponte as duas chapas) As duas imagens têm a mesma feição: uma linha escura cortando a chapa.\n\nNa ipanema_beige, à esquerda, a textura é uniforme, e a linha interrompe essa textura. Ali ela é defeito, e foi marcada.\n\nNa white_olympus, à direita, linhas assim são o desenho natural da pedra. São o que dá valor a ela. Nenhuma foi marcada.\n\nEntão não existe um critério só que sirva para todas as rochas. A mesma coisa é defeito numa e beleza na outra. Esse é o motivo de o critério do ARIA ser por litotipo.",
    "corte": false
   },
   "s4": {
-   "n": 4,
-   "titulo": "A pergunta tem duas partes.",
-   "texto": "Primeiro: dá para escrever esse critério, de forma explícita, versionável e por litotipo? Segundo: escrito, ele marca melhor que um critério único? A H1 é a segunda parte, medida por auditoria cega.",
+   "n": 5,
+   "titulo": "Duas perguntas, uma hipótese.",
+   "texto": "Daí saem duas perguntas.\n\nA primeira: dá para escrever esse critério? Tirar da cabeça do inspetor e colocar num conjunto de parâmetros explícito, que se possa versionar, e específico por litotipo.\n\nA segunda: escrito desse jeito, ele marca melhor do que um critério único, aplicado a todas as rochas?\n\nA segunda pergunta vira a hipótese testada, a H1: o critério por litotipo produz marcações mais alinhadas ao julgamento humano do que um critério global. E \"alinhado ao julgamento humano\" foi medido por uma auditoria cega, que vou mostrar mais adiante.",
    "corte": false
   },
   "s5": {
-   "n": 5,
+   "n": 6,
    "titulo": "De onde o ARIA parte.",
-   "texto": "DeepStoneAI: o classificador de litotipo, que reproduzi. FracStoneAI, meu trabalho anterior: anotar à mão mostrou que a anotação carrega o critério de quem anota, e que o modelo de todas as rochas perdeu para modelos de três rochas isoladas. Boxes2Pixels: a ideia de usar um modelo de fundação como professor. O que é novo: o professor seguir um critério por litotipo, escrito num arquivo.",
+   "texto": "Três trabalhos serviram de base.\n\nO DeepStoneAI classificou os 45 litotipos deste mesmo conjunto de dados com uma rede Xception. O ARIA usa esse classificador como primeiro estágio: é ele que diz qual é a rocha.\n\nO FracStoneAI segmentou defeitos com YOLO11, a partir de anotação feita à mão. A lição que trago dele é que a anotação carrega o critério de quem anota: quem desenha os polígonos está decidindo, sem escrever, o que é defeito.\n\nO Boxes2Pixels mostrou que um modelo de fundação pode gerar os rótulos para treinar um segmentador menor. Daí vem o arranjo de Professor e Aluno.\n\n(aponte a caixa de baixo) O que este trabalho acrescenta é o Professor seguir um critério por litotipo, escrito num arquivo.",
    "corte": true
   },
   "s6": {
-   "n": 6,
-   "titulo": "O ARIA não troca o YOLO pelo SAM3; troca quem desenha os exemplos.",
-   "texto": "Leia a analogia: o Professor (SAM3) é o especialista caro que prepara as provas uma vez; o Aluno (YOLO) aprende com elas e trabalha rápido todo dia. Este TCC avalia a qualidade das provas. O tracejado é trabalho futuro.",
+   "n": 7,
+   "titulo": "Professor e Aluno.",
+   "texto": "Esta é a arquitetura. Ela tem duas linhas.\n\nA de cima roda fora da produção, uma vez só. As imagens do conjunto de dados passam por uma seleção, depois pela calibração, onde se escolhem as palavras e os limiares de cada rocha, e então o SAM3, que é o Professor, marca as anomalias seguindo esse critério. O resultado são polígonos que serviriam para treinar o Aluno.\n\nA de baixo é a produção, chapa por chapa: o classificador identifica o litotipo, e o Aluno daquele litotipo, um YOLO11, marca rápido.\n\nUma analogia ajuda. O Professor é um especialista caro e lento, que prepara as provas uma vez. O Aluno estuda por elas e depois trabalha rápido todos os dias. O ARIA não troca o YOLO pelo SAM3; ele troca quem prepara os exemplos.\n\n(aponte o destaque) Este TCC avalia a qualidade das provas, ou seja, o Professor. O que está tracejado, o treino do Aluno, é trabalho futuro.",
    "corte": false
   },
   "s6b": {
-   "n": 7,
-   "titulo": "Do conjunto de dados às marcações (animação).",
-   "texto": "(provisório) Do jeito simples: as imagens saem do dataset, cada uma segue o caminho do seu litotipo, passa pelo critério daquele litotipo e sai com as máscaras.",
+   "n": 8,
+   "titulo": "Do conjunto de dados às marcações.",
+   "texto": "(animação) Esta animação mostra o mesmo caminho em movimento.\n\nAs chapas saem do conjunto de dados e passam pelo classificador, que manda cada uma para o seu litotipo. Aqui aparecem cinco dos onze.\n\nCada quadro é o mesmo SAM3, mas configurado com as sondas e os limiares daquele litotipo, nas cores que vocês vão ver nas máscaras. E cada chapa sai com as suas marcações, que no futuro viram o treino do Aluno.\n\nUm detalhe honesto: no experimento, o litotipo de cada chapa veio da pasta do conjunto de dados, não do classificador. Assim um erro do classificador não contamina o teste do Professor. A animação mostra a arquitetura completa.",
    "corte": false
   },
   "s7": {
-   "n": 8,
+   "n": 9,
    "titulo": "Muito mais fotos de umas rochas que de outras.",
-   "texto": "34.630 fotos, 45 litotipos, de 106 a 4.588 por rocha. Dividi em faixas; esta versão faz a faixa A, 11 litotipos. Quatro delas são movimentadas, onde é difícil separar defeito de desenho. (Se perguntarem: corrigi o nome whte_liberdade.)",
+   "texto": "O conjunto de dados é público: 34.630 fotos de chapas polidas, de 45 litotipos, já divididas em treino, validação e teste, na proporção 70, 15 e 15.\n\nO problema é o desequilíbrio: tem litotipo com 106 fotos e tem litotipo com 4.588. Por isso dividi os litotipos em quatro faixas pelo volume de fotos.\n\nEsta versão trabalha a faixa A: os 11 litotipos com mil fotos ou mais, que somam 24.128 fotos. Quatro deles são movimentados, cheios de veios e desenhos, onde é mais difícil separar defeito de desenho.\n\n(se perguntarem do nome: uma pasta se chamava whte_liberdade, com erro de digitação, e eu corrigi o nome; foi a única mudança no conjunto de dados.)",
    "corte": true
   },
   "s8": {
-   "n": 9,
-   "titulo": "O classificador acerta 96,72%.",
-   "texto": "A diferença para os 99,21% do original vem da divisão: lá as partições foram sorteadas de novo por imagem, e chapas do mesmo bloco caíram no treino e no teste. Sorteando assim, chego a 99,92%. Mostrar a white_superiore: 35 de 37 na validação, 0 de 36 no teste; as de teste parecem de outro bloco. \"É uma prova com questões quase iguais às da lista.\"",
+   "n": 10,
+   "titulo": "O classificador, reproduzido.",
+   "texto": "O primeiro estágio é a Xception do DeepStoneAI, reproduzida.\n\nMudei o arcabouço, de Keras para PyTorch, partindo dos mesmos pesos iniciais. A resolução ficou em 480 por 480, e a normalização segue a do ImageNet.\n\nA diferença que importa é a das partições. O DeepStoneAI sorteou de novo as imagens entre treino, validação e teste. Eu usei as partições originais do conjunto. Parece um detalhe, mas o próximo slide mostra que muda o resultado.",
    "corte": true
   },
   "s8b": {
-   "n": 10,
-   "titulo": "Resultado do classificador.",
-   "texto": "(provisório) 96,72% nas partições originais; sorteando por imagem, 99,92%, acima dos 99,21% do original. A white_superiore: 35 de 37 na validação, 0 de 36 no teste.",
+   "n": 11,
+   "titulo": "A acurácia depende de como se divide.",
+   "texto": "Com as partições originais, o classificador acerta 96,72%. Quando eu sorteio por imagem, como no original, chego a 99,92%, acima dos 99,21% do DeepStoneAI.\n\nPor que a diferença? Muitas fotos de um litotipo são de chapas serradas do mesmo bloco, quase iguais entre si. No sorteio por imagem, chapas vizinhas caem no treino e no teste. É como uma prova com questões quase iguais às da lista de exercícios: a nota sobe, mas não mede se o aluno aprendeu.\n\n(aponte as chapas) O caso mais claro é a white_superiore: acertou 35 de 37 na validação e zero de 36 no teste. As chapas de teste parecem de outro bloco.\n\nEntão os 96,72% são o número honesto para uma chapa nova. Esse foi um resultado que eu não procurava, e aparece de novo nas contribuições.",
    "corte": false
   },
   "s9": {
-   "n": 11,
-   "titulo": "O SAM3 procura por palavras, e cada palavra é uma isca.",
-   "texto": "Sete sondas. Para cada detecção vem uma confiança, e o limiar decide o que vira marcação. A imagem mostra a diferença: no piso, 531 detecções; no limiar do autor, 26. As sondas servem para achar candidatos, não para dar nome ao defeito; por isso o rótulo é uma classe só.",
+   "n": 12,
+   "titulo": "O SAM3 procura por palavras.",
+   "texto": "Agora o Professor. O SAM3 é um modelo de segmentação que recebe uma palavra e devolve as regiões da imagem que correspondem a ela.\n\nEu chamo cada palavra de sonda. São sete, nesta tabela: vein, crack, stain, dark patches, light spot, scratch e white stain. A coluna da direita diz o que cada uma costuma ativar na prática.\n\nPara cada região encontrada, o SAM3 dá uma confiança, de zero a um. O limiar decide a partir de qual confiança a região vira marcação. (aponte a chapa) Nesta chapa da siena_white, no piso de confiança saem 531 detecções; no limiar que eu escolhi, 26. A mesma imagem, as mesmas palavras; só o limiar muda.\n\nUm detalhe importante: a sonda serve para achar candidatos, não para dar nome ao defeito. Uma mancha pode ser achada por stain ou por dark patches. Por isso o rótulo final é uma classe só: anomalia.",
    "corte": false
   },
   "s10": {
-   "n": 12,
+   "n": 13,
    "titulo": "Quatro imagens por rocha.",
-   "texto": "A descoberta decide quais sondas entram. Sutil, típica e forte decidem o limiar, que precisa funcionar nas três. A típica é a chapa comum, que costuma ser limpa: se o limiar marca a matriz limpa, está marcando o desenho. Escolhidas à mão, só do treino; usar o SAM para escolher seria circular.",
+   "texto": "Para calibrar cada rocha, escolho quatro imagens, cada uma com um papel.\n\nA descoberta é a chapa mais rica em feições. Nela eu decido quais sondas entram para aquela rocha.\n\nAs outras três decidem o limiar: uma sutil, uma típica e uma forte. O limiar de cada sonda é um só e precisa funcionar nas três ao mesmo tempo.\n\nA típica é a mais importante, porque é a chapa comum, que costuma ser limpa. Se o limiar começa a marcar a matriz limpa da típica, ele está marcando o desenho da pedra, não defeito.\n\nE a escolha é sempre manual, só da partição de treino. Usar o próprio SAM para escolher as imagens seria raciocínio circular.",
    "corte": false
   },
   "s11": {
-   "n": 13,
-   "titulo": "A ferramenta de seleção (vídeo).",
-   "texto": "É uma demonstração com a interface e as escolhas reais da siena_white: a grade, a imagem grande, \"marcar esta\", e a próxima vaga já com as anteriores no topo. Deixe o vídeo correr e narre por cima; não precisa esperar o fim.",
+   "n": 14,
+   "titulo": "A ferramenta de seleção.",
+   "texto": "(vídeo) Para escolher as imagens, fiz esta ferramenta. É uma demonstração com a interface e as escolhas reais da siena_white.\n\nEla mostra as imagens do treino em grade. Eu abro uma em tamanho grande, olho, e marco para a vaga. A ferramenta já passa para a próxima vaga e mostra no topo as que eu já escolhi, para comparar com as anteriores.\n\nTudo fica gravado num arquivo: qual imagem foi para qual vaga, e quando. Se eu trocar uma depois, a troca também fica registrada.",
    "corte": false
   },
   "s12": {
-   "n": 14,
-   "titulo": "Calibrar (vídeo).",
-   "texto": "O slider muda o limiar nas quatro imagens ao mesmo tempo. No vídeo: o limiar da regra (0,1453), depois um limiar baixo em que a chapa alaga, depois o limiar que escolhi (0,3351). Para salvar, é obrigatório escrever o critério; leia a frase da siena_white.",
+   "n": 15,
+   "titulo": "A ferramenta de calibração.",
+   "texto": "(vídeo) Esta é a ferramenta de calibração, também com a siena_white.\n\nNa lateral, as sondas em exame. Na aba Descoberta, eu vejo o que cada sonda acha na chapa mais rica, para decidir quais entram.\n\nNa aba Limiar, o slider muda o limiar nas imagens de calibração ao mesmo tempo. Ele abre no valor da regra, 0,1453. Quando desço muito, a chapa alaga de marcações. Depois subo até 0,3351, que é o meu limiar.\n\nNa aba Fechar, aparecem lado a lado o limiar da regra e o meu, com as contagens. E, para salvar, é obrigatório escrever o critério. (aponte a frase) Na siena_white eu escrevi: \"subi até o ponto em que a vaga típica para de marcar matriz limpa\". Tudo vai para o calibracao.json, que é o critério escrito.",
    "corte": false
   },
   "s13": {
-   "n": 15,
+   "n": 16,
    "titulo": "A regra do joelho.",
-   "texto": "(quatro cliques) Contar quantas detecções passam em cada limiar; normalizar os eixos, o limiar em log; traçar a corda; o joelho é o ponto mais longe da corda, onde a queda rápida termina. A regra foi fixada antes da primeira calibração, igual para todas as rochas.",
+   "texto": "Falei várias vezes em \"limiar da regra\". Esta é a regra: um jeito automático de escolher o limiar, igual para todas as rochas. A curva é real, da sonda vein na siena_white.\n\nPasso um. Para cada limiar, conto quantas detecções passam, somando as três imagens. Quanto mais alto o limiar, menos detecções: é a curva que desce.\n\n(clique) Passo dois. Normalizo os dois eixos entre zero e um, e o limiar vai em escala logarítmica, porque a confiança se concentra nos valores baixos.\n\n(clique) Passo três. Traço a corda, a reta que liga as duas pontas da curva.\n\n(clique) Passo quatro. O joelho é o ponto da curva mais distante da corda. É onde a queda rápida termina: abaixo dele entra muita coisa a cada passo; acima, pouca. Aqui ele fica em 0,1453. O meu limiar, 0,3351, está mais à direita.\n\n(clique) E a regra foi fixada antes da primeira calibração, com as mesmas constantes para os 45 litotipos. Ela não foi ajustada depois de ver resultado.",
    "corte": false
   },
   "s14": {
-   "n": 16,
-   "titulo": "Rodar o SAM uma vez e filtrar depois dá o mesmo resultado.",
-   "texto": "O limiar é um filtro aplicado depois da inferência; então capturo uma vez no piso e filtro. Comparei vértice por vértice, sem tolerância: 32 de 32 idênticas. A analogia: fotografar uma vez e decidir o recorte na foto. A calibração passou de minutos para milissegundos.",
-   "corte": true
-  },
-  "s15": {
    "n": 17,
-   "titulo": "Uma detecção, vários pedaços.",
-   "texto": "A biblioteca ligava os pedaços com pontes. Agora cada pedaço é um polígono, e a marcação continua sendo a detecção.",
+   "titulo": "Rodar uma vez e filtrar depois.",
+   "texto": "Para o slider responder na hora, mudei a forma de rodar o SAM.\n\nO jeito ingênuo, em cima, é rodar o modelo de novo a cada valor do limiar. Isso leva minutos a cada ajuste.\n\nO jeito do ARIA, embaixo: rodo o SAM uma vez, no piso de confiança, guardo todas as detecções com a confiança de cada uma, e o limiar vira só um filtro. Leva milissegundos, sem placa de vídeo.\n\nMas isso só vale se o resultado for idêntico. Eu comparei: 32 de 32 comparações iguais, na contagem, na confiança e em cada vértice dos polígonos, sem tolerância. É como fotografar uma vez e decidir o recorte depois, na própria foto.",
    "corte": true
   },
   "s16": {
    "n": 18,
-   "titulo": "O autor ficou acima da regra nos 45 de 45 pares.",
-   "texto": "Na imagem, 23 marcações pela regra contra 4 pelo autor. Em média, o meu limiar ficou cerca de 3 vezes o da regra, mas os dois andam juntos (correlação 0,71 nos logaritmos). Celsius e Fahrenheit: números diferentes, mesma ordem. A regra acha a posição de cada sonda; o humano define o nível.",
+   "titulo": "A regra acha a posição; o humano define o nível.",
+   "texto": "Feitas as 11 calibrações, comparei o limiar da regra com o meu.\n\n(aponte as três imagens) Nesta chapa da ipanema_beige: mesma imagem, mesmas palavras. Pela regra, 23 marcações. Pelo meu limiar, 4.\n\nIsso se repetiu em tudo: o meu limiar ficou acima do da regra em 45 de 45 pares de litotipo e sonda, em torno de 3 vezes.\n\nMas os dois andam juntos, com correlação de 0,71 entre os logaritmos. É como Celsius e Fahrenheit: os números são diferentes, mas concordam sobre qual dia foi mais quente. A regra acha a posição de cada sonda; o humano define o nível.",
    "corte": false
   },
   "s17": {
    "n": 19,
-   "titulo": "Nas movimentadas, faltou palavra, não limiar.",
-   "texto": "O quanto marcar seguiu o mesmo padrão; o que faltou foi sonda para o que essas rochas têm. Na white_mirage, no limiar da regra, a chapa fica quase toda coberta. \"Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza.\"",
+   "titulo": "O limite do vocabulário.",
+   "texto": "Nas rochas movimentadas, apareceu um problema diferente. (aponte a chapa) Esta é a white_mirage. No limiar da regra, a chapa fica quase toda coberta; no meu, 9 marcações.\n\nMas o problema ali não é o limiar. O SAM3 não foi treinado com conhecimento geológico nem comercial de rochas. Para algumas anomalias dessas rochas, nenhuma das sete palavras acerta. Subir ou descer o limiar só troca marcar demais por não marcar nada.\n\nAumentar o volume do rádio não faz tocar uma estação que ele não sintoniza. Guardem essa ideia: ela volta no fim.",
    "corte": false
   },
   "s18": {
    "n": 20,
    "titulo": "Quatro braços, cada um mudando uma coisa só.",
-   "texto": "O controle não é um número que eu escolhi: é a mesma regra, aplicada como se as 11 rochas fossem uma só. Por isso a H1 podia dar errado, e é falseável. A H1 compara Regra-todas com Único. Os círculos mostram o volume de cada braço.",
+   "texto": "Agora o experimento. Ele compara quatro braços, quatro jeitos de configurar o Professor, e cada um muda uma coisa só em relação ao de cima.\n\nO Único usa todas as sondas e um limiar da regra calculado com as 11 rochas juntas, como se fossem uma só. O Regra-todas usa a mesma regra, mas calculada por litotipo. O Regra-autor troca as sondas pelas que eu escolhi. E o Ajustado troca também o limiar pelo meu.\n\nA H1 compara os dois primeiros. Os dois são automáticos, e a única diferença é calcular a regra por rocha ou com tudo junto. Por isso a H1 podia dar errado, e é falseável. Comparar com o Ajustado seria comparar o meu olho com uma regra.\n\n(aponte os círculos) Os círculos mostram o volume: o Único marcou 11.964 regiões nas 33 chapas de teste; o Ajustado, 474.",
    "corte": false
   },
   "s19": {
    "n": 21,
-   "titulo": "A auditoria cega (vídeo).",
-   "texto": "Uma marcação por vez: \"você marcaria isto como defeito?\", sem saber de que braço veio. 33 chapas do teste, 420 marcações sorteadas. Precisão: do que o braço marcou, quanto foi aceito. Recall relativo: do que foi aceito, quanto este braço achou. Ele não mede o que nenhum braço achou. A avaliadora é a referência; eu também julguei, separado.",
+   "titulo": "A auditoria cega.",
+   "texto": "(vídeo) Para medir qual braço está mais alinhado ao julgamento humano, fiz uma auditoria cega.\n\nA avaliadora vê uma marcação por vez, como no vídeo, e responde: você marcaria esta região como defeito? Sim, não ou não sei. Ela não sabe de que braço veio a marcação. São marcações reais, e as respostas no vídeo são as dela.\n\nForam 33 chapas do teste, três por litotipo, e 420 marcações sorteadas entre os quatro braços.\n\nDuas medidas. Precisão: do que o braço marcou, quanto foi aceito. Recall relativo: de tudo o que algum braço marcou e foi aceito, quanto este braço também achou. É relativo porque não mede o defeito que nenhum braço achou.\n\nA avaliadora é a referência; ela não teve contato com a calibração. Eu também julguei, separado, mas o meu julgamento não decide a H1.",
    "corte": false
   },
   "s20": {
    "n": 22,
    "titulo": "A regra de decisão foi escrita antes.",
-   "texto": "Dominância, troca, empate, registrada em 25/11, antes de enviar o pacote. A precisão desempata porque rótulo errado é aprendido pelo Aluno. O alarme de incêndio que dispara toda semana.",
+   "texto": "Antes de mandar o pacote para a avaliadora, registrei como ia decidir, em 25 de novembro.\n\nDominância: um braço vence se for melhor numa medida, com o intervalo de confiança da diferença todo acima de zero, e não for pior na outra. Troca: se cada um for melhor numa medida, a precisão desempata. Empate: sem diferença nas duas, a H1 não é confirmada.\n\nPor que a precisão desempata? Porque as marcações do Professor viram rótulo de treino, e rótulo errado o Aluno aprende. E defeito é raro: a maioria das chapas chega limpa. Um alarme de incêndio que dispara toda semana não deixa passar nenhum incêndio, mas ninguém mais leva a sério.",
    "corte": false
   },
   "s21": {
    "n": 23,
-   "titulo": "O Único vence por volume, não por acerto.",
-   "texto": "Mostre a tabela antes do clique: a precisão é a mesma, em torno de 28%; o recall do Único é bem maior. (clique) Pela regra fixada antes, o Único vence por dominância: a H1 não se sustenta nesta amostra. Diga com calma, sem se desculpar.",
+   "titulo": "O resultado da H1.",
+   "texto": "Este é o resultado. Olhem primeiro a coluna da precisão: Único, 28,3%; Regra-todas, 28,6%. Praticamente a mesma; a diferença é de 0,3 ponto, e o intervalo vai de menos 8 a mais 8.\n\nAgora o recall: o Único acha 81,7% do que foi aceito; o Regra-todas, 50,3%. Uma diferença de 31 pontos, com o intervalo todo abaixo de zero.\n\n(clique) Pela regra que eu fixei antes, isso é dominância do Único: igual numa medida, melhor na outra. A H1 não se sustenta nesta amostra. O Único marca 1,64 vez mais e tem 1,62 vez o recall, com a mesma precisão.\n\n(pausa) Em outras palavras: calcular a regra por rocha mudou quanto se marca, não a qualidade do que se marca.",
    "corte": false
   },
   "s22": {
    "n": 24,
    "titulo": "Os quatro braços sobre a mesma chapa.",
-   "texto": "(clique mostra os braços) Uma chapa típica: a avaliadora aceitou 8 de 29 aqui, perto dos 29% da amostra. O Único cobre mais da chapa; é daí que vem o recall.",
+   "texto": "Para ver isso numa chapa: esta é uma shadow_white, uma chapa típica da amostra.\n\n(clique) Único, 387 marcações; Regra-todas, 254; Regra-autor, 250; Ajustado, 30. A avaliadora aceitou 8 das 29 sorteadas desta chapa, 28%, perto dos 29% da amostra inteira.\n\nDá para ver de onde vem o recall do Único: ele cobre mais da chapa. Marcando mais, acerta mais coisas, e erra na mesma proporção.\n\n(se perguntarem: o Único sempre marca mais? Não. O anexo \"outras chapas\" tem sete casos; na ipanema_beige 213, o Regra-todas marca mais.)",
    "corte": false
   },
   "s23": {
    "n": 25,
-   "titulo": "Por que não se sustentou.",
-   "texto": "Três razões. A regra só conta detecções: muda quanto se marca, não o quê. O critério humano varia: kappa de 0,32, e pelo meu julgamento o resultado seria o contrário. E quem calibrou não é geólogo: na nevada_black calibrei light spot para as partes brancas, e eram cristais de plagioclásio, que dão valor à rocha. A amostra é pequena; a forma mais forte da H1, com quem conhece as rochas, ficou sem teste.",
+   "titulo": "Por que a H1 não se sustentou.",
+   "texto": "Vejo três razões.\n\nA primeira: a regra não sabe o que é defeito. Ela só conta detecções em função do limiar. Calculada por rocha, ela muda quanto se marca, não o quê.\n\nA segunda: o critério humano varia. A avaliadora e eu demos a mesma resposta em 75,5% dos itens, com kappa de 0,32: acima do acaso, mas longe da concordância completa. Pelo meu julgamento, o resultado se inverteria, por margem estreita, que não resiste quando as chapas também são reamostradas. O que, aliás, é a premissa do trabalho medida nas próprias marcações: o critério muda de pessoa para pessoa.\n\nA terceira: quem calibrou não é geólogo. Na nevada_black, eu calibrei light spot para marcar as partes brancas. Eram cristais de plagioclásio, que fazem parte da rocha e dão valor a ela.\n\nE a amostra é pequena: 33 chapas. A forma mais forte da H1, com quem conhece cada rocha fazendo a calibração, ficou sem teste.",
    "corte": false
   },
   "s24": {
    "n": 26,
    "titulo": "O que fica de pé.",
-   "texto": "O ajuste humano sobe a precisão (30,5% → 48,7%), mesmo que o experimento não separe isso de marcar menos. As rochas são diferentes para o modelo: misturadas, o joelho desaba. E o erro tem endereço: o caso da nevada_black está escrito num arquivo, e quem conhece a rocha pode corrigir sem retreinar nada.",
+   "texto": "Mesmo assim, três resultados ficam de pé.\n\nO ajuste humano move a precisão. Com as mesmas sondas, ela sobe de 30,5% para 48,7%, ao custo do recall. E o ganho se repete no meu julgamento. A ressalva: o experimento não separa conhecer a rocha de simplesmente marcar menos.\n\nAs rochas são diferentes para o modelo. Quando junto as 11, o joelho de crack e dark patches desaba para perto do piso, e essas duas sondas fazem 77% das marcações do Único. Isso não depende de julgamento humano.\n\nE o erro tem endereço. O caso da nevada_black está escrito: uma sonda, um limiar e uma frase no calibracao.json. Quem conhece a rocha pode ler, contestar e corrigir, sem retreinar nada. Com o critério só na cabeça de quem marca, o mesmo erro se repetiria sem que ninguém soubesse por quê.",
    "corte": false
   },
   "s24b": {
    "n": 27,
-   "titulo": "Quando a sonda conhece a rocha, a marcação já serve.",
-   "texto": "Como no FracStoneAI: a precisão geral não é a melhor, mas qualitativamente há pontos interessantes. Esta é a melhor chapa entre as que tiveram mais de dez marcações julgadas: 17 de 19 aceitas. Diga que é o melhor caso, não o típico, antes que alguém pergunte.",
+   "titulo": "Melhor caso da amostra.",
+   "texto": "Quando a sonda conhece a rocha, a marcação já serve. Esta siena_white teve 17 das 19 marcações sorteadas aceitas pela avaliadora. Em verde, as aceitas.\n\nFaço questão de dizer: é o melhor caso entre as chapas com mais de dez marcações julgadas, não o típico. O típico é o da shadow_white, perto de 29%.\n\nComo no FracStoneAI, a precisão geral não é a melhor, mas há casos em que o sistema já entrega uma marcação útil, e eles mostram para onde ir.",
    "corte": false
   },
   "s25": {
    "n": 28,
-   "titulo": "\"O limiar resolve o quanto. A palavra limita o quê.\"",
-   "texto": "Pausa. Uma frase: o próximo passo é o vocabulário, e quem conhece as rochas.",
+   "titulo": "O limiar resolve o quanto. A palavra limita o quê.",
+   "texto": "(pausa) Se fosse para resumir o trabalho numa frase, seria esta.\n\nO limiar, calibrado por rocha, controla o quanto se marca. Mas ajustar o corte não faz uma sonda marcar o que ela não reconhece. O próximo passo é o vocabulário, e trazer quem conhece as rochas para a calibração.",
    "corte": false
   },
   "s26": {
    "n": 29,
-   "titulo": "Cinco contribuições que não dependem do resultado.",
-   "texto": "O protocolo, a regra com divergência registrada, a prova da varredura exata, o experimento de quatro braços às cegas, as três ferramentas. E de brinde, a acurácia do conjunto público depender dos blocos.",
+   "titulo": "Contribuições.",
+   "texto": "Cinco contribuições, que não dependem de a H1 ter se sustentado.\n\nUm protocolo de calibração em duas etapas: as sondas pela imagem de descoberta; o limiar conferido em três imagens.\n\nUma regra de limiar igual para todos os litotipos, com cada divergência minha registrada por escrito.\n\nA prova de que filtrar a captura é exatamente igual a rodar o modelo de novo, o que leva a calibração de minutos para milissegundos.\n\nUm experimento de quatro braços, cada um mudando um fator, avaliado às cegas e com a decisão fixada antes.\n\nE três ferramentas, de seleção, calibração e auditoria, que impõem o protocolo e gravam cada decisão.\n\nE de brinde, a observação do classificador: a acurácia neste conjunto público depende de as chapas virem de blocos já vistos.",
    "corte": false
   },
   "s27": {
    "n": 30,
-   "titulo": "Limites e futuro.",
-   "texto": "Leia os limites você mesmo, antes da banca: 644 pixels, não sou geólogo, sem referência desenhada, três chapas por rocha, só a faixa A. Futuro: especialistas calibrando com veto, regra calibrada por julgamento, vocabulário para as movimentadas, as outras faixas, treinar o Aluno.",
+   "titulo": "Limites e trabalhos futuros.",
+   "texto": "Antes que a banca precise apontar, os limites.\n\nAs imagens foram reduzidas a 644 pixels, e defeito muito fino pode sumir. Eu não tenho formação em geologia. Não há uma referência desenhada à mão, então o recall é só relativo e a borda das marcações não foi medida. São três chapas por litotipo, uma avaliadora, que não é inspetora, e só a faixa A. E o Aluno não foi treinado.\n\nOs trabalhos futuros saem desses limites: especialistas calibrando, com veto de feições como o plagioclásio; uma regra calibrada por julgamentos, não por contagem; vocabulário para as rochas movimentadas, inclusive ensinando ao modelo os termos geológicos e comerciais; as outras faixas; e treinar o Aluno, comparando um especialista por litotipo com um generalista.",
    "corte": true
   },
   "s28": {
    "n": 31,
    "titulo": "Obrigado.",
-   "texto": "Os anexos ficam aqui. Na pergunta, clique no tema e use o \"← voltar\".",
+   "texto": "Muito obrigado pela atenção. O código e os dados de calibração estão no repositório. Fico à disposição para as perguntas.\n\n(se perguntarem algo que tem anexo: clique no tema nesta tela e use o \"← voltar\" para retornar.)",
    "corte": false
   }
  }

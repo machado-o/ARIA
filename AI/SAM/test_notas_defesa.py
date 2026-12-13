@@ -21,6 +21,11 @@ que continua na linha de baixo.
 **3. De onde o ARIA parte.** ✂ DeepStoneAI: o `classificador`
 de **litotipo**.
 
+Segundo parágrafo
+do mesmo slide.
+
+(se perguntarem: uma resposta.)
+
 ---
 
 ## Anexos, para as perguntas
@@ -49,9 +54,17 @@ def test_item_com_corte_e_quebra_de_linha():
     assert it["n"] == 3
     assert it["titulo"] == "De onde o ARIA parte."
     assert it["corte"] is True
-    assert it["texto"] == "DeepStoneAI: o classificador de litotipo."
+    assert it["texto"].split("\n\n")[0] == "DeepStoneAI: o classificador de litotipo."
     assert nd.ler_roteiro(EXEMPLO)["itens"][1]["texto"] == "Uma frase que continua na linha de baixo."
     assert nd.ler_roteiro(EXEMPLO)["itens"][0]["corte"] is False
+
+
+def test_paragrafos_seguintes_ficam_no_mesmo_item():
+    r = nd.ler_roteiro(EXEMPLO)
+    assert len(r["itens"]) == 3
+    assert r["itens"][2]["texto"] == ("DeepStoneAI: o classificador de litotipo.\n\n"
+                                      "Segundo parágrafo do mesmo slide.\n\n(se perguntarem: uma resposta.)")
+    assert "\n" not in r["itens"][1]["texto"]       # o --- e o cabeçalho não entram em fala nenhuma
 
 
 def test_slides_principais():
@@ -78,10 +91,10 @@ def test_roteiro_real_contra_index_real():
     pasta = Path(__file__).resolve().parents[2] / "apresentações" / "defesa"
     ids = nd.slides_principais((pasta / "index.html").read_text(encoding="utf-8"))
     n = nd.montar(nd.ler_roteiro((pasta / "roteiro.md").read_text(encoding="utf-8")), ids, "agora")
-    assert len(n["falas"]) == 29
-    assert n["falas"]["s24b"]["n"] == 25
+    assert len(n["falas"]) == 31
+    assert n["falas"]["s24b"]["n"] == 27
     assert n["falas"]["s14"]["corte"] is True and n["falas"]["s13"]["corte"] is False
-    assert sum(b["min"] for b in n["blocos"]) == 22 and n["total_min"] == 25
+    assert sum(b["min"] for b in n["blocos"]) == 25 and n["total_min"] == 25
 
 
 if __name__ == "__main__":

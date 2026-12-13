@@ -48,6 +48,7 @@
   .lista li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--teal)}
   .caixa{background:var(--bg2);border:1px solid var(--linha);border-radius:6px;padding:26px 30px}
   .caixa.destaque{border-color:var(--teal)}
+  .caixa h3 .evento{float:right;font-family:var(--f-txt);font-weight:400;font-size:15px;color:var(--tx3);margin-top:6px}
   .frase{font-family:var(--f-tit);font-style:italic;font-size:44px;line-height:1.28;color:var(--tx);border-left:4px solid var(--teal);padding-left:34px;max-width:1250px}
   .fazer{border:2px dashed var(--amber);color:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;
     text-align:center;font-size:22px;padding:30px;min-height:200px}
@@ -120,6 +121,7 @@
   .q .ng{font-family:var(--f-tit);font-weight:600;font-size:76px;line-height:.85;color:var(--teal)}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .cards .caixa p{font-size:22px}
+  .cards .caixa > p:not(.leva){min-height:3em}
   .cards .leva{margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);color:var(--tx)}
   .cards .leva small{display:block;font-size:15px;color:var(--tx3);font-weight:600;margin-bottom:2px}
   .no.pilha{box-shadow:7px 7px 0 -1px var(--bg),7px 7px 0 0 var(--linha),14px 14px 0 -1px var(--bg),14px 14px 0 0 var(--linha)}
@@ -178,6 +180,21 @@
     <div class="banca">Banca<span>Prof. Dr. Everson Scherrer Borges</span><span>Prof. Dr. Igor Henrique Beloti Pizetta</span></div>
   </div>
   <p class="data">14 de dezembro de 2026</p></section>
+
+<section class="slide" id="s1b">
+  <h2>Rochas ornamentais no Espírito Santo</h2>
+  <p class="sub" style="font-size:30px;color:var(--tx);max-width:1500px;margin-bottom:70px">O Espírito Santo é o <b>maior produtor e exportador</b> de rochas ornamentais do Brasil.</p>
+  <p class="rot">O caminho de uma chapa</p>
+  <div class="fluxo">
+    <div class="no"><h4>Lavra</h4><p>o bloco é extraído da pedreira</p></div><div class="seta">→</div>
+    <div class="no"><h4>Serragem</h4><p>o bloco é serrado em chapas</p><p class="est" style="color:var(--tx3)">beneficiamento</p></div><div class="seta">→</div>
+    <div class="no"><h4>Polimento</h4><p>a chapa recebe o acabamento</p><p class="est" style="color:var(--tx3)">beneficiamento</p></div><div class="seta">→</div>
+    <div class="no prof"><h4>Inspeção visual</h4><p>o inspetor classifica a chapa polida</p></div><div class="seta">→</div>
+    <div class="no"><h4>Venda</h4><p>a classe define o preço</p></div>
+  </div>
+  <p style="margin-top:56px;max-width:1350px">O ARIA trabalha sobre a etapa em destaque: a foto da <b>chapa polida</b>, onde se decide o que é defeito.</p>
+  <div class="rodape"><span>Bahiense et al. (2023); Vidal (2013)</span><span class="n"></span></div>
+</section>
 
 <section class="slide" id="s2">
   <h2>Inspeção visual de chapas</h2>
@@ -239,11 +256,11 @@
 <section class="slide" id="s5">
   <h2>Trabalhos relacionados</h2>
   <div class="cards" style="margin-top:30px">
-    <div class="caixa"><h3>DeepStoneAI</h3><p>Classificou os 45 litotipos do mesmo conjunto público (Xception).</p>
+    <div class="caixa"><h3>DeepStoneAI<span class="evento">SBAI 2025</span></h3><p>Classificou os 45 litotipos do mesmo conjunto público (Xception).</p>
       <p class="leva"><small>o ARIA leva</small>o classificador do estágio 1</p></div>
-    <div class="caixa"><h3>FracStoneAI</h3><p>Meu trabalho anterior: anotação à mão e YOLO11-seg.</p>
+    <div class="caixa"><h3>FracStoneAI<span class="evento">Latinoware 2026</span></h3><p>Anotação à mão e YOLO11-seg.</p>
       <p class="leva"><small>o ARIA leva</small>a anotação carrega o critério de quem anota</p></div>
-    <div class="caixa"><h3>Boxes2Pixels</h3><p>Um modelo de fundação gera os rótulos para treinar um segmentador.</p>
+    <div class="caixa"><h3>Boxes2Pixels<span class="evento">arXiv 2026</span></h3><p>Um modelo de fundação gera os rótulos para treinar um segmentador.</p>
       <p class="leva"><small>o ARIA leva</small>o arranjo Professor–Aluno</p></div>
   </div>
   <div class="caixa destaque" style="margin-top:40px"><p style="font-size:28px;color:var(--tx)"><b>Novo aqui:</b> o Professor segue um critério <b>por litotipo</b>, escrito num arquivo.</p></div>
@@ -451,25 +468,6 @@
   </div>
   <div class="caixa destaque" style="margin-top:50px"><p style="font-size:27px;color:var(--tx)"><b>Mesmo resultado:</b> 32 de 32 comparações idênticas, contagem, confiança e cada vértice, sem tolerância.</p></div>
   <div class="rodape"><span>Seções 3.5.1 e 4.2.1 (D18)</span><span class="n"></span></div>
-</section>
-
-<section class="slide" id="s15">
-  <h2>Detecções com vários pedaços</h2>
-  <div class="col2 larga">
-    <div>
-      <div class="col2" style="gap:14px">
-        <figure><img class="foto" src="midia/contornos_antes.jpg" alt="Pedaços ligados por retas" style="width:100%"><figcaption class="rot" style="margin-top:6px">antes: uma poligonal só, com pontes</figcaption></figure>
-        <figure><img class="foto" src="midia/contornos_depois.jpg" alt="Um polígono por pedaço" style="width:100%"><figcaption class="rot" style="margin-top:6px">depois: um polígono por pedaço</figcaption></figure>
-      </div>
-      <p style="font-size:17px;color:var(--tx3);margin-top:8px">Uma detecção de crack da siena_white com <span id="n-pedacos"></span> pedaços.</p>
-    </div>
-    <div>
-      <p style="margin-bottom:22px"><b>Problema:</b> a biblioteca juntava os contornos soltos de uma detecção numa poligonal só, ligada por pontes de ida e volta.</p>
-      <p style="margin-bottom:22px"><b>Correção:</b> os contornos passaram a ser extraídos direto da máscara, sem o passo que os junta. Cada pedaço vira um polígono.</p>
-      <p>A detecção continua sendo <b>uma marcação</b>: os pedaços entram e saem juntos no limiar.</p>
-    </div>
-  </div>
-  <div class="rodape"><span>Seções 3.5.2 e 4.2.3 (D21)</span><span class="n"></span></div>
 </section>
 
 <section class="slide" id="s16">
@@ -1009,7 +1007,6 @@
   const br = n => n.toLocaleString("pt-BR");
   document.getElementById("n-piso").textContent = br(PISO.n_piso);
   document.getElementById("n-autor").textContent = br(PISO.n_autor);
-  document.getElementById("n-pedacos").textContent = CONTORNOS.pedacos;
   const NS = "http://www.w3.org/2000/svg";
   // cor em var(--...) vai como estilo: atributo de SVG não resolve variável CSS, e assim o tema troca a cor
   const el = (pai, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) String(at[k]).startsWith("var(") ? e.style.setProperty(k, at[k]) : e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; pai.appendChild(e); return e; };
