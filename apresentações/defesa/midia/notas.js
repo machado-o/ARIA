@@ -1,6 +1,6 @@
 // gerado por AI/SAM/notas_defesa.py a partir do roteiro.md; não editar à mão
 window.NOTAS = {
- "gerado_em": "13/12/2026 07:55",
+ "gerado_em": "13/12/2026 11:30",
  "total_min": 25,
  "blocos": [
   {
@@ -69,37 +69,37 @@ window.NOTAS = {
   "s1": {
    "n": 1,
    "titulo": "Capa.",
-   "texto": "Boa tarde. Obrigado, professor Everson e professor Igor, por aceitarem participar da banca, e obrigado, professor Rafael, pela orientação.\n\nEu sou o Henrique, e vou apresentar o ARIA, Análise e Reconhecimento Inteligente de Anomalias. O título completo é longo; a ideia cabe numa frase: um sistema que marca anomalias em chapas de rocha ornamental seguindo um critério escrito, e diferente para cada tipo de rocha.",
+   "texto": "Boa tarde. Obrigado, professor Everson e professor Igor, por aceitarem participar da banca, e obrigado, professor Rafael, pela orientação.\n\nEu sou o Henrique e vou apresentar meu trabalho de conclusão de curso, intitulado ARIA: Pipeline hierárquico de visão computacional para marcação automatizada de anomalias por pseudo-rotulagem em chapas de rochas ornamentais com critério parametrizado por litotipo, orientado, como eu disse, pelo professor doutor Rafael Silva Guimarães.\n\nEm outras palavras: é um sistema que marca anomalias em chapas de rocha ornamental seguindo um critério diferente para cada litotipo. E quando eu digo litotipo, estou falando do nome comercial que aquela rocha tem, como o Preto São Gabriel, por exemplo.",
    "corte": false
   },
   "s1b": {
    "n": 2,
    "titulo": "Rochas ornamentais no Espírito Santo.",
-   "texto": "Antes do problema, o contexto. O Espírito Santo é o maior produtor e exportador de rochas ornamentais do Brasil, e Cachoeiro de Itapemirim, onde estamos, é um dos centros desse setor.\n\n(aponte o fluxo) O caminho de uma chapa começa na lavra, onde o bloco é extraído da pedreira. Depois vem o beneficiamento: o bloco é serrado em chapas, e as chapas são polidas.\n\nAo fim dessa cadeia, cada chapa polida passa por uma inspeção visual. Alguém olha a superfície e classifica a chapa pela qualidade comercial, e essa classe define o preço de venda.\n\n(aponte a inspeção) É nessa etapa que o ARIA atua: a foto da chapa já polida, onde se decide o que é defeito.",
+   "texto": "Antes do problema, o contexto. O Espírito Santo é o maior produtor e exportador de rochas ornamentais do Brasil, e Cachoeiro de Itapemirim é um polo desse setor.\n\n(aponte o fluxo) O ARIA entra em uma etapa do caminho da chapa que fica depois do beneficiamento: a inspeção de qualidade. (aponte a inspeção) É onde um inspetor olha a superfície da chapa polida e a classifica pela qualidade comercial, e é essa classe que define o preço de venda do produto.",
    "corte": false
   },
   "s2": {
    "n": 3,
    "titulo": "Hoje a decisão está na cabeça de quem olha.",
-   "texto": "Essa inspeção é feita a olho nu. E a decisão do inspetor não é fixa. Ela muda com o turno, com a iluminação do galpão, com o cansaço ao longo do dia, com a experiência de quem está olhando, e até com o mercado e o cliente daquela venda.\n\nO ponto que me interessa é este: o critério existe, mas ninguém consegue consultá-lo. Se duas chapas parecidas saem com classes diferentes, não há onde conferir qual regra decidiu. Não dá para comparar inspetores nem auditar a decisão.",
+   "texto": "E essa inspeção é manual, feita a olho nu. A decisão que o inspetor toma pode variar com o turno, com a iluminação do ambiente, com o cansaço ao longo do dia, seja físico ou mental, com a experiência do profissional e até com o mercado e o cliente, o que a torna muito subjetiva.\n\nE esse é o maior risco: duas chapas equivalentes podem sair com classes diferentes, e não há onde conferir qual regra decidiu. Não dá para comparar inspetores, nem auditar a decisão tomada. Ou seja: o critério existe, mas está na cabeça de cada inspetor, e ninguém consegue consultá-lo.",
    "corte": false
   },
   "s3": {
    "n": 4,
    "titulo": "Defeito ou desenho? Depende da rocha.",
-   "texto": "E existe uma dificuldade a mais, que é o coração do trabalho. (aponte as duas chapas) As duas imagens têm a mesma feição: uma linha escura cortando a chapa.\n\nNa ipanema_beige, à esquerda, a textura é uniforme, e a linha interrompe essa textura. Ali ela é defeito, e foi marcada.\n\nNa white_olympus, à direita, linhas assim são o desenho natural da pedra. São o que dá valor a ela. Nenhuma foi marcada.\n\nEntão não existe um critério só que sirva para todas as rochas. A mesma coisa é defeito numa e beleza na outra. Esse é o motivo de o critério do ARIA ser por litotipo.",
+   "texto": "E ainda existe mais uma dificuldade: as anomalias variam também com o litotipo. Nessas duas imagens vemos linhas cortando ambas as chapas. (aponte a da esquerda) Na ipanema_beige, por mais granulada que seja, a textura é uniforme, e a linha interrompe esse padrão. (aponte a da direita) Já na white_olympus, essas linhas são naturais e compõem o desenho da rocha.\n\nEntão não existe um critério só que sirva para todas as rochas. A mesma coisa é defeito numa e beleza na outra. E isso torna a automatização por visão computacional ainda mais difícil.",
    "corte": false
   },
   "s4": {
    "n": 5,
    "titulo": "Duas perguntas, uma hipótese.",
-   "texto": "Daí saem duas perguntas.\n\nA primeira: dá para escrever esse critério? Tirar da cabeça do inspetor e colocar num conjunto de parâmetros explícito, que se possa versionar, e específico por litotipo.\n\nA segunda: escrito desse jeito, ele marca melhor do que um critério único, aplicado a todas as rochas?\n\nA segunda pergunta vira a hipótese testada, a H1: o critério por litotipo produz marcações mais alinhadas ao julgamento humano do que um critério global. E \"alinhado ao julgamento humano\" foi medido por uma auditoria cega, que vou mostrar mais adiante.",
+   "texto": "Daí saem duas perguntas.\n\nA primeira: dá para escrever esse critério? Tirar da cabeça do inspetor e colocar num conjunto de parâmetros explícito, versionável e específico por litotipo?\n\nE a segunda: escrito desse jeito, ele marca melhor do que um critério único, aplicado a todas as rochas?\n\nEssa segunda vira a hipótese: um critério de marcação parametrizado por litotipo produz marcações mais alinhadas ao julgamento humano, medido em auditoria cega, do que um critério único e global. E essa auditoria cega eu mostro mais adiante.",
    "corte": false
   },
   "s5": {
    "n": 6,
    "titulo": "De onde o ARIA parte.",
-   "texto": "Três trabalhos serviram de base.\n\nO DeepStoneAI classificou os 45 litotipos deste mesmo conjunto de dados com uma rede Xception. O ARIA usa esse classificador como primeiro estágio: é ele que diz qual é a rocha.\n\nO FracStoneAI segmentou defeitos com YOLO11, a partir de anotação feita à mão. A lição que trago dele é que a anotação carrega o critério de quem anota: quem desenha os polígonos está decidindo, sem escrever, o que é defeito.\n\nO Boxes2Pixels mostrou que um modelo de fundação pode gerar os rótulos para treinar um segmentador menor. Daí vem o arranjo de Professor e Aluno.\n\n(aponte a caixa de baixo) O que este trabalho acrescenta é o Professor seguir um critério por litotipo, escrito num arquivo.",
+   "texto": "Como trabalhos relacionados, eu trouxe três principais.\n\nO DeepStoneAI, trabalho do qual eu fiz parte, classificou os 45 litotipos deste mesmo conjunto de dados com uma rede Xception. O ARIA reproduz esse classificador com alguns ajustes.\n\nO FracStoneAI, do qual sou primeiro autor, segmentou defeitos com o YOLO11 a partir de anotação feita à mão. E ele mostrou como a anotação carrega o critério de quem anota.\n\nE o Boxes2Pixels mostrou que um modelo de fundação pode gerar os rótulos para treinar um segmentador menor. Daí vem o arranjo de Professor e Aluno.\n\n(aponte o quadro do ARIA) O ARIA contribui com a calibração por litotipo, a regra do limiar, a varredura offline, o experimento de quatro braços e as três ferramentas usadas na metodologia. Essas contribuições vão fazer mais sentido ao longo da apresentação.",
    "corte": true
   },
   "s6": {

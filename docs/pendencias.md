@@ -39,9 +39,8 @@ ou Salvar. Todo vídeo tem agora uma barra clicável embaixo e as teclas `,` (�
 saem do `fluxo_defesa.py` (7 chapas por litotipo: 4 de calibração + 3 do teste). Fala combinada: a
 animação mostra a **arquitetura**; no experimento o litotipo veio da pasta do dataset, não do
 Xception; é **um** SAM3 configurado por litotipo; as marcações viram treino do Aluno (futuro).
-**Ainda a fazer:** fala do vídeo do calibrador no `roteiro.md` (agora 70 s) e as explicações
-adiadas de 11/12 (joelho frase a frase, slide 15, "a regra não sabe o que é defeito", slide 24,
-recall do Único = 81,7%, pesquisa sobre varredura offline do limiar, como dizer o resultado da H1).
+**Ainda a fazer:** fala do vídeo do calibrador no `roteiro.md` (agora 70 s). As explicações
+adiadas de 11/12 estão na seção "Para estudar antes da defesa", abaixo.
 A versão preparada para 09/12 está guardada em `apresentações/defesa/versao-09-12.html` (usa as mesmas
 `midia/` e `fontes/`; a cópia exata, com as figuras daquele dia, é o commit `ae103db`). O número do
 rodapé dos slides é automático (posição do slide), desde 10/12.
@@ -71,6 +70,41 @@ Publicação até fevereiro de 2027 (informada em
 passos sugeridos). As que forem aceitas entram aqui como itens.
 
 ---
+
+## Para estudar antes da defesa (o Claude explica)
+
+Assuntos em que o Henrique pediu uma explicação antes de 14/12, para responder se a banca perguntar.
+Riscar quando explicado. As perguntas prováveis da banca, com respostas curtas, já estão em
+[`reflexao.md`](reflexao.md), seção 9 (lidas em 30/11; o texto foi revisto por elas, item 6 da
+revisão em sessões); os anexos da defesa têm seis delas em slide ("Perguntas prováveis").
+
+Pedidas em 11/12 (mensagem da rodada de revisão; numeração dos slides de hoje, 31 slides):
+
+- [ ] **Slide 16, a regra do joelho:** explicar cada frase do slide ("entendo em partes").
+- [ ] **Slide 17, rodar uma vez e filtrar depois:** pesquisar se a varredura offline do limiar já
+  existe na literatura; se não, ela entra como contribuição (já está na lista do slide 6).
+- [ ] **Slide 23, o resultado da H1:** como dizer o resultado ("minha maior preocupação para a
+  apresentação").
+- [ ] **Slide 24, os braços sobre a mesma chapa:** por que o recall do Único é 81,7% e não 100%,
+  se ele marca tudo.
+- [ ] **Slide 25, por que a H1 não se sustentou:** o que quer dizer "a regra não sabe o que é
+  defeito".
+- [ ] **Slide 26, o que fica de pé:** explicar o slide.
+- [ ] **D21 (o slide "Detecções com vários pedaços" saiu em 12/12):** o que mudou para os contornos
+  pararem de ser ligados por retas. Só se a banca perguntar.
+
+Do dia 13/12 e de antes:
+
+- [ ] **Perguntas prováveis da banca** (`reflexao.md`, seção 9): repassar uma a uma, em simulação
+  (o Claude pergunta, o Henrique responde). Inclui hipótese que mudou, autor que calibrou e julgou,
+  recall relativo, regra rejeitada 45 vezes, critério único "feito para perder", três chapas por
+  rocha, `train/` × `test/`, a `white stain`, o lado esquerdo da curva e os 644 *pixels*.
+- [ ] **A Marcelli e o critério compartilhado** (item 6 da revisão em sessões): os agradecimentos
+  dizem que o Henrique aprendeu a enxergar defeitos ao lado dela; a banca pode perguntar se os dois
+  têm o mesmo critério. Há slide no anexo ("Você aprendeu com a avaliadora…"); ensaiar a resposta.
+- [ ] **Boxes2Pixels** (Lendering, Akdag e Bondarev, arXiv 2026; Seção 2.8): como funciona (caixa
+  desenhada → SAM → máscara ruidosa → segmentador compacto), como trata o ruído das máscaras e em que
+  o ARIA difere. Pedido em 13/12. Resumo no anexo "Trabalhos relacionados, em detalhe" da defesa.
 
 ## Auditoria cega do experimento
 

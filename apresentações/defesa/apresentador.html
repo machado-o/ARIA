@@ -11,18 +11,20 @@
   AI/SAM/notas_defesa.py. O fundo é sempre escuro: a banca não vê esta tela, e um monitor claro na mesa
   ilumina quem apresenta numa sala escura.
 
-  Layout: o slide atual grande à esquerda e a fala embaixo dele; à direita, o próximo (menor) e o
-  roteiro em partes, com a hora planejada de cada uma; o relógio no rodapé. As molduras são 16:9 exatos
-  (sem faixa preta), e tudo escala com a altura da tela: num monitor 1366×768 fica igual, só menor.
+  Layout (13/12): a fala ocupa a coluna da direita de cima a baixo; à esquerda, o slide atual e, embaixo
+  dele, o próximo numa linha de texto. A miniatura do próximo continua existindo, escondida: é ela que
+  diz se o próximo passo é um clique no mesmo slide. O relógio fica no rodapé.
+  Tela cheia: o navegador só deixa uma janela entrar em tela cheia com um toque nela mesma; por isso a
+  primeira tecla ou clique nesta tela já a põe em tela cheia (o F continua alternando).
 -->
 <style>
   :root{
     --mesa:#0F1215; --sup:#1C2026; --linha:rgba(255,255,255,.10); --borda:#3a4048;
     --tx:#ECECE7; --tx2:#A7ADB3; --tx3:#6f767d; --teal:#34D6C8; --amber:#E0913A;
     --f-tit:"Newsreader",Georgia,serif; --f-txt:"Public Sans",system-ui,sans-serif;
-    --wa:min(102vh, 61vw);                 /* largura do slide atual */
-    --wp:calc(var(--wa) * .46);            /* largura do próximo */
+    --wa:min(64vh, 40vw);                  /* largura do slide atual */
     --vao:clamp(24px, 2.6vw, 48px);        /* entre as duas colunas */
+    --borda-x:clamp(18px, 2.4vw, 46px);
     --fala:26px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -31,10 +33,13 @@
   .num,#decorrido,#faltam,#hora,#roteiro .t,#roteiro .s,#lista .n,#rot-atual,#rot-prox{font-variant-numeric:tabular-nums}
 
   /* ---------------------------------------------------------------- palco */
-  .palco{display:grid;grid-template-columns:var(--wa) var(--wp);grid-template-rows:auto minmax(0,1fr);
-    justify-content:center;column-gap:var(--vao);row-gap:2.2vh;padding-top:2.4vh;min-height:0}
-  .agora{grid-column:1;grid-row:1}
-  .lado{grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .palco{display:grid;grid-template-columns:var(--wa) minmax(0,1fr);column-gap:var(--vao);
+    padding:2.4vh var(--borda-x) 0;min-height:0}
+  .agora{grid-column:1;display:flex;flex-direction:column;min-height:0}
+  .prox{margin-top:2vh;font-size:clamp(14px, 1.6vh, 19px);color:var(--tx3);line-height:1.5}
+  .prox b{font-weight:500;color:var(--tx3)}
+  #rot-prox{color:var(--tx2);font-weight:600}
+  .tela.escondida{position:fixed;left:-10000px;top:0;width:800px;visibility:hidden}
 
   .rot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:1vh;
     font-size:clamp(13px, 1.45vh, 17px);color:var(--tx3);white-space:nowrap}
@@ -50,31 +55,17 @@
   #mini-prox{pointer-events:none}
 
   /* ---------------------------------------------------------------- fala */
-  .fala{grid-column:1;grid-row:2;min-height:0;overflow:auto;padding:.2vh 0 1.4vh;
+  .fala{grid-column:2;min-height:0;overflow:auto;padding:0 .6em 2vh 0;
     scrollbar-width:thin;scrollbar-color:var(--borda) transparent}
   #fala-tit{font-family:var(--f-tit);font-weight:600;font-size:calc(var(--fala) * 1.12);line-height:1.2;margin-bottom:.3em}
-  #fala-txt{font-size:var(--fala);line-height:1.48;max-width:72ch}
+  #fala-txt{font-size:var(--fala);line-height:1.5;max-width:68ch}
   #fala-txt p{margin:0 0 .65em}
   .cena{color:var(--teal)}
 
-  /* ---------------------------------------------------------------- roteiro (coluna da direita) */
-  .roteiro{margin-top:3.4vh;font-size:clamp(13px, 1.42vh, 17px)}
-  .roteiro h2{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-tit);font-weight:600;
-    font-size:1.3em;color:var(--tx2);margin-bottom:.5em}
-  .roteiro h2 small{font-family:var(--f-txt);font-weight:400;font-size:.72em;color:var(--tx3)}
-  #roteiro{list-style:none}
-  #roteiro li{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:.9em;padding:.48em 0 .48em .8em;
-    border-left:2px solid var(--linha);color:var(--tx2)}
-  #roteiro .t,#roteiro .s{color:var(--tx3)}
-  #roteiro .b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #roteiro li.feito{color:var(--tx3)}
-  #roteiro li.on{border-left-color:var(--teal);color:var(--tx);font-weight:600}
-  #roteiro li.on .t{color:var(--teal)}
-  #roteiro li.fim{border-left-color:transparent;color:var(--tx3)}
-  #gerado{margin-top:1.4vh;font-size:clamp(11px, 1.15vh, 13px);color:var(--tx3)}
+  #gerado{margin-top:auto;padding-top:1.4vh;font-size:clamp(11px, 1.15vh, 13px);color:var(--tx3)}
 
   /* ---------------------------------------------------------------- rodapé */
-  .rodape{width:calc(var(--wa) + var(--vao) + var(--wp));margin:0 auto;display:flex;align-items:center;gap:clamp(14px, 1.3vw, 26px);
+  .rodape{margin:0 var(--borda-x);display:flex;align-items:center;gap:clamp(14px, 1.3vw, 26px);
     padding:1.3vh 0 1.7vh;border-top:1px solid var(--linha);font-size:clamp(14px, 1.5vh, 18px);color:var(--tx2);white-space:nowrap}
   #relogio-botao{flex:none;width:2.1em;height:2.1em;border-radius:50%;border:1px solid var(--borda);background:none;
     color:var(--tx);font:inherit;font-size:.85em;cursor:pointer;display:grid;place-items:center}
@@ -118,6 +109,8 @@
   <section class="agora">
     <p class="rot"><span class="nome vivo">Agora</span><span id="rot-atual"></span></p>
     <div class="tela"><iframe id="mini-atual" src="index.html?modo=miniatura" title="slide atual"></iframe></div>
+    <p class="prox"><b>Próximo:</b> <span id="rot-prox"></span></p>
+    <p id="gerado"></p>
   </section>
 
   <div class="fala" id="fala">
@@ -126,15 +119,7 @@
     <div id="fala-txt"></div>
   </div>
 
-  <aside class="lado">
-    <p class="rot"><span class="nome">Próximo</span><span id="rot-prox"></span></p>
-    <div class="tela"><iframe id="mini-prox" src="index.html?modo=miniatura" title="próximo slide" tabindex="-1"></iframe></div>
-    <section class="roteiro" id="roteiro-caixa" hidden>
-      <h2>Roteiro <small id="roteiro-total"></small></h2>
-      <ol id="roteiro"></ol>
-    </section>
-    <p id="gerado"></p>
-  </aside>
+  <div class="escondida tela" aria-hidden="true"><iframe id="mini-prox" src="index.html?modo=miniatura" title="próximo slide" tabindex="-1"></iframe></div>
 </main>
 
 <footer class="rodape">
@@ -213,7 +198,6 @@
       $("fala").scrollTop = 0;
     }
     document.querySelectorAll("#lista button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
-    marcarRoteiro(id);
   }
   function pintarProx(){
     if (!estadoSala || !proxEstado || !indice) return;
@@ -222,37 +206,12 @@
     if (p.id === a.id && p.passo === a.passo) rot.append(numero(a.id) ? "fim da apresentação" : "use ← para voltar");
     else if (p.id === a.id) rot.append(`mais um clique no ${numero(a.id)}`);
     else {
-      rot.append(`${numero(p.id) || tituloDe(p.id)} `);
+      const fp = fala(p.id);
+      rot.append(numero(p.id) ? `${numero(p.id)}. ${fp ? fp.titulo.replace(/\.$/, "") : tituloDe(p.id)} ` : `${tituloDe(p.id)} `);
       const f = fala(p.id);
       if (f && f.corte) rot.append(span("corte", "✂ dá para cortar"));
     }
     pintarRelogio();
-  }
-
-  // roteiro: as partes do roteiro.md com a hora planejada de início de cada uma
-  function montarRoteiro(){
-    $("roteiro-caixa").hidden = !roteiroOk;
-    if (!roteiroOk) return;
-    let t = 0;
-    const linhas = NOTAS.blocos.map(b => {
-      const li = document.createElement("li");
-      li.append(span("t", mmss(t * 60)), span("b", b.nome), span("s", `${numero(b.ids[0])}–${numero(b.ids[b.ids.length - 1])}`));
-      t += b.min;
-      return li;
-    });
-    const fim = document.createElement("li");
-    fim.className = "fim";
-    fim.append(span("t", mmss(t * 60)), span("b", "fim do roteiro"), span("s", NOTAS.total_min > t ? `folga de ${NOTAS.total_min - t} min` : ""));
-    $("roteiro").replaceChildren(...linhas, fim);
-    $("roteiro-total").textContent = `${t} de ${NOTAS.total_min} min`;
-  }
-  function marcarRoteiro(id){
-    if (!roteiroOk) return;
-    const k = NOTAS.blocos.findIndex(b => b.ids.includes(id));
-    [...$("roteiro").children].forEach((li, i) => {
-      li.classList.toggle("on", i === k);
-      li.classList.toggle("feito", k >= 0 && i < k);
-    });
   }
 
   function montarLista(){
@@ -295,8 +254,8 @@
     const m = e.data;
     if (!m || !m.tipo) return;
     if (e.source === fAtual.contentWindow) {
-      if (m.tipo === "indice") { indice = m.slides; conferirRoteiro(); montarLista(); montarRoteiro(); sincronizar(); }
-      else if (m.tipo === "clique") { enviarSala(m); enviarMini(fAtual, m); }   // vale na sala e na miniatura
+      if (m.tipo === "indice") { indice = m.slides; conferirRoteiro(); montarLista(); sincronizar(); }
+      else if (m.tipo === "clique") { telaCheiaNoPrimeiroToque(); enviarSala(m); enviarMini(fAtual, m); }   // vale na sala e na miniatura
       else if (m.tipo === "tecla") tecla(m.key);
     } else if (e.source === fProx.contentWindow) {
       if (m.tipo === "indice") sincronizar();          // a miniatura do próximo (re)carregou
@@ -364,14 +323,25 @@
   // ------------------------------------------------ teclas
   const AVANCAR = ["ArrowRight", " ", "PageDown", "Enter"], RECUAR = ["ArrowLeft", "PageUp", "Backspace"];
   function fonte(passo){
-    // sem tamanho escolhido, a letra acompanha a altura da tela: 26 px num monitor de 1080, 19 px num de 768
-    let px = +(localStorage.getItem("aria-fala-px") || Math.round(innerHeight / 41.5));
+    // sem tamanho escolhido, a letra acompanha a altura da tela: 32 px num monitor de 1080, 23 px num de 768
+    // (a chave mudou em 13/12 com o layout novo: o tamanho guardado no layout antigo era pequeno demais)
+    let px = +(localStorage.getItem("aria-fala-px2") || Math.round(innerHeight / 34));
     px = Math.min(48, Math.max(16, px + passo));
-    if (passo) try { localStorage.setItem("aria-fala-px", px); } catch (e) {}
+    if (passo) try { localStorage.setItem("aria-fala-px2", px); } catch (e) {}
     document.documentElement.style.setProperty("--fala", px + "px");
   }
   fonte(0);
+  // tela cheia no primeiro toque: a janela abre pelo P da apresentação, e o navegador não deixa uma
+  // janela recém-aberta entrar em tela cheia sozinha. Uma vez só: depois de um Esc, quem manda é o F.
+  let telaCheiaFeita = false;
+  function telaCheiaNoPrimeiroToque(k){
+    if (telaCheiaFeita || document.fullscreenElement || k === "f" || k === "F") return;
+    telaCheiaFeita = true;
+    document.documentElement.requestFullscreen().catch(() => { telaCheiaFeita = false; });
+  }
+  addEventListener("pointerdown", () => telaCheiaNoPrimeiroToque(), true);
   function tecla(k){
+    telaCheiaNoPrimeiroToque(k);
     if (listaAberta()) { if (k === "Escape" || k === "a" || k === "A") { fecharLista(); return true; } return false; }
     const ps = principais();
     if (AVANCAR.includes(k)) enviarSala({tipo: "cmd", cmd: "avancar"});

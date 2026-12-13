@@ -72,10 +72,34 @@
   let painel = null;                                    // a janela do apresentador, quando existe
   const enviar = msg => { if (painel && !painel.closed) painel.postMessage(msg, "*"); };
 
-  function abrirPainel(){
+  // Com duas telas e a permissão "gerenciar janelas" do Chrome (pedida no primeiro P), um P só põe a
+  // apresentação em tela cheia no projetor e abre o apresentador na tela do notebook. Sem a permissão,
+  // ou com uma tela só, abre como antes: o apresentador na mesma tela, e a apresentação vai para o
+  // projetor arrastada, com F. O projetor é a tela que não é a do notebook (isInternal); num PC sem
+  // tela interna, a que não tem esta janela.
+  async function telas(){
+    try {
+      if (!("getScreenDetails" in window)) return null;
+      const st = await navigator.permissions.query({name: "window-management"});
+      if (st.state === "prompt") { getScreenDetails().catch(() => {}); return null; }   // vale do próximo P em diante
+      if (st.state !== "granted") return null;
+      const d = await getScreenDetails();
+      if (d.screens.length < 2) return null;
+      const internas = d.screens.filter(s => s.isInternal);
+      const projetor = internas.length === 1 ? d.screens.find(s => !s.isInternal) : d.screens.find(s => s !== d.currentScreen);
+      const mesa = internas.length === 1 ? internas[0] : d.currentScreen;
+      return projetor && mesa && projetor !== mesa ? {projetor, mesa} : null;
+    } catch (e) { return null; }
+  }
+  async function abrirPainel(){
+    const t = await telas();
+    if (t && document.fullscreenElement === null)
+      document.documentElement.requestFullscreen({screen: t.projetor}).catch(() => {});
     if (painel && !painel.closed) { painel.focus(); return; }
-    painel = window.open("apresentador.html#" + ARIA.estado().id, "aria-apresentador",
-      `popup,width=${screen.availWidth},height=${screen.availHeight}`);
+    const s = t ? t.mesa : null;
+    const onde = s ? `left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`
+                   : `width=${screen.availWidth},height=${screen.availHeight}`;
+    painel = window.open("apresentador.html#" + ARIA.estado().id, "aria-apresentador", "popup," + onde);
   }
   addEventListener("keydown", e => {
     if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.altKey && !e.metaKey) abrirPainel();
