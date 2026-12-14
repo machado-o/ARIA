@@ -140,27 +140,31 @@ Primeiro, para cada limiar, é feita a contagem de quantas detecções passam de
 
 (clique) E a regra foi fixada antes da primeira calibração, com as mesmas constantes para os 45 litotipos. Ela não foi ajustada depois de ver resultado.
 
-**17. Rodar uma vez e filtrar depois.** ✂ Para o slider responder na hora, mudei a forma de rodar o SAM.
+**17. Rodar uma vez e filtrar depois.** ✂ Para o slider responder na hora, mudei a forma de rodar o SAM3.
 
 O jeito ingênuo, em cima, é rodar o modelo de novo a cada valor do limiar. Isso leva minutos a cada ajuste.
 
-O jeito do ARIA, embaixo: rodo o SAM uma vez, no piso de confiança, guardo todas as detecções com a confiança de cada uma, e o limiar vira só um filtro. Leva milissegundos, sem placa de vídeo.
+O jeito do ARIA, embaixo: rodo o SAM3 uma vez, no piso de confiança, guardo todas as detecções com a confiança de cada uma, e o limiar vira só um filtro. Leva milissegundos, sem placa de vídeo.
 
-Mas isso só vale se o resultado for idêntico. Eu comparei: 32 de 32 comparações iguais, na contagem, na confiança e em cada vértice dos polígonos, sem tolerância. É como fotografar uma vez e decidir o recorte depois, na própria foto.
+Isso funciona porque o próprio modelo já aplica o limiar como um filtro, depois de detectar. É como fotografar uma vez e decidir o recorte depois, na própria foto.
+
+Mas eu não quis só confiar no código, então comparei: 32 de 32 comparações iguais, na contagem, na confiança e em cada vértice dos polígonos, sem tolerância. E isso em três execuções, em duas versões da biblioteca.
 
 ## O que a calibração mostrou (≈ 2 min)
 
-**18. A regra acha a posição; o humano define o nível.** Feitas as 11 calibrações, comparei o limiar da regra com o meu.
+**18. A regra acha a posição; o humano define o nível.** Depois de calibrar as 11 rochas, eu comparei o limiar da regra com o meu.
 
-(aponte as três imagens) Nesta chapa da ipanema_beige: mesma imagem, mesmas palavras. Pela regra, 23 marcações. Pelo meu limiar, 4.
+(aponte as três imagens) Nesta chapa da ipanema_beige, com a mesma imagem e as mesmas palavras, a regra deu 23 marcações, e o meu limiar, 4. Essa mancha roxa grande é o fundo granulado da pedra, ou seja, a regra marcou o desenho da rocha como defeito.
 
-Isso se repetiu em tudo: o meu limiar ficou acima do da regra em 45 de 45 pares de litotipo e sonda, em torno de 3 vezes.
+Nem sempre a regra marcou a matriz, como aqui, mas eu sempre subi o limiar: o meu ficou acima do da regra em 45 de 45 pares de litotipo e sonda, com uma mediana de 3,3 vezes.
 
-Mas os dois andam juntos, com correlação de 0,71 entre os logaritmos. É como Celsius e Fahrenheit: os números são diferentes, mas concordam sobre qual dia foi mais quente. A regra acha a posição de cada sonda; o humano define o nível.
+Mas os dois andam juntos: a correlação entre eles é de 0,71. O que quer dizer que onde a regra corta alto, eu também cortei alto. É como Celsius e Fahrenheit: os números são diferentes, mas concordam sobre qual dia foi mais quente. A regra acha a posição de cada sonda; o humano define o nível.
 
-**19. O limite do vocabulário.** Nas rochas movimentadas, apareceu um problema diferente. (aponte a chapa) Esta é a white_mirage. No limiar da regra, a chapa fica quase toda coberta; no meu, 9 marcações.
+**19. O limite do vocabulário.** Nas rochas movimentadas, apareceu um problema diferente. (aponte a chapa) Esta é a white_mirage, já no meu limiar, com 9 marcações. Mas mesmo assim ficou faltando coisa, e eu escrevi isso no critério: "não consegui marcar tudo que queria com essas sondas".
 
-Mas o problema ali não é o limiar. O SAM3 não foi treinado com conhecimento geológico nem comercial de rochas. Para algumas anomalias dessas rochas, nenhuma das sete palavras acerta. Subir ou descer o limiar só troca marcar demais por não marcar nada.
+(aponte o primeiro quadro) E o problema não é o limiar. O quanto eu subi em relação à regra foi praticamente igual nas rochas movimentadas e nas outras: 3,15 contra 3,58.
+
+(aponte o segundo quadro) A diferença está no que marcar. Em 3 das 4 movimentadas, eu escrevi no critério que as sondas não eram suficientes. Nas outras sete, isso só aconteceu uma vez. O SAM3 não foi treinado com conhecimento geológico nem comercial de rochas, então para algumas anomalias nenhuma das sete palavras acerta.
 
 Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza. Guardem essa ideia: ela volta no fim.
 
