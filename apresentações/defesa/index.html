@@ -199,19 +199,29 @@
   .nums3 span{font-size:20px;color:var(--tx2)}
   .fecho{margin-top:30px;font-size:28px;color:var(--tx);max-width:none}
   .fecho b{color:var(--teal)}
-  .qq{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .qq>div{background:var(--bg2);border:1px solid var(--linha);border-radius:8px;padding:18px 24px}
-  .qq>div.dif{border-color:var(--amber)}
-  .qq small{font-size:17px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
-  .qq p{font-size:20px;color:var(--tx2);margin:2px 0 10px}
-  .qq .par{display:flex;gap:44px}
-  .qq .par span{font-size:18px;color:var(--tx3)}
-  .qq .par b{display:block;font-family:var(--f-tit);font-size:46px;color:var(--tx);line-height:1.05}
-  .qq em{display:block;margin-top:8px;font-style:normal;font-size:20px;color:var(--teal)}
-  .qq .dif em{color:var(--amber)}
   .bracos.grande td{font-size:27px;padding-top:16px;padding-bottom:16px} .bracos.grande td:first-child{font-size:31px}
   table.texto.grande td{font-size:27px;padding-top:16px;padding-bottom:16px} table.texto.grande td:first-child{font-size:31px}
   .h1cards h3{font-size:31px}
+  .bracos.media td{font-size:23px;padding-top:14px;padding-bottom:14px;white-space:nowrap} .bracos.media td:first-child{font-size:27px}
+  .bracos.media td.h1{padding-left:12px;width:auto}
+  .decide{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+  .decide>div{background:var(--bg2);border:1px solid var(--linha);border-radius:8px;padding:30px 32px 40px}
+  .decide>div.on{border-color:var(--teal)}
+  .decide small{font-size:17px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
+  .decide h3{font-size:36px;margin:12px 0 14px}
+  .decide .on h3{color:var(--teal)}
+  .decide p{font-size:24px;line-height:1.45;color:var(--tx2)}
+  .decide p b{color:var(--tx)}
+  .lf{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:24px}
+  .lf>div{background:var(--bg2);border:1px solid var(--linha);border-top:4px solid var(--amber);border-radius:8px;padding:26px 34px 34px}
+  .lf>div.fut{border-top-color:var(--teal)}
+  .lf small{font-size:17px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
+  .lf h3{font-size:38px;margin:12px 0 20px}
+  .lf .lim h3{color:var(--amber)} .lf .fut h3{color:var(--teal)}
+  .lf ul{list-style:none;display:grid;gap:16px}
+  .lf li{font-size:24px;line-height:1.4;color:var(--tx2);padding-left:26px;position:relative}
+  .lf li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--amber)}
+  .lf .fut li::before{background:var(--teal)}
   .grupo{background:var(--bg2);border:1px solid var(--linha);border-radius:8px;padding:22px 24px 24px}
   .grupo.lim{border-color:var(--teal)}
   .grupo h3{font-size:26px;margin-bottom:4px}
@@ -631,51 +641,44 @@
 
 <section class="slide" id="s17">
   <h2>O limite do vocabulário</h2>
-  <div style="display:grid;grid-template-columns:560px 1fr;gap:40px;align-items:start;margin-top:6px">
-    <div><div class="foto" style="width:560px;height:369px;overflow:hidden;position:relative"><img src="midia/exemplos/exemplo_white_mirage_forte.jpg" alt="" style="position:absolute;left:-1123px;top:0;width:1683px;max-width:none"></div>
-      <p style="font-size:19px;margin-top:8px">white_mirage no limiar do autor: 9 marcações, e ainda faltou o que marcar</p>
-      <p class="pergunta" style="font-size:22px;margin-top:14px">“Não consegui marcar tudo que queria com essas sondas…”</p></div>
-    <div><div class="qq" style="grid-template-columns:1fr;gap:20px">
-      <div><small>quanto marcar</small><p>razão mediana autor ÷ regra</p><div class="par"><span><b>3,15</b>movimentadas</span><span><b>3,58</b>demais</span></div><em>igual nos dois grupos</em></div>
-      <div class="dif"><small>o que marcar</small><p>critério escrito: “sondas insuficientes”</p><div class="par"><span><b>3 de 4</b>movimentadas</span><span><b>1 de 7</b>demais</span></div><em>aqui está a diferença</em></div>
-    </div></div>
+  <div class="tripla"><span>original</span><span>limiar da regra</span><span>limiar do autor: <b>9 marcações</b></span></div>
+  <img class="foto" src="midia/exemplos/exemplo_white_mirage_forte.jpg" alt="white_mirage forte: original, regra e autor" style="width:1392px;max-height:330px;object-fit:cover;object-position:top">
+  <div class="legenda" style="margin-bottom:28px"><span style="--c:#285AFF">vein</span><span style="--c:#FF4628">crack</span><span style="--c:#FFAA00">stain</span><span style="--c:#C828C8">dark patches</span><span style="--c:#F0E63C">light spot</span><span style="--c:#5AFF78">scratch</span><span style="--c:#00D2E6">white stain</span></div>
+  <div class="col2">
+    <p>O modelo de fundação não foi treinado com conhecimento <b>geológico</b> nem <b>comercial</b> de rochas. Para certas anomalias, nenhuma palavra acerta, e mexer no limiar não resolve.</p>
+    <p class="pergunta" style="font-size:30px">Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza.</p>
   </div>
-  <p class="pergunta" style="font-size:28px;margin-top:30px">Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza.</p>
-  <div class="rodape"><span>Seção 4.3.2. white_mirage, imagem forte, partição de treinamento</span><span class="n"></span></div>
+  <div class="rodape"><span>Seção 4.3.2. white_mirage, imagem forte: no limiar da regra a chapa fica quase toda coberta</span><span class="n"></span></div>
 </section>
 
 <!-- ================================================================ EXPERIMENTO -->
 
 <section class="slide" id="s18">
   <h2>Os quatro braços do experimento</h2>
-  <div class="col2 larga" style="align-items:center;margin-top:20px">
-    <table class="bracos grande">
+  <div style="display:grid;grid-template-columns:560px 1fr;gap:40px;align-items:center;margin-top:50px">
+    <svg id="svg-bracos" viewBox="0 50 800 350" style="width:100%;display:block" aria-label="Braços encaixados, área proporcional ao número de marcações"></svg>
+    <div><table class="bracos media" style="width:100%">
       <tr><th>Braço</th><th>Sondas</th><th>Limiar</th><th></th></tr>
       <tr><td>Único</td><td>todas</td><td>regra com as 11 rochas juntas</td><td class="h1" rowspan="2">H1</td></tr>
       <tr><td>Regra-todas</td><td>todas</td><td class="muda">regra por litotipo</td></tr>
       <tr><td>Regra-autor</td><td class="muda">as que eu escolhi</td><td>regra por litotipo</td><td class="vazio"></td></tr>
       <tr><td>Ajustado</td><td>as que eu escolhi</td><td class="muda">o que eu escolhi</td><td class="vazio"></td></tr>
-    </table>
-    <svg id="svg-bracos" viewBox="0 0 800 420" style="width:100%;display:block" aria-label="Braços encaixados, área proporcional ao número de marcações"></svg>
+    </table><p style="font-size:20px;color:var(--tx3);margin-top:12px">Em destaque, o que cada braço muda em relação ao de cima.</p></div>
   </div>
-  <p style="margin-top:30px;font-size:22px;color:var(--tx3)">Em destaque, o que cada braço muda em relação ao de cima.</p>
-  <p style="margin-top:24px;font-size:28px;max-width:none">A H1 compara dois braços automáticos: a <b>mesma regra</b>, por litotipo ou com as 11 rochas juntas. Comparar com o Ajustado seria comparar o meu olho com uma regra.</p>
+  <div style="margin-top:80px"><p style="font-size:28px;max-width:none;border-left:3px solid var(--teal);padding-left:24px">A H1 compara dois braços automáticos: a <b>mesma regra</b>, por litotipo ou com as 11 rochas juntas. Comparar com o Ajustado seria comparar o meu olho com uma regra.</p></div>
   <div class="rodape"><span>Seção 3.10. Área dos círculos proporcional às marcações nas 33 chapas</span><span class="n"></span></div>
 </section>
 
 <section class="slide" id="s19">
   <h2>Auditoria cega</h2>
-  <div style="display:grid;grid-template-columns:860px 1fr;gap:40px;align-items:start">
-    <video src="midia/auditoria.mp4" muted playsinline preload="auto" poster="midia/auditoria_app.png" style="width:100%;display:block;border-radius:6px;box-shadow:var(--sombra)"></video>
-    <div style="display:grid;gap:16px">
-      <div class="caixa" style="padding:18px 22px"><p class="pergunta" style="font-size:24px;margin-bottom:6px">"Você marcaria esta região como defeito?"</p><p style="font-size:19px">sim · não · não sei, sem saber de que braço veio</p></div>
-      <div class="mini-stats">
-        <div class="stat"><b>33</b><span>chapas do teste, 3 por litotipo</span></div>
-        <div class="stat"><b>420</b><span>marcações sorteadas</span></div>
-      </div>
-      <div class="medida"><p><b class="p">Precisão:</b> do que o braço marcou, quanto foi aceito.</p></div>
-      <div class="medida r"><p><b class="r">Recall relativo:</b> do que algum braço marcou e foi aceito, quanto este braço também marcou.</p></div>
-      <p style="font-size:17px;color:var(--tx3)">Julgaram separados: a <b>avaliadora</b> (referência, sem contato com a calibração) e o <b>autor</b>.</p>
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center;margin-top:8px">
+    <video src="midia/auditoria.mp4" muted playsinline preload="auto" poster="midia/auditoria_app.png" style="display:block;width:100%;border-radius:6px;box-shadow:var(--sombra)"></video>
+    <div class="garante" style="gap:24px">
+      <div><h3>Às cegas</h3><p>“Você marcaria esta região como defeito?” sem saber de que braço veio</p></div>
+      <div><h3>33 chapas, 420 marcações</h3><p>do teste, 3 por litotipo, sorteadas entre os braços</p></div>
+      <div><h3>Precisão</h3><p>do que o braço marcou, quanto foi aceito</p></div>
+      <div style="border-left-color:var(--amber)"><h3>Recall relativo</h3><p>do que algum braço marcou e foi aceito, quanto este também marcou</p></div>
+      <p style="font-size:18px;color:var(--tx3);border:none;padding:0">Julgaram separados: a avaliadora (referência) e o autor.</p>
     </div>
   </div>
   <div class="rodape"><span>Demonstração com o aplicativo enviado e as respostas reais da avaliadora nas cinco primeiras. Seção 3.9. Pooling, como em recuperação de informação</span><span class="n"></span></div>
@@ -683,16 +686,17 @@
 
 <section class="slide" id="s20">
   <h2>Regra de decisão</h2>
-  <table class="texto grande" style="margin-top:16px">
-    <tr><td>Dominância</td><td>Um braço vence se for melhor numa medida (IC 95% da diferença todo acima de zero) e não pior na outra.</td></tr>
-    <tr><td>Troca</td><td>Cada braço melhor numa medida: <b class="p">a precisão desempata</b>.</td></tr>
-    <tr><td>Empate</td><td>Sem diferença nas duas: a H1 não é confirmada, e o IC diz o maior efeito compatível.</td></tr>
-  </table>
-  <div class="col2" style="margin-top:50px">
-    <p style="font-size:26px"><b>Por que a precisão desempata:</b> as marcações do Professor viram rótulo de treino, e rótulo errado é aprendido pela rede. E defeito é raro: a maioria das chapas chega limpa, e quem marca muito erra quase sempre.</p>
-    <p class="pergunta" style="font-size:31px">Um alarme de incêndio que dispara toda semana não deixa passar nenhum incêndio, mas ninguém mais leva a sério.</p>
+  <p style="font-size:22px;color:var(--tx3);margin-top:-4px">Registrada em 25/11/2026, antes de enviar o pacote à avaliadora.</p>
+  <div class="decide">
+    <div><small>caso 1</small><h3>Dominância</h3><p>Melhor numa medida, com o IC 95% da diferença todo acima de zero, e não pior na outra: <b>vence</b>.</p></div>
+    <div class="on"><small>caso 2</small><h3>Troca</h3><p>Cada braço melhor numa medida: <b>a precisão desempata</b>.</p></div>
+    <div><small>caso 3</small><h3>Empate</h3><p>Sem diferença nas duas: a H1 <b>não é confirmada</b>, e o IC diz o maior efeito compatível.</p></div>
   </div>
-  <div class="rodape"><span>Seções 2.6 e 3.10.1. Registrada em 25/11/2026, antes do envio à avaliadora</span><span class="n"></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:70px;align-items:center">
+    <p style="font-size:26px;max-width:none"><b style="color:var(--tx)">Por que a precisão desempata:</b> as marcações viram rótulo de treino, e rótulo errado o Aluno aprende. E defeito é raro: a maioria das chapas chega limpa.</p>
+    <p class="pergunta" style="font-size:31px;border-left:3px solid var(--teal);padding-left:28px">Um alarme de incêndio que dispara toda semana não deixa passar nenhum incêndio, mas ninguém mais leva a sério.</p>
+  </div>
+  <div class="rodape"><span>Seções 2.6 e 3.10.1</span><span class="n"></span></div>
 </section>
 
 <section class="slide" id="s21">
@@ -740,7 +744,7 @@
       <p style="font-size:27px;line-height:1.45;margin-top:10px">Na nevada_black, calibrei <code>light spot</code> para as partes brancas: eram <b>cristais de plagioclásio</b>, que dão valor à rocha.</p>
     </div>
   </div>
-  <p style="margin-top:56px;font-size:30px;max-width:none;border-left:3px solid var(--teal);padding-left:24px">Amostra pequena: <b>33 chapas</b>. A forma mais forte da H1, com <b>quem conhece cada rocha</b>, ficou sem teste.</p>
+  <p style="margin-top:56px;font-size:30px;max-width:none;border-left:3px solid var(--teal);padding-left:24px">Amostra pequena: <b>33 chapas</b> e 420 marcações. Uma diferença de precisão menor que uns <b>8 pontos</b> não apareceria. E sem um <b>ground truth</b> desenhado à mão, o recall é só relativo e a borda das marcações não foi medida.</p>
   <div class="rodape"><span>Seções 4.4.2, 4.4.3, 5.1 e 5.2</span><span class="n"></span></div>
 </section>
 
@@ -798,26 +802,26 @@
 
 <section class="slide" id="s27">
   <h2>Limites e trabalhos futuros</h2>
-  <div class="col2" style="margin-top:20px">
-    <div>
-      <h3 style="font-size:34px">Limites</h3>
-      <ul class="lista" style="gap:18px;margin-top:14px">
-        <li style="font-size:25px">Imagens reduzidas a 644 pixels: defeito muito fino pode sumir</li>
-        <li style="font-size:25px">Calibrador sem formação em geologia</li>
-        <li style="font-size:25px">Sem referência desenhada à mão: recall só relativo, borda não medida</li>
-        <li style="font-size:25px">Três chapas por litotipo; uma avaliadora, que não é inspetora</li>
-        <li style="font-size:25px">Só a faixa A; o Aluno não foi treinado</li>
+  <div class="lf">
+    <div class="lim">
+      <small>o que este trabalho não cobre</small><h3>Limites</h3>
+      <ul>
+        <li>Imagens reduzidas a 644 pixels: defeito muito fino pode sumir</li>
+        <li>Calibrador sem formação em geologia</li>
+        <li>Sem referência desenhada à mão: recall só relativo, borda não medida</li>
+        <li>Três chapas por litotipo; uma avaliadora, que não é inspetora</li>
+        <li>Só a faixa A</li>
       </ul>
     </div>
-    <div>
-      <h3 style="font-size:34px">Futuro</h3>
-      <ul class="lista" style="gap:18px;margin-top:14px">
-        <li style="font-size:25px">Calibração por especialistas, com veto de feições (o plagioclásio)</li>
-        <li style="font-size:25px">Regra calibrada por julgamentos, não por contagem</li>
-        <li style="font-size:25px">Vocabulário de sondas para as rochas movimentadas</li>
-        <li style="font-size:25px">Ensinar o vocabulário das rochas ao modelo: ajuste fino com imagens de chapas legendadas com termos geológicos e comerciais</li>
-        <li style="font-size:25px">Faixas B, C e D; resolução de 1.008 pixels</li>
-        <li style="font-size:25px">Treinar o Aluno: especialistas por litotipo × generalista</li>
+    <div class="fut">
+      <small>o que vem a seguir</small><h3>Futuro</h3>
+      <ul>
+        <li>Calibração por especialistas, com veto de feições (o plagioclásio)</li>
+        <li>Regra calibrada por julgamentos, não por contagem</li>
+        <li>Vocabulário de sondas para as rochas movimentadas</li>
+        <li>Ensinar ao modelo os termos geológicos e comerciais, com ajuste fino</li>
+        <li>Faixas B, C e D; resolução de 1.008 pixels</li>
+        <li>Treinar o Aluno: especialistas por litotipo × generalista</li>
       </ul>
     </div>
   </div>

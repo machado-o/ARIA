@@ -148,7 +148,7 @@ O jeito do ARIA, embaixo: rodo o SAM3 uma vez, no piso de confiança, guardo tod
 
 Isso funciona porque o próprio modelo já aplica o limiar como um filtro, depois de detectar. É como fotografar uma vez e decidir o recorte depois, na própria foto.
 
-Mas eu não quis só confiar no código, então comparei: 32 de 32 comparações iguais, na contagem, na confiança e em cada vértice dos polígonos, sem tolerância. E isso em três execuções, em duas versões da biblioteca.
+Mas eu não quis só confiar no código, então fiz um teste. Peguei uma imagem e, para quatro sondas e oito limiares, fiz as duas coisas: rodei o SAM3 de verdade naquele limiar, e filtrei o que tinha capturado uma vez só. Isso dá 32 comparações. E eu comparei tudo: quantas detecções sobraram, a confiança de cada uma e cada ponto do contorno, sem tolerância, ou seja, tinha que ser idêntico, não parecido. Deu igual nas 32. E eu repeti isso três vezes, em duas versões da biblioteca.
 
 ## O que a calibração mostrou (≈ 2 min)
 
@@ -160,105 +160,103 @@ Nem sempre a regra marcou a matriz, como aqui, mas eu sempre subi o limiar: o me
 
 Mas os dois andam juntos: a correlação entre eles é de 0,71. O que quer dizer que onde a regra corta alto, eu também cortei alto. É como Celsius e Fahrenheit: os números são diferentes, mas concordam sobre qual dia foi mais quente. A regra acha a posição de cada sonda; o humano define o nível.
 
-**19. O limite do vocabulário.** Nas rochas movimentadas, apareceu um problema diferente. (aponte a chapa) Esta é a white_mirage, já no meu limiar, com 9 marcações. Mas mesmo assim ficou faltando coisa, e eu escrevi isso no critério: "não consegui marcar tudo que queria com essas sondas".
+**19. O limite do vocabulário.** Nas rochas movimentadas, apareceu um problema diferente. (aponte a chapa) Esta é a white_mirage. No limiar da regra, a chapa fica quase toda coberta; no meu, 9 marcações.
 
-(aponte o primeiro quadro) E o problema não é o limiar. O quanto eu subi em relação à regra foi praticamente igual nas rochas movimentadas e nas outras: 3,15 contra 3,58.
-
-(aponte o segundo quadro) A diferença está no que marcar. Em 3 das 4 movimentadas, eu escrevi no critério que as sondas não eram suficientes. Nas outras sete, isso só aconteceu uma vez. O SAM3 não foi treinado com conhecimento geológico nem comercial de rochas, então para algumas anomalias nenhuma das sete palavras acerta.
+Mas o problema ali não é o limiar. O SAM3 não foi treinado com conhecimento geológico nem comercial de rochas. Para algumas anomalias dessas rochas, nenhuma das sete palavras acerta. Subir ou descer o limiar só troca marcar demais por não marcar nada.
 
 Aumentar o volume do rádio não faz tocar uma estação que ele não sintoniza. Guardem essa ideia: ela volta no fim.
 
 ## O experimento e o resultado (≈ 7 min)
 
-**20. Quatro braços, cada um mudando uma coisa só.** Agora o experimento. Ele compara quatro braços, quatro jeitos de configurar o Professor, e cada um muda uma coisa só em relação ao de cima.
+**20. Quatro braços, cada um mudando uma coisa só.** Agora falando sobre o experimento. Ele compara quatro braços, que são basicamente quatro jeitos de configurar o Professor. E cada braço muda só uma coisa em relação ao de cima.
 
-O Único usa todas as sondas e um limiar da regra calculado com as 11 rochas juntas, como se fossem uma só. O Regra-todas usa a mesma regra, mas calculada por litotipo. O Regra-autor troca as sondas pelas que eu escolhi. E o Ajustado troca também o limiar pelo meu.
+O Único usa todas as sondas, e o limiar sai da regra calculada com as 11 rochas juntas, como se fossem uma rocha só. O Regra-todas usa a mesma regra, só que calculada para cada rocha separada. O Regra-autor troca as sondas pelas que eu escolhi. E o Ajustado troca também o limiar pelo meu.
 
-A H1 compara os dois primeiros. Os dois são automáticos, e a única diferença é calcular a regra por rocha ou com tudo junto. Por isso a H1 podia dar errado, e é falseável. Comparar com o Ajustado seria comparar o meu olho com uma regra.
+A H1 compara os dois primeiros. Os dois são automáticos, e a única diferença entre eles é calcular a regra por rocha ou com tudo junto. Então, se a H1 der errado, não tem como culpar outra coisa. Comparar com o Ajustado não seria justo, porque seria comparar o meu olho com uma regra.
 
-(aponte os círculos) Os círculos mostram o volume: o Único marcou 11.964 regiões nas 33 chapas de teste; o Ajustado, 474.
+(aponte os círculos) Os círculos mostram quanto cada braço marcou: o Único marcou 11.964 regiões nas 33 chapas de teste, e o Ajustado, só 474.
 
-**21. A auditoria cega.** (vídeo) Para medir qual braço está mais alinhado ao julgamento humano, fiz uma auditoria cega.
+**21. A auditoria cega.** (vídeo) Para saber qual braço marca mais parecido com uma pessoa, eu fiz uma auditoria cega.
 
-A avaliadora vê uma marcação por vez, como no vídeo, e responde: você marcaria esta região como defeito? Sim, não ou não sei. Ela não sabe de que braço veio a marcação. São marcações reais, e as respostas no vídeo são as dela.
+A avaliadora vê uma marcação por vez, como no vídeo, e responde uma pergunta só: você marcaria esta região como defeito? Sim, não ou não sei. Ela não sabe de qual braço veio a marcação. As marcações são reais, e as respostas que aparecem no vídeo são as dela.
 
-Foram 33 chapas do teste, três por litotipo, e 420 marcações sorteadas entre os quatro braços.
+Foram 33 chapas do teste, três de cada rocha, e 420 marcações sorteadas entre os quatro braços.
 
-Duas medidas. Precisão: do que o braço marcou, quanto foi aceito. Recall relativo: de tudo o que algum braço marcou e foi aceito, quanto este braço também achou. É relativo porque não mede o defeito que nenhum braço achou.
+E aí eu tiro duas medidas. A precisão: de tudo o que o braço marcou, quanto ela aceitou. E o recall relativo funciona assim: eu junto tudo o que a avaliadora aceitou, vindo dos quatro braços. Digamos que deu 100 defeitos. Aí eu pergunto, para cada braço: desses 100, quantos ele também marcou? Se ele marcou 80, o recall dele é 80%. É relativo porque só conta o que algum braço achou: o defeito que nenhum braço marcou fica de fora.
 
-A avaliadora é a referência; ela não teve contato com a calibração. Eu também julguei, separado, mas o meu julgamento não decide a H1.
+A avaliadora é a referência, e ela não teve contato nenhum com a calibração. Eu também julguei, separado, mas o meu julgamento não decide a H1.
 
-**22. A regra de decisão foi escrita antes.** Antes de mandar o pacote para a avaliadora, registrei como ia decidir, em 25 de novembro.
+**22. A regra de decisão foi escrita antes.** Antes de mandar o pacote para a avaliadora, eu deixei escrito como ia decidir o resultado. Assim eu não podia escolher a regra depois de ver os números.
 
-Dominância: um braço vence se for melhor numa medida, com o intervalo de confiança da diferença todo acima de zero, e não for pior na outra. Troca: se cada um for melhor numa medida, a precisão desempata. Empate: sem diferença nas duas, a H1 não é confirmada.
+Comparando dois braços, podem acontecer três coisas.
 
-Por que a precisão desempata? Porque as marcações do Professor viram rótulo de treino, e rótulo errado o Aluno aprende. E defeito é raro: a maioria das chapas chega limpa. Um alarme de incêndio que dispara toda semana não deixa passar nenhum incêndio, mas ninguém mais leva a sério.
+A primeira é a dominância: um braço é melhor numa medida e não é pior na outra. Aí ele vence. E "melhor" aqui quer dizer melhor de verdade: o intervalo de confiança da diferença tem que ficar todo acima de zero, ou seja, não pode ser só sorte da amostra.
 
-**23. O resultado da H1.** Este é o resultado. Olhem primeiro a coluna da precisão: Único, 28,3%; Regra-todas, 28,6%. Praticamente a mesma; a diferença é de 0,3 ponto, e o intervalo vai de menos 8 a mais 8.
+A segunda é a troca: cada braço ganha numa medida. Por exemplo, um acerta mais do que marca, e o outro acha mais coisas. Nesse caso, quem desempata é a precisão.
 
-Agora o recall: o Único acha 81,7% do que foi aceito; o Regra-todas, 50,3%. Uma diferença de 31 pontos, com o intervalo todo abaixo de zero.
+E a terceira é o empate: não tem diferença de verdade em nenhuma das duas medidas. Aí a H1 não é confirmada.
 
-(clique) Pela regra que eu fixei antes, isso é dominância do Único: igual numa medida, melhor na outra. A H1 não se sustenta nesta amostra. O Único marca 1,64 vez mais e tem 1,62 vez o recall, com a mesma precisão.
+**23. O resultado da H1.** Esse é o resultado. Olhem primeiro a coluna da precisão: o Único teve 28,3%, e o Regra-todas, 28,6%. Ou seja, praticamente igual: a diferença é de 0,3 ponto, e o intervalo vai de menos 8 a mais 8.
 
-(pausa) Em outras palavras: calcular a regra por rocha mudou quanto se marca, não a qualidade do que se marca.
+Agora o recall: o Único achou 81,7% do que foi aceito, e o Regra-todas, 50,3%. São 31 pontos de diferença, com o intervalo todo abaixo de zero.
 
-**24. Os quatro braços sobre a mesma chapa.** Para ver isso numa chapa: esta é uma shadow_white, uma chapa típica da amostra.
+(clique) Pela regra que eu escrevi antes, isso é dominância do Único: empatou numa medida e ganhou na outra. Então a H1 não se sustenta nesta amostra. O Único marca 1,64 vez mais e acha 1,62 vez mais, com a mesma precisão.
 
-(clique) Único, 387 marcações; Regra-todas, 254; Regra-autor, 250; Ajustado, 30. A avaliadora aceitou 8 das 29 sorteadas desta chapa, 28%, perto dos 29% da amostra inteira.
+(pausa) O que quer dizer que calcular a regra por rocha mudou o quanto se marca, mas não a qualidade do que se marca.
 
-Dá para ver de onde vem o recall do Único: ele cobre mais da chapa. Marcando mais, acerta mais coisas, e erra na mesma proporção.
+**24. Os quatro braços sobre a mesma chapa.** Para ver isso numa chapa de verdade: essa é uma shadow_white, uma chapa típica da amostra.
 
-(se perguntarem: o Único sempre marca mais? Não. O anexo "outras chapas" tem sete casos; na ipanema_beige 213, o Regra-todas marca mais.)
+(clique) O Único fez 387 marcações, o Regra-todas, 254, o Regra-autor, 250, e o Ajustado, 30. A avaliadora aceitou 8 das 29 que foram sorteadas desta chapa, 28%, bem perto dos 29% da amostra inteira.
 
-**25. Por que a H1 não se sustentou.** Vejo três razões.
+E dá para ver de onde vem o recall do Único: ele cobre mais da chapa. Marcando mais, ele acerta mais coisas, mas erra na mesma proporção.
 
-A primeira: a regra não sabe o que é defeito. Ela só conta detecções em função do limiar. Calculada por rocha, ela muda quanto se marca, não o quê.
+**25. Por que a H1 não se sustentou.** Eu vejo três motivos para isso.
 
-A segunda: o critério humano varia. A avaliadora e eu demos a mesma resposta em 75,5% dos itens, com kappa de 0,32: acima do acaso, mas longe da concordância completa. Pelo meu julgamento, o resultado se inverteria, por margem estreita, que não resiste quando as chapas também são reamostradas. O que, aliás, é a premissa do trabalho medida nas próprias marcações: o critério muda de pessoa para pessoa.
+O primeiro: a regra não sabe o que é defeito. Ela só conta quantas detecções passam em cada limiar. Então, calculada por rocha, ela muda o quanto se marca, mas não o quê.
 
-A terceira: quem calibrou não é geólogo. Na nevada_black, eu calibrei light spot para marcar as partes brancas. Eram cristais de plagioclásio, que fazem parte da rocha e dão valor a ela.
+O segundo: o critério humano varia. A avaliadora e eu demos a mesma resposta em 75,5% dos itens, com um kappa de 0,32, que é acima do acaso, mas longe de uma concordância completa. Se valesse o meu julgamento, o resultado se inverteria, só que por pouco, e isso não se mantém quando as chapas também são sorteadas de novo. E isso é justamente o problema que o trabalho aponta lá no começo, aparecendo nas próprias marcações: o critério muda de pessoa para pessoa.
 
-E a amostra é pequena: 33 chapas. A forma mais forte da H1, com quem conhece cada rocha fazendo a calibração, ficou sem teste.
+O terceiro: quem calibrou não é geólogo. Na nevada_black, eu calibrei a sonda light spot para marcar as partes brancas. Só que elas eram cristais de plagioclásio, que fazem parte da rocha e até dão valor a ela.
+
+E a amostra é pequena: 33 chapas e 420 marcações. Com esse tamanho, o intervalo da precisão vai de menos 8 a mais 8 pontos, ou seja, uma diferença menor que isso não ia aparecer. E o ideal seria ter um ground truth, alguém desenhando à mão todos os defeitos de cada chapa. Sem isso, o recall só pode ser relativo, e a borda das marcações não foi medida.
 
 **26. O que fica de pé.** Mesmo assim, três resultados ficam de pé.
 
-O ajuste humano move a precisão. Com as mesmas sondas, ela sobe de 30,5% para 48,7%, ao custo do recall. E o ganho se repete no meu julgamento. A ressalva: o experimento não separa conhecer a rocha de simplesmente marcar menos.
+O primeiro: o ajuste humano melhora a precisão. Com as mesmas sondas, ela sobe de 30,5% para 48,7%, mas o recall cai. E esse ganho também aparece no meu julgamento. A ressalva é que o experimento não separa conhecer a rocha de simplesmente marcar menos.
 
-As rochas são diferentes para o modelo. Quando junto as 11, o joelho de crack e dark patches desaba para perto do piso, e essas duas sondas fazem 77% das marcações do Único. Isso não depende de julgamento humano.
+O segundo: as rochas são diferentes para o modelo. Quando eu junto as 11, o joelho de crack e de dark patches cai para perto do piso, e essas duas sondas fazem 77% das marcações do Único. E isso não depende de julgamento humano nenhum.
 
-E o erro tem endereço. O caso da nevada_black está escrito: uma sonda, um limiar e uma frase no calibracao.json. Quem conhece a rocha pode ler, contestar e corrigir, sem retreinar nada. Com o critério só na cabeça de quem marca, o mesmo erro se repetiria sem que ninguém soubesse por quê.
+O terceiro: o erro tem endereço. O caso da nevada_black está escrito: uma sonda, um limiar e uma frase no calibracao.json. Então quem conhece a rocha pode ler, discordar e corrigir, sem precisar treinar nada de novo. Se o critério ficasse só na cabeça de quem marca, o mesmo erro ia se repetir sem ninguém saber por quê.
 
-**27. Melhor caso da amostra.** Quando a sonda conhece a rocha, a marcação já serve. Esta siena_white teve 17 das 19 marcações sorteadas aceitas pela avaliadora. Em verde, as aceitas.
+**27. Melhor caso da amostra.** Quando a sonda conhece a rocha, a marcação já serve. Nesta siena_white, a avaliadora aceitou 17 das 19 marcações sorteadas. Em verde, as aceitas.
 
-Faço questão de dizer: é o melhor caso entre as chapas com mais de dez marcações julgadas, não o típico. O típico é o da shadow_white, perto de 29%.
+Mas faço questão de dizer: esse é o melhor caso entre as chapas com mais de dez marcações julgadas, e não o típico. O típico é o da shadow_white, perto de 29%.
 
-Como no FracStoneAI, a precisão geral não é a melhor, mas há casos em que o sistema já entrega uma marcação útil, e eles mostram para onde ir.
+É parecido com o FracStoneAI: a precisão geral não é a melhor, mas já tem casos em que o sistema entrega uma marcação útil, e eles mostram o caminho.
 
 ## Fechamento (≈ 2 min)
 
-**28. O limiar resolve o quanto. A palavra limita o quê.** (pausa) Se fosse para resumir o trabalho numa frase, seria esta.
+**28. O limiar resolve o quanto. A palavra limita o quê.** (pausa) Se eu fosse resumir o trabalho numa frase, seria esta.
 
-O limiar, calibrado por rocha, controla o quanto se marca. Mas ajustar o corte não faz uma sonda marcar o que ela não reconhece. O próximo passo é o vocabulário, e trazer quem conhece as rochas para a calibração.
+O limiar, calibrado por rocha, controla o quanto se marca. Mas mexer no corte não faz uma sonda marcar o que ela não reconhece. Então o próximo passo é o vocabulário, e trazer para a calibração quem conhece as rochas.
 
-**29. Contribuições.** Cinco contribuições, que não dependem de a H1 ter se sustentado.
+**29. Contribuições.** São cinco contribuições, e nenhuma depende de a H1 ter dado certo.
 
-Um protocolo de calibração em duas etapas: as sondas pela imagem de descoberta; o limiar conferido em três imagens.
+Primeiro, um protocolo de calibração em duas etapas: as sondas escolhidas pela imagem de descoberta, e o limiar conferido em três imagens.
 
-Uma regra de limiar igual para todos os litotipos, com cada divergência minha registrada por escrito.
+Segundo, uma regra de limiar igual para todas as rochas, com cada vez que eu discordei dela registrada por escrito.
 
-A prova de que filtrar a captura é exatamente igual a rodar o modelo de novo, o que leva a calibração de minutos para milissegundos.
+Terceiro, a prova de que filtrar o que foi capturado dá exatamente o mesmo que rodar o modelo de novo, o que leva a calibração de minutos para milissegundos.
 
-Um experimento de quatro braços, cada um mudando um fator, avaliado às cegas e com a decisão fixada antes.
+Quarto, um experimento de quatro braços, cada um mudando uma coisa só, avaliado às cegas e com a decisão escrita antes.
 
-E três ferramentas, de seleção, calibração e auditoria, que impõem o protocolo e gravam cada decisão.
+E quinto, três ferramentas, de seleção, de calibração e de auditoria, que garantem o protocolo e gravam cada decisão.
 
-E de brinde, a observação do classificador: a acurácia neste conjunto público depende de as chapas virem de blocos já vistos.
+E de brinde, o que apareceu no classificador: a acurácia neste conjunto público depende de as chapas virem de blocos que o modelo já viu.
 
-**30. Limites e trabalhos futuros.** ✂ Antes que a banca precise apontar, os limites.
+**30. Limites e trabalhos futuros.** ✂ As imagens foram reduzidas a 644 pixels, então um defeito muito fino pode sumir. Eu não tenho formação em geologia. Não existe uma referência desenhada à mão, então o recall é só relativo, e a borda das marcações não foi medida. São três chapas por rocha, uma avaliadora, que não é inspetora, e só a faixa A.
 
-As imagens foram reduzidas a 644 pixels, e defeito muito fino pode sumir. Eu não tenho formação em geologia. Não há uma referência desenhada à mão, então o recall é só relativo e a borda das marcações não foi medida. São três chapas por litotipo, uma avaliadora, que não é inspetora, e só a faixa A. E o Aluno não foi treinado.
-
-Os trabalhos futuros saem desses limites: especialistas calibrando, com veto de feições como o plagioclásio; uma regra calibrada por julgamentos, não por contagem; vocabulário para as rochas movimentadas, inclusive ensinando ao modelo os termos geológicos e comerciais; as outras faixas; e treinar o Aluno, comparando um especialista por litotipo com um generalista.
+E os trabalhos futuros saem desses limites: especialistas fazendo a calibração, podendo vetar feições como o plagioclásio; uma regra calibrada por julgamentos, e não por contagem; vocabulário para as rochas movimentadas, inclusive ensinando ao modelo os termos geológicos e comerciais; as outras faixas; e treinar o Aluno, comparando um especialista por rocha com um generalista.
 
 **31. Obrigado.** Muito obrigado pela atenção. O código e os dados de calibração estão no repositório. Fico à disposição para as perguntas.
 
