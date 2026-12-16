@@ -138,7 +138,10 @@ coisas como defeito do que ele. Não se confirmou: ela respondeu "sim" em 121, e
 - [X] **Resultado do experimento** (01/12): H1 refutada, com número no texto, no resumo, no
   abstract e na conclusão.
 - [X] **Data da defesa** (30/11): envio à banca em 03/12 (adiado de 02/12), defesa em **09/12/2026**, adiada para **14/12/2026, às 13h** (informado em 10/12). O
-  `\approvaldate` está em 14/12; a folha de aprovação segue comentada até a defesa.
+  `\approvaldate` está em 14/12. **Aprovado em 14/12/2026.** A folha de aprovação oficial (SIPAC,
+  assinada pela banca) entrou como `pre_textuais/aprovacao.pdf` em 16/12. O termo de autorização do
+  repositório fica para o depósito na biblioteca: falta preencher campus e dados do autor, e
+  conferir a marcação "FAPES" em agência de fomento.
 - [X] **Título definitivo** (30/11): o do `macros.tex`.
 - [X] **`white stain`**: sem frase no texto (30/11). Resposta do Henrique para a banca: ao testá-la
   na calibração viu que era uma boa sonda, mas não para a `san_francisco_green`.
